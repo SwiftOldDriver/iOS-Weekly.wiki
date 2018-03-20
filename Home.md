@@ -1,6 +1,6 @@
 # 老司机 iOS 周报 #11
 
-![ios-weekly](../assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/raw/master/assets/ios-weekly.png)
 
 老司机 iOS 周报第十期在 GitHub 上的 Star 数超过了 1000，得到大家的认可也坚定了我们把周报继续做下去的决心。
 
