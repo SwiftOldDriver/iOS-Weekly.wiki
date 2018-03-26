@@ -1,6 +1,6 @@
 # 老司机 iOS 周报 #12 | 2018-03-26
 
-![ios-weekly](../assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/raw/master/assets/ios-weekly.png)
 
 我们开通了公众号，每期发布时公众号会推送消息，欢迎关注。
 
@@ -93,4 +93,3 @@ Apple 邀请了概念画板、Grokker、TypeShift、War Dragons 和 codeSpark �
 🚧 表示需翻墙，🌟 表示编辑推荐
 
 预计阅读时间：🐎 很快就能读完（1 - 10 mins）；🐕 中等 （10 - 20 mins）；🐢 慢（20+ mins）
-
