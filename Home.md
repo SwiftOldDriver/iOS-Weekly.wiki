@@ -1,6 +1,6 @@
 # 老司机 iOS 周报 #13 | 2018-04-02
 
-![ios-weekly](../assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png)
 
 欢迎第 12 位编辑 [@aaaron7](https://weibo.com/aaaron7) 加入。
 
