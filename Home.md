@@ -1,129 +1,111 @@
-# 老司机 iOS 周报 #13 | 2018-04-02
+# 老司机 iOS 周报 #14 | 2018-04-09
 
-![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/raw/master/assets/ios-weekly.png)
 
-欢迎第 12 位编辑 [@aaaron7](https://weibo.com/aaaron7) 加入。
+老司机 iOS 周报，只为你呈现有价值的信息。
 
 我们开通了公众号，每期发布时公众号会推送消息，欢迎关注。
 
-![](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/qrcode_for_wechat.jpg)
+![](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/qrcode_for_wechat.jpg?raw=true)
 
 同时也支持了 RSS 订阅：https://github.com/SwiftOldDriver/iOS-Weekly/wiki.atom 。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
+## 老司机精选专栏
+
+我们在小专栏上开通了一个收费专栏：[SwiftOldDriver 精选](https://xiaozhuanlan.com/olddriver-selection) 。**专栏的收入会用于周报编辑部日常运营**。平均每周专栏会更新一篇文章，**持续更新至 18 年底**。现在订阅的优惠价格为 49 元，下周价格会恢复为 59 元。如果愿意支持我们欢迎订阅，相信内容也不会让你失望。
+
+专栏的第一篇文章 [《[译] iOS Continuous Delivery 除了 Fastlane 我们还有另外五种选择》](https://xiaozhuanlan.com/topic/3657948012) 。
+
 ## 新闻
 
-### [苹果新品发布会](https://sspai.com/post/43858)
+### [允许用户管理存储在 iCloud 中的数据](https://developer.apple.com/support/allowing-users-to-manage-data/)
 
-苹果进行了一场没有直播的发布会。发布了支持 Apple Pencil 的 9.7 寸 iPad，芯片升级为 A10 Fusion，较上代在 CPU 性能提升了 40%，在图形运算提升了 50%。32GB 价格由 2688 降至 2588。
+为帮助开发者遵守欧盟即将推出的《通用数据保护条例》(GDPR)，苹果提供相应原生 API 和 Web API，支持开发者帮助用户对 CloudKit 里的数据进行导出、限制或者删除。且当用户停用其 Apple ID 或者限制其数据时，开发者需要处理 CloudKit API 返回的错误信息。
 
-除此之外，苹果还更新了一系列服务：iWork 三件套加入了「智能注解」功能、用于教学的 AR 应用以及免费的「人人能创造」课程和「课业」应用。为在校师生提供更好的授课和学习体验。
+### [CocoaPods 1.5 支持 Swift 静态库了](http://blog.cocoapods.org/CocoaPods-1.5.0/)
 
-### [iOS 11.3 正式发布](https://www.apple.com/cn/newsroom/2018/03/ios-11-3-is-available-today/)
-
-iOS 11.3 正式发布，针对之前的「降频门」事件，11.3 可在 “设置”->“电池” 中查看电池效能并关闭「电源管理」功能。
-One more thing， 北京、上海地区用户还有专有福利，可用 Apple Pay 绑定「交通卡」，此功能与广州、杭州等地目前的 Apple Pay 支付不同，使用 NFC，刷卡时候不用「刷脸」了。
-
-### [iOS 11.3 支持 PWA](https://mp.weixin.qq.com/s/BiAYM-Ia5lYf0qv3DHmPjg)
-
-随着 iOS 11.3 的发布，苹果悄悄的支持了 PWA 理念背后的几种新技术：Service Worker，Web App Manifest。通过 PWA 现在可以不用通过 App Store 在 iOS 上安装应用了。但是 iOS 上的 PWA 还是有诸多额外的限制：最多 50Mb 的离线数据和文件；无法在后台执行代码；没有消息推送，没有 Siri 集成等。
-
-PWA 在 iOS 上的能力还是差 Native app 很多，谈取代就想多了。看做 web 能力的延伸和扩展我想才是正确的认知。
-
-### [区块链游戏，其实也没什么神秘的](http://www.cocoachina.com/blockchain/20180327/22792.html)
-
-Cocos2d-x 宣布开发基于区块链的游戏引擎，提供 SDK 供游戏厂商接入，给现在火爆的区块链圈子又多了一种应用形态。大部分游戏都有自己的金币货币与金融交易体系，发币与交易在游戏里是一个很自然并且有意义的事情，而区块链技术能给现在的游戏价值体系解决了一些问题。一，跨游戏之间的金币流通。二，玩家点对点去中心化的可信道具交易。三，智能合约防止游戏公司，增发减发随意调控游戏物价。
-
-### [Swift for TensorFlow](https://www.tensorflow.org/community/swift)
-
-TensorFlow 社区在 TensorFlow Dev Summit 2018 上宣布将于四月开源 Swift for TensorFlow 项目。
-
-### [Integrating ClassKit into Your App](https://developer.apple.com/classkit/)
-
-Xcode 9.3 带来了 ClassKit 框架，与全新的、强大的 iPad app Schoolwork 配合，帮助教师和学生追踪作业和进度。借助 ClassKit，教师可以轻易查看 app 中的特定学习活动，点击一下就可以直接带学生们进入该活动。此外还会与教师安全、私密地共享进度数据，以帮助教师进行个性化教学。
+CocoaPods 这周更新到了 1.5，主要是加强了对于 Swift 静态库的支持，新增一个选项去自动处理 Module 头文件的搜索路径，给 Podfile.lock 增加了更多信息。正在维护开源库的同学建议仔细阅读这篇 Release Note。
 
 ## 文章
 
-### 🐕 [Swift 4.1 新特性概览](https://mp.weixin.qq.com/s/2PNE2yPIiyn4y-cqHZgWiQ)
+### 🐎 [Swift Tip: Capture Lists](https://www.objc.io/blog/2018/04/03/caputure-lists/)
 
-这周 Swift 4.1 伴随着 Xcode 9.3 一起发布了，没有破坏性的 API 修改，大幅优化编译速度，并且还加入了几个实用的小功能，知识小集在这篇文章里给我们深入介绍了新增的特性，强烈推荐大家在代码迁移之前过一遍这篇文章！！！
+通常我们用 `[unowned self]` 这种方式解决引用循环。其实我们也可以通过捕捉列表直接声明使用的实例，这样就不会在闭包里引用到 self：
 
-### 🐢 🌟 🚧 [Everything about public and private Swift attributes](https://theswiftdev.com/2018/03/29/everything-about-public-and-private-swift-attributes/)
+``` swift
+observation = viewModel.observe(\.navigationTitle, options: [.initial, .new]) { [navigationItem] _, change in
+    guard let v = change.newValue else { return }
+    navigationItem.title = v
+}
 
-经常写 Swift 你是不是都会有这样的感受，每次遇到一些不明所以的 warning 总是可以靠一些 `@` 开头的修饰符搞定。比如可能是最常用的 `@objc`，或者是闭包伴侣 `@escaping`，这篇文章非常全面的介绍了 Swift 的这一类公有属性修饰符（public attribute）的用法，可以帮助你获得一个全面的认识。
+```
 
-不仅如此，文章后半部分还介绍了一些私有属性修饰符（private attribute），比如起到类似 `pch` 头文件作用的 `@_exported` 以及指定函数是否可以被看做是原子操作的 `@_transparent`。私有属性修饰符绝大多数都和编译过程中的优化策略选择有关，虽然可能日常开发中用不到，但很适合对 Swift 语言本身有兴趣的读者深入研究。
+### 🐕 [追踪 Objective-C 方法中的 Block 参数对象](http://yulingtianxia.com/blog/2018/03/31/Track-Block-Arguments-of-Objective-C-Method/)
 
-### 🐢 🌟 🚧 [Best iOS hacks from Twitter: January & February Edition](http://pxlme.me/CoLJrysj)
+本文创新地提出了一种监控回调 block 是否有被正确执行的解决方案 — [BlockTracker](https://github.com/yulingtianxia/BlockTracker)。通过将包含 block 参数的函数关联到特定的 tracker 对象上，就可以监听到该函数的所有 block 参数被调用、被销毁的时机甚至调用的次数。在协助我们 debug 问题的同时还能为我们分析一些黑盒函数提供参考。
 
-1 月 和 2 月 twitter 上收集的各种小技巧。五花八门，总有几条击中你。
+值得点赞的是，本文毫不吝啬的花了很大的篇幅来讲其实现原理，对 OC Runtime，OC 与 C 交互等方面有兴趣的读者千万不可错过。（建议配合 BlockTracker 的前身：[BlockHook 介绍](http://yulingtianxia.com/blog/2018/02/28/Hook-Objective-C-Block-with-Libffi/) 一起阅读）。
 
-### 🐢 🌟 [Pragmatic iOS app architecture](https://medium.com/@martinmitrevski/pragmatic-ios-app-architecture-f7d6334fd8e4)
+### 🐕 [iOS 中的 Copying](https://joeshang.github.io/2018/04/04/ios-copying/)
 
-文章从多个角度评估一种架构是否适合你的项目，并从经典的 `MVC` 一路引申到 `RXSwift`、`MVVM`、`VIPER`，值得细读。
+本文对 iOS 开发中的拷贝做了较详实的介绍，对浅拷贝与深拷贝的概念进行了解释，并且对可变对象、不可变对象的 Copy 与 MutableCopy 操作进行了分析，同时也给出了如何进行深拷贝与为自定义类添加拷贝操作支持的方法。
 
-### 🐕 [What 2018 has in store for Swift](https://www.hackingwithswift.com/articles/62/what-2018-has-in-store-for-swift)
+### 🐢 [Calling Go code from Swift on iOS and vice versa with Gomobile](https://medium.com/@matryer/tutorial-calling-go-code-from-swift-on-ios-and-vice-versa-with-gomobile-7925620c17a4)
 
-文如其名，本篇文章重点讲述了在2018年即将到来的 Swift 4.2 和 Swift 5.0 有哪些激动人心的新特性，比如精准删除 `remove(where:)` 和像 OC 一样支持 `#warning` 和 `#error` 标签来让编译器协助自己管理代码，其中最好玩的还是可以通过 `CaseIterable` 协议来让 `enum` 的 `case` 可以被枚举，到时候 DSL Parser/Interpreter 之类的应用代码就更优雅了。
+本文详细介绍了作者在 iOS 工程中调用 Go 的踩坑过程，主要包括以下内容：
 
-### 🐕 [NSURLProtocol 拦截 NSURLSession 请求时body丢失问题解决方案探讨](https://yq.aliyun.com/articles/543412/?spm=a2c41.11181499.0.0)
+- 一些常见错误或意外状况，以及针对它们的解决方案；
+- 怎样在 Swift 中调用一个 Go 的构造函数来创造一个 Go 的结构体实例；
+- 怎样在 Go 中定义一个需要用 Swift 代码来进行实现的接口；
+- 将 Swift 实现传递给 Go 的构造函数，并发起双向通信。
 
-NSURLProtocol 我们常用来拦截网络请求，但当使用 NSURLSession 发起 Post 网络请求的时候，用 NSURLProtocol 拦截就会发生无法获取 Post Body 的情况。为此本文给出来几种解决办法，并且给出了最佳实践方案。
+对 Go 在 iOS 端的应用感兴趣的同学可以看一下，应该能有不少收获。
 
-### 🐎 [UIView Auto Layout life cycle](http://www.vadimbulavin.com/view-auto-layout-life-cycle/)
+### 🐕 [在 iOS 中如何正确的实现行间距与行高](https://juejin.im/post/5abc54edf265da23826e0dc9)
 
-Auto Layout 是苹果一直在大力推广的布局方式，现在在开发者中的使用也越来越多。这篇文章从『**约束更新**』、『**布局计算**』和『**渲染显示**』三个过程非常细致地分析了UIView 进行 Auto Layout 的生命周期，最后还讨论了 **Intrinsic Content Size（如 UIButton 等可由内容自然决定大小）** 和 **Alignment Rectangle（如添加阴影等可见区域与 Frame 不等的）** 的使用。
+`NSAttributedString` 中的行间距 lineSpacing 并不是设计师和我们通常理解的行间距，要实现和设计稿完全一致的行间距需要结合使用 lineHeight 和 lineSpacing。而如果需要保证 iOS 和各种 Android 设备上的行间距完全相同，则不应使用 lineSpacing，而应该借助于 lineHeight 和 baselineOffset 来实现。
 
-### 🐕 🚧 [Elegantly chaining UIViewPropertyAnimators](https://twittemb.github.io/swift/animations/reactive%20programming/rxswift/2018/03/24/elegantly-chaining-uiviewpropertyanimators/)
+### 🐕 [Swift 项目中涉及到 JSONDecoder，网络请求，泛型协议式编程的一些记录和想法](https://ming1016.github.io/2018/04/02/record-and-think-about-swift-project-jsondecoder-networking-and-pop/)
 
-在 iOS 10 之前，如果想按顺序播放动画，会通过 UIView.animate() 里的 completed blok 嵌套起来，代码看起来并不优雅。iOS 10 引入了面向对象版本的 UIViewPropertyAnimator。它允许将每个动画的定义与它们连接方式区分开来，拥有更好的可读性，也方便解耦。
+这篇文章很详细的描述了关于 JSONDecoder 的使用方法及内部实现原理。对于还没有上手使用 JSONDecoder 的各位来说，是一篇很好的教程。
 
-还可以将 UIViewPropertyAnimation 兼容 RxSwift，通过“流”将所有的动画连接起来。
+### 🐎 [iOS 程序员效率提升利器之 AppleScript](http://mrpeak.cn/blog/ios-applescript/)
 
-然而更为巧妙的实现方式，是通过自定义操作符实现链式调用，最终效果：self.animator1 ~> self.animator2 ~> self.animator3 ~> self.animator4。
+[AppleScript](https://developer.apple.com/library/content/documentation/AppleScript/Conceptual/AppleScriptLangGuide/introduction/ASLR_intro.html) 是苹果自家的脚本语言，Peak 利用这款脚本语言提高了自己工作效率，并分享了他的两个应用场景——『自动化跟踪查询 crash 流程』和『重构 Objective C 代码』。
 
-### 🐢 [冰霜的 ML 入门笔记](https://github.com/halfrost/Halfrost-Field/blob/master/contents/Machine_Learning/contents.md)
+### 🐎 [SnapKit 最佳实践](https://juejin.im/post/5ac6330d518825558a06da47)
 
-冰霜的文章一直都是以深入全面、通俗易懂著称。《冰霜的 ML 入门笔记》包含了他在学习斯坦福机器学习入门视频课程的全部笔记。如果你没有足够的时间去看这些视频，或者听英文的能力没有那么强，这些笔记对你来说一定非常有用了，而且你也不用担心会错过视频中的一些内容，因为这些笔记和冰霜以往的风格一样，内容比视频只多不少。
+[四娘](https://kemchenj.github.io/2018-04-05/)写的 SnapKit 最佳实践文章。主要分享了几个 SnapKit 的使用建议，可以让代码更加简洁和优雅。
 
-### 🐢 [Tips to become a better Swift (iOS) Developer](https://www.developerinsider.in/tips-to-become-a-better-swift-ios-developer/)
+### 🐢 [Common iOS development mistakes](https://blog.netcetera.com/common-ios-development-mistakes-28719ba1a6fc)
 
-语法糖越多的语言，就越容易体现出简洁高效和啰嗦冗长之间有多大的差别。不幸又万幸的是，和 Ruby 类似，Swift 是一门语法糖很多的语言。文章介绍了很多 Swift 一些基础但又高效的写法，如果静下心来仔细阅读，相信你会写出不一样的 Swift 代码。
+文章总结了一些常见的 iOS 开发中会犯的错误。涵盖的面比较广，涉及到程序设计、开发、调试和测试等各个阶段。同时还指出了几个提高质量的方向，值得一读。
 
-### 🐎 [compactMap 了解一下？](https://kemchenj.github.io/2018-04-01/)
+### 🚧 [越狱 iOS 全局开启 WebView 远程调试](https://blog.chichou.me/%E8%B6%8A%E7%8B%B1-ios-%E5%85%A8%E5%B1%80%E5%BC%80%E5%90%AF-webview-%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95-4b27cb361cd0)
 
-Swift 4.1 里将 `flatMap` 的其中一个版本重命名为 `compactMap`，但无论全局替换或者是逐个编译警告消除都不是一个好办法，这篇文章就介绍了如何使用方法重载以及重构工具，精准快速地替换掉项目里弃用掉的 `flatMap`。
-
-### 🐎 [教你如何反编译微信小程序](https://mp.weixin.qq.com/s/secw4vAzCUi-qmCJ3kuxYA)
-
-作者大致描述了如何将微信小程序编译之后的文件反编译成开发工具可读的源码的过程，文章描述了一个大概，建议阅读完文章之后，有兴趣的话可以进一步了解一下作者开源的 [反编译工具](https://github.com/qwerty472123/wxappUnpacker)。
-
-### 🐕 [硅谷生活半年记](https://mp.weixin.qq.com/s/ydHLBmt0FpNwgvCKTCnnVw)
-
-作者对自己最近半年在硅谷切身经历的小结，从医、食、住、行、环境、薪酬等方面对硅谷生活进行了介绍并与国内做了简单对比，同时配以大量图片，让我们了解了一种完全不同的生活方式的同时，也给我们对未来的规划提供了些许参考。
-
-## 代码
-
-### [SwiftSoup](https://github.com/scinfu/SwiftSoup)
-
-`SwiftSoup` 是一个纯 Swift 的 HTML 解析库，支持跨平台（Linux、iOS、macOS、tvOS 和 watch OS）。它提供了提取并操作数据的 convenient API，充分利用了 DOM、CSS 和 类似 jquery 的方法。`SwiftSoup` 实现了 WHATWG HTML5 规范，将 HTML 解析为与现代浏览器相同的 DOM。
+iOS 7 之后，在移动设备和 mac 端的 Safari 上均开启开发者功能之后，可以打开 Mac Safari 的 WebInspector 从而进行 Web 页面调试。包括页面资源，Dom结构，JS调试，控制台等等，我们可以用 WebInspector 来观察调试自己 App 内部的 H5 页面运行状况。但是这个调试功能只对 Xcode 真机调试状态下的 App 和系统浏览器 Safari 开启，无法查看与调试别人的 App 中的网页，借助这款越狱插件，我们就可以做到全局开启 WebView 的远程调试了，文章中还有[源码链接](https://github.com/ChiChou/GlobalWebInspect)。
 
 ## 工具
 
-### [函数响应式编程框架：ReactiveCocoa 和 RXSwift 速查表](https://github.com/ValiantCat/FRPCheatSheeta)
+### [MerchantKit](https://github.com/benjaminmayo/merchantkit)
 
-近几年函数响应式编程在移动端的应用越来越多，其中『[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)』和『[RxSwift](https://github.com/ReactiveX/RxSwift)』分别是 ObjC 和 Swift 对这种编程思维实现的框架。[ValiantCat](https://github.com/ValiantCat) 使用 XMind 将这两个框架的 API 和 小技巧整理成了脑图，作为速查表辅助自己学习记忆。
+现代 iOS 内购管理框架，极大地简化了独立开发者的工作，可以追踪被购买的项目、检索购买、管理订阅到期日期、恢复购买、验证购买等等。MerchantKit 为具有一系列内购项目的 app 而设计，是为应用增加 pro 版本的绝佳方式，不论是一次性购买还是采取订阅方式。
 
-另外，[shuaiwang007](https://github.com/shuaiwang007) 也总结了一些 [RAC + MVVM 在实际项目中用法](https://github.com/shuaiwang007/RAC)。
+## 代码
 
+### [VisualProgrammingLanguage](https://github.com/NathanFlurry/VisualProgrammingLanguage)
+
+这是一个有趣的可视化编程开源库，只需要动动手指或者 Apple Pencil，即可新建语法节点，连接节点的输入与输出，然后生成目标代码。不过它现在只能算一个可行性证明，效率还很低，如果你有兴趣，可以帮助作者一起完善。（也许以后它能让编程教学变得更轻松简单，而且有趣。）
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)， [@叶孤城](https://weibo.com/u/1438670852)，[@aaaron7](https://weibo.com/aaaron7)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)， [@叶孤城](https://weibo.com/u/1438670852)
 
 ## 说明
 
 🚧 表示需翻墙，🌟 表示编辑推荐
 
 预计阅读时间：🐎 很快就能读完（1 - 10 mins）；🐕 中等 （10 - 20 mins）；🐢 慢（20+ mins）
+
