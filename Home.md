@@ -1,108 +1,113 @@
-# 老司机 iOS 周报 #15 | 2018-04-16
+# 老司机 iOS 周报 #16 | 2018-04-23
 
-![ios-weekly](https://raw.githubusercontent.com/SwiftOldDriver/iOS-Weekly/master/assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/raw/master/assets/ios-weekly.png)
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
-## 福利
-
-### [周报读者专属 Reveal 50 元优惠券](https://h5.weidian.com/m/coupon/get.html?coupon_id=5618711&shop_id=457915687)
-
-我们和 Price Tag 的合作，给读者送一个小福利，点击上面链接可以领取 Reveal 14 优惠券。领取后到这里可以使用：[购买链接](https://weidian.com/item.html?itemID=2264937860) 。
-
 ## 专栏
+### [钟颖的开发笔记](https://xiaozhuanlan.com/devnotes)
 
-### [onevcat 的小专栏：开发笔记簿](https://xiaozhuanlan.com/onevcat)
+钟颖前后供职于腾讯、阿里巴巴、微软，同时也是业内知名的独立开发者，个人开发过 Pin，JSBox 等备受好评的高质量应用。『钟颖的开发笔记』记录了他的一些开发经验与技能，内容主要有：
 
-记录了喵神日常开发时遇到的问题和解决方案，同时也会收藏一些学习时记录的笔记，随想等。定价 ¥99，因为至少会有一两年的长期更新，所以这个价格是非常良心的。而且目前已经更新了 9 篇，涉及的范围也比较广，值得订阅！
+- 独立开发经验（Pin & JSBox）
+- 通用编程技能
+- 大公司面试与研发流程（BAT & 微软）
+- iOS 与 Mac 领域相关技能
+- 我的应用相关的故事
 
+比如本期周报的[『JavaScriptCore 与 Promise 那点事』](#-javascriptcore-与-promise-那点事)就是出自他的小专栏，专栏内已产出 6 篇心得，目前仅需 ¥64 即可订阅。
+
+## 新闻
+
+### [非 Touch Bar 版 13 寸 MacBook Pro 存电池隐患，苹果将免费修理](https://www.apple.com/cn/support/13inch-macbookpro-battery-replacement/)
+
+> Apple 已经确定，少数 13 英寸 MacBook Pro（无触控栏）电脑的某个组件可能会出现故障，导致内建电池发生膨胀。这并不是安全问题，Apple 会免费更换符合条件的电池。受影响的设备生产日期在 2016 年 10 月至 2017 年 10 月之间，根据产品序列号确定电池是不是符合更换条件。
 
 ## 文章
 
-### 🐢 🌟 [深入浅出 GCD 系列文章](http://cocoa-chen.github.io/2018/03/01/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8B%E5%9F%BA%E7%A1%80%E7%AF%87/)
+### 🐢 🌟 [深入理解 iOS Rendering Process](https://juejin.im/post/5ad3f1cc6fb9a028d9379c5f)
 
-这是 [cocoa-chen](https://github.com/cocoa-chen) 阅读 [GCD 源码](https://opensource.apple.com/tarballs/libdispatch/)后分享的系列文章。该系列文章以常用的 5 个 GCD API 为切入点，从『使用场景』到『原理深究』再到『总结』循序渐进十分细致地阐述了 GCD 是怎么实现这些 API 来管理维护线程池的。系列文章一共有 6 篇，大家可以各取所需：
+文章深入的介绍了一下 iOS 的渲染机制，从整体的 iOS 渲染架构总览，到 OpenGLES 与 Core Graphics 的渲染管道，再到渲染提交前的 Layout Display Prepare Commit ，最后又介绍了一下 animation 的动画实现，更深刻的了解了渲染机制有助于在日常的开发工作中遇到渲染性能问题时，能够梳理归纳检测问题代码的思路。
 
-- [深入浅出 GCD 之基础篇](http://cocoa-chen.github.io/2018/03/01/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8B%E5%9F%BA%E7%A1%80%E7%AF%87/)
-- [深入浅出 GCD 之 dispatch_queue](http://cocoa-chen.github.io/2018/03/05/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8Bdispatch_queue/)
-- [深入浅出 GCD 之 dispatch_semaphore](http://cocoa-chen.github.io/2018/03/08/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8Bdispatch_semaphore/)
-- [深入浅出 GCD 之 dispatch_group](http://cocoa-chen.github.io/2018/03/12/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8Bdispatch_group/)
-- [深入浅出 GCD 之 dispatch_once](http://cocoa-chen.github.io/2018/03/15/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8Bdispatch_once/)
-- [深入浅出 GCD 之 dispatch_source](http://cocoa-chen.github.io/2018/03/19/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAGCD%E4%B9%8Bdispatch_source/)
+### 🐕 [JavaScriptCore 与 Promise 那点事](https://xiaozhuanlan.com/topic/9631852407)
 
-### 🐢 [深入理解 Swift 派发机制](https://kemchenj.github.io/2016-12-25-1/)([英文原文](https://www.raizlabs.com/dev/2016/12/swift-method-dispatch/?utm_campaign=This%2BWeek%2Bin%2BSwift&utm_medium=email&utm_source=This_Week_in_Swift_114))
+文章使用 [JavaScriptCore](https://developer.apple.com/documentation/javascriptcore) 构建一个 JavaScript 和 Native 代码混合的环境。为了解决 JavaScript 里的 [Callback Hell](http://callbackhell.com/) 引出 [Promise 对象](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)，并实现一个 Native 的 [Thenable](https://javascript.info/promise-chaining) 对象，达到在 Native 环境下实现 Promise 的函数的效果。
 
-2016 年的一篇文章，主要内容是讲关于 Swift 各种类型的方法派发机制，以及 NSObject 与 Swift 原生类型的差异等等，读完这篇文章我才第一次对于 Swift 的派发机制有了比较清晰全面的认识，虽然有一小部分内容已经过时了，但还是强烈推荐大家看一下。
+### 🐕 🚧 [Conditional conformances in Swift](https://medium.com/@johnsundell/conditional-conformances-in-swift-f6601d40aabb)
 
-### 🐎 [iOS App 连续闪退时如何上报 crash 日志](http://mrpeak.cn/blog/ios-instacrash-reporting/)
+介绍了 Swift 4.1 新引入的特性 Conditional Conformaces 的基本用法以及优势，并分析了两个实用场景：递推设计（Recursive design）和多重请求（Multipart request）。
 
-如果是我们自己开发一套 crash 日志收集系统的话，可能就会发现在 App 启动阶段就连续闪退的场景下往往无法正确上报崩溃日志。Peak 从『如何检测连续闪退』和『如何在闪退后继续上传日志』两方面分析和解决了这个痛点。
+### 🐢 [Behavior-Driven Testing Tutorial for iOS with Quick & Nimble](https://www.raywenderlich.com/182118/behavior-driven-testing-tutorial-ios-quick-nimble)
 
-另外，微信读书团队以前也分享过类似的方案——[iOS 启动连续闪退保护方案](https://wereadteam.github.io/2016/05/23/GYBootingProtection/)，并且该方案额外集成了自修复系统。
+相比于传统的 UI Testing，行为驱动测试（BDT，Behavior-Driven Testing，类似的概念还有用于软件工程开发领域的 BDD，Behavior-Driven Development）只专注于 App 在某一操作后的表现行为是否如预期，而不关心表现行为具体是怎么实现的。RW 这篇文章介绍了 BDT 的概念，并通过一个例子生动形象地教学了如何使用 Quick 和 Nimble 两个测试框架进行行为驱动测试。对于想通过优化测试流程来提高项目质量的同学，这篇文章的内容很值得阅读与尝试。
 
-### 🐎 [How To Keep Learning After 50 and Other Ways to Hack Your Brain at any Age](https://www.raywenderlich.com/189082/how-to-keep-learning-after-50-and-other-ways-to-hack-your-brain-at-any-age)
+### 🐎 [Video Depth Maps Tutorial for iOS: Getting Started](https://www.raywenderlich.com/185885/video-depth-maps-tutorial-for-ios-getting-started)
 
-这篇文章通过介绍了“神经可塑性”（Neuroplastcity）理论，论证了活到老、学到老是有科学依据的。不仅如此，该文还提出年龄逐渐变大之后如何“hack”自己的大脑来让自己更有效的学习的方法。有趣的是，文章为了讨论这个话题，还邀请了 25 名年长的艺术家、教练和程序员来参与调查，他们中几乎所有都在持续的学习，尤其是其中还有从 Fortran 一路写到 Swift 的程序员，可以说是相当资深了。
+iOS 11 推出了一个全新的特性：针对双摄像头设备录制的视频可以提供深度信息。这对于视频处理而言是一个巨大的进步，在以前纯基于 2D 图像分析的基础上，结合深度信息可以更轻松的实现背景虚化、风格变换等很 fancy 的效果。
 
-作为焦虑的准中年程序员，这篇文章对我的触动可谓是很大的。除了内容本身值得思考之外，文风读起来就像《老人与海》那样充满力量感。值得收藏！
+Raywenderlich 这篇文章介绍了这个特性的应用，文章秉承其一贯的优点：非常易读且结合实践，建议做音视频的同学可以阅读，尽早尝试在业务中应用这个新特性。
 
-### 🐢 [Behind-the scenes improvements in Swift 4.1](https://medium.com/@slavapestov/behind-the-scenes-improvements-in-swift-4-1-269dd56e30c2)
+### 🐕 [实现一个自定义检查规范的 Clang 插件](https://www.jianshu.com/p/c27b77f70616?utm_campaign=hugo&utm_medium=reader_share&utm_content=note)
 
-掌握编程语言的设计与实现一直以来都处于技术圈鄙视链的顶端，相信绝大多数程序员都曾经跃跃欲试。如果你是对 Swift 语言的实现原理感兴趣的同学，一定不要错过这篇文章。
+作者从 **给OC代码添加类型检查** 的需求入手，大致介绍了一下 **Clang 插件能做什么** 和 **Clang插件怎么去开发** 两件事情。对于想尝试 **Clang插件开发** 的人来说，是一篇不错的参考文章。
 
-文章标题看上去好像也就是列举一下 Swift4.1 一些改进，但实际上是针对 Swift 语言设计上面临的诸多问题和解决方案进行了深入讨论，包括但不限于为什么 protocol 中默认实现的方法不能返回 `self`，OC 类桥接到 Swift 中都发生了什么，以及泛型参数支持中父子关系如何实现等等。看完后对于”为什么 4.1 的编译速度好像变快了？”以及”Swift 的 ABI 什么时候才能稳定？”这两个经典问题，你应该会有自己的答案。
+### 🐕 [What's New in Swift 4.2](https://www.hackingwithswift.com/articles/77/whats-new-in-swift-4-2)
 
+Swift 4.2 马上要发布了，作者简单介绍了一下 4.2 已经落实的功能。
 
-### 🐕 [工程师如何在工作中提升自己？](https://mp.weixin.qq.com/s/DwDzOcQZIK9vd6FQTyuIWQ)
+- **Enum** 新增 **CaseIterable** 协议，支持 **allCases** 属性；
+- 新增编译标记 `#warning` 和 `#error`；
+- 动态成员变量查找 `@dynamicMemberLookup`, 这是一个比较有意思的改动，是 **Chris Lattner** 为了支持 **Python** 而加上的。推荐阅读 - [关于这个改动的讨论](https://forums.swift.org/t/se-0195-introduce-user-defined-dynamic-member-lookup-types/8658/126)
+- 布尔值切换 `toggle()`；
+- 集合移除支持过滤器。
 
-美团点评技术团队刘丁对工程师发展的一些思考和总结，写的很全面。文章第一部分阐述了一些学习的原则；二部分分析了作者在工作中碰到和看到的一些典型困惑；第三部分剖析架构师的能力模型，让大家对目标所需能力有一个比较清晰的认知。
+中文版可以看一下 @知识小集 的这篇 [文章](https://mp.weixin.qq.com/s/9LkThhKnjsZS6y5VmaxwcA)。
 
-### 🐎 [如何快速成长为技术大牛](https://mp.weixin.qq.com/s/t1P0mw9Hf4y27EiZB2biXw)
+### 🐕 [metalkit.org 全站翻译](https://juejin.im/post/5a31fcdc51882531b15b8294)
 
-技术人员`天天写业务代码还加班，如何才能成为技术大牛？`，文章列出了一些典型的误区及正确做法：**Do more**、**Do better**、**Do exercise**。
+推荐一个学习 Metal 的资源：[`metalkit.org`](http://metalkit.org) 有一系列 MetalKit 教程，网友 [@XanderXu](https://github.com/XanderXu) 将其翻译成中文，推荐给对 Metal 有兴趣的同学。
 
-### 🐎 [Swift Tip: Local Computed Variables](https://www.objc.io/blog/2018/04/10/local-vars/)
+### 🐢 [深入剖析 JavaScriptCore](https://ming1016.github.io/2018/04/21/deeply-analyse-javascriptcore/)
 
-本文介绍了一种通过在函数体内部声明计算属性从而实现局部代码复用的编码方法，不过也仅仅是代码复用，性能方面木有任何提升，类似于一个局部函数，感兴趣的同学可以了解一下。
+现在大前端的发展大潮下，JS 与客户端结合越来越紧密，大家都知道 JS 可以任意下发代码，在运行期动态执行，这一切都是通过 JavaScriptCore 这个 JS 引擎来实现的，本篇作者会带着大家深入剖析 JavaScriptCore 最底层的工作原理，去探索 JS 代码从编译到执行都是怎样运作的，内部都包含了哪些模块，最后还介绍了除了 JavaScriptCore 之外其他的 JS 引擎。
 
-### 🐕 [读 SnapKit 和 Masonry 自动布局框架源码](https://ming1016.github.io/2018/04/07/read-snapkit-and-masonry-source-code/)
+### 🐎 [iOS 应用逆向工程资料汇总](https://everettjf.github.io/2018/01/15/ios-app-reverse-engineering-stuff/)
 
-介绍了主流 AutoLayout 布局框架 SnapKit 和 Masonry 源码结构。SnapKit 的设计思路很好理解，也有值得学习的设计经验。如果自己先尝试读读源码再看这篇文章会比较好理解。
+逆向是一个神秘有趣的领域，很多需求借助逆向可以看看其他 App 怎么实现的，这两年也有若干常用工具发生了变化，产生了一些新的工具。这篇文章总结下基础的 App 逆向的方法，也全方位收集了多种资料包括工具 / 书籍 / 文章 / 论坛。
 
-### 🐢 [11 Tips for Working on the iPad](https://www.macstories.net/ios/11-tips-for-working-on-the-ipad/)
+### 🐕 [Making your iOS application easy to read with these simple steps.](https://medium.com/ios-os-x-development/making-your-ios-application-easy-to-read-with-these-simple-steps-b63067900b72)
 
-MacStories 整理了 11 条指南和小窍门，帮你提高 iPad 在 iOS 11 下的生产力。从外接键盘推荐和快捷键到手势和 Siri，全都是 Federico Viticci 日常使用 iPad Pro 的小技巧。
+优秀的程序员会用尽可能简单的方式来解释他们的代码，几个步骤，让你的 iOS 代码容易阅读。理解代码不应该是去理解“如何”实现的，而是要理解想要“达成”什么。
 
-### 🐕 [iOS 中制作原型动画的一些方式](https://medium.com/s23nyc-tech/prototyping-animations-in-swift-97a9cfb1f41b)
+### 🐢 [How to Make a Game Like Candy Crush with SpriteKit and Swift: Part 1](https://www.raywenderlich.com/180638/how-to-make-a-game-like-candy-crush-with-spritekit-and-swift-part-1)
 
-介绍了两种动画原型的制作方式。利用 Xcode 的 playground 和 PaintCode。在我看来这两种方式其实都有缺点。playground 编译速度太慢并且调参还是用代码。效果基本靠蒙。PaintCode 适用范围太局限。基本都是绘制路径。现在最强的的原型工具应该是 Principle。
+这个教程分为三个部分，教你如何使用 SpriteKit 和 Swift 制作一款类似 [Candy Crush Saga（糖果传奇）](https://itunes.apple.com/us/app/candy-crush-saga/id553834731?mt=8)的游戏。在这个教程中可以学习到与 Swift 有关的枚举、泛型、下标、闭包和扩展等知识，还可以学习到游戏的架构和最佳实践。
 
-### 🐎 [fastlane 发布 CI aplha 版本](https://github.com/fastlane/ci/releases/tag/1.0.0.alpha.1)
+### 🐕 [RTL 适配历程](https://www.jianshu.com/p/3383ca5f6de0)
 
-alpha 版本发布了。其实关于公司的自动化也是老生常谈的问题了。
-体验比较好的自动化配置在我看来是，Slack + Xcode server + Fastlane + Phabricator + Arcanist + Trello(jira)。有兴趣的同学可以研究一下。
+RTL 语言（如阿拉伯语）的适配一直是一个比较令人头疼的问题，本文以 [Apple 官方文档](https://link.jianshu.com/?t=https%3A%2F%2Fdeveloper.apple.com%2Flibrary%2Fcontent%2Fdocumentation%2FMacOSX%2FConceptual%2FBPInternational%2FSupportingRight-To-LeftLanguages%2FSupportingRight-To-LeftLanguages.html) 为基础同时结合作者的自身实践，从布局、手势、图片等多个方面对 iOS 9 之后的 RTL 适配做了详细的归纳与总结，同时给出了具体的示例代码，有相应需求的同学绝对不要错过。
 
 ## 工具
 
-### [IBM Watson Services for Core ML](https://developer.apple.com/ibm/)
+### [谷歌开源 iOS 辅助功能自动测试框架 GTXiLib](https://opensource.googleblog.com/2018/03/open-sourcing-gtxilib-accessibility.html)
 
-[Watson Services](https://www.ibm.com/watson/products-services/) 是 IBM 的人工智能实验室提供对外的 AI 服务，包含了聊天对话/视觉识别/语音处理/语言翻译等多方面能力，而 IBM Watson Services for Core ML 是 IBM 与苹果合作的，将 Watson Services 的 AI 能力与苹果的 CoreML 相结合移动端 AI 服务，以 SDK 的形式接入移动端，方便开发者快速构建具有 AI 能力的 App。
+[GTXiLib](https://github.com/SwiftOldDriver/iOS-Weekly/issues/318) 采用 Objective-C 编写，能与现存的 XCTests 测试框架整合。并在 XCTest 结束调用 tearDown 前，执行所有注册的可用性检查。当 GTXiLib 检测失败时，XCTest 的测试也会失败，两者相辅相成，能够帮助开发者更好的为每个人提供无障碍服务。
 
-### [苹果产品购买时机建议](https://buyersguide.macrumors.com/)
+## 代码
 
-苹果更新其产品的时候往往是该产品的最佳购买时机，如果错过了，那么可以在这个网站上找到购买建议，网站会根据该产品距离上次更新的时长，以及历史以来的平均更新周期给出指导，并收集了产品相关的最新传闻给与你作为参考。
+### [JPVideoPlayer 3.0 使用介绍](https://juejin.im/post/5ad168c2518825555e5e44dd)
 
-## 内推
+JPVideoPlayer 是我使用过最棒的基于 AVPlayer 的封装库。曾经在某个在足球项目中深度使用过。当时除了下载这个功能还不完善其他使用体验接近完美。比如，一句话就可以把任何 View 当做播放容器。
+现在作者重构了项目的边下边播功能和 Cell 中的内嵌播放器功能。只能说，如果你的项目中有这类需求，那么 JPVideoPlayer 是不二选择。
+另外，代码的结构和风格也值得阅读。
 
-### [奇志信息科技: 杭州/广州 iOS 工程师](https://www.lagou.com/jobs/3689131.html?source=pl&i=pl-4)
+### [Swift Tagged](https://github.com/pointfreeco/swift-tagged)
 
-我（[@没故事的卓同学](https://weibo.com/1926303682/profile)）现在的公司，Swift 开发，应用支持从 iOS 10 开始，杭州和广州都有研发团队，无人机应用方向。iOS、Android、前端、UI 都招，感兴趣的朋友欢迎简历投到 hr@kiwiinc.net 。
+同样都是 id，同样都可以用 `Int` 来表示，但用户的 id 和文章的 id 明显是不能混用在一起的，Swift Tagged 这个库就为我们提供了一种便利的类型声明方式 `typealias Id = Tagged<User, Int>`，能够让我们在编译期避免字段误传的问题。
 
-### [上海享物说网络科技有限公司：上海 iOS 工程师](https://www.lagou.com/jobs/4260410.html?source=pl&i=pl-0)
-
-我 ([@EyreFree](https://weibo.com/eyrefree777)) 现在所在的公司，位于上海宜山路地铁站附近，主营内容为二手互送社区，Swift 开发，应用支持从 iOS 9 开始。除 iOS 职位以外，还有 Web 前端 / Android 工程师等岗位空缺，求三年左右经验的大佬，三餐供应，住宿补贴。感兴趣的朋友欢迎简历投到 eyrefree@eyrefree.org。
+BTW，这是 Kickstarter 两位前任工程师，创办的网站 [Point Free](https://www.pointfree.co/episodes/ep12-tagged) 出品的一部分内容。
 
 ## 关注我们
 
@@ -114,11 +119,10 @@ alpha 版本发布了。其实关于公司的自动化也是老生常谈的问�
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@叶孤城](https://weibo.com/u/1438670852)，[@aaaron7](https://weibo.com/aaaron7)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)， [@叶孤城](https://weibo.com/u/1438670852)，[@aaaron7](https://weibo.com/aaaron7)
 
 ## 说明
 
 🚧 表示需翻墙，🌟 表示编辑推荐
 
 预计阅读时间：🐎 很快就能读完（1 - 10 mins）；🐕 中等 （10 - 20 mins）；🐢 慢（20+ mins）
-
