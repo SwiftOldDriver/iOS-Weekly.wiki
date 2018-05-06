@@ -1,113 +1,121 @@
-# 老司机 iOS 周报 #16 | 2018-04-23
+# 老司机 iOS 周报 #17 | 2018-05-02
 
-![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/raw/master/assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png)
 
-老司机 iOS 周报，只为你呈现有价值的信息。
+欢迎 [@方秋枋](https://weibo.com/100mango) 加入周报的编辑的队伍。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
-## 专栏
-### [钟颖的开发笔记](https://xiaozhuanlan.com/devnotes)
-
-钟颖前后供职于腾讯、阿里巴巴、微软，同时也是业内知名的独立开发者，个人开发过 Pin，JSBox 等备受好评的高质量应用。『钟颖的开发笔记』记录了他的一些开发经验与技能，内容主要有：
-
-- 独立开发经验（Pin & JSBox）
-- 通用编程技能
-- 大公司面试与研发流程（BAT & 微软）
-- iOS 与 Mac 领域相关技能
-- 我的应用相关的故事
-
-比如本期周报的[『JavaScriptCore 与 Promise 那点事』](#-javascriptcore-与-promise-那点事)就是出自他的小专栏，专栏内已产出 6 篇心得，目前仅需 ¥64 即可订阅。
-
 ## 新闻
 
-### [非 Touch Bar 版 13 寸 MacBook Pro 存电池隐患，苹果将免费修理](https://www.apple.com/cn/support/13inch-macbookpro-battery-replacement/)
+### [Swift for TensorFlow 正式发布](https://github.com/tensorflow/swift)
 
-> Apple 已经确定，少数 13 英寸 MacBook Pro（无触控栏）电脑的某个组件可能会出现故障，导致内建电池发生膨胀。这并不是安全问题，Apple 会免费更换符合条件的电池。受影响的设备生产日期在 2016 年 10 月至 2017 年 10 月之间，根据产品序列号确定电池是不是符合更换条件。
+TensorFlow 社区在 TensorFlow Dev Summit 2018 上宣布将开源 Swift for TensorFlow 项目，现在终于正式发布了，这里是[源码](https://github.com/google/swift/tree/tensorflow)及示例 [Models](https://github.com/tensorflow/swift-models).
+
 
 ## 文章
 
-### 🐢 🌟 [深入理解 iOS Rendering Process](https://juejin.im/post/5ad3f1cc6fb9a028d9379c5f)
+### 🐢 🌟 [iOS 新闻类 App 内容页技术探索](https://dequan1331.github.io)
 
-文章深入的介绍了一下 iOS 的渲染机制，从整体的 iOS 渲染架构总览，到 OpenGLES 与 Core Graphics 的渲染管道，再到渲染提交前的 Layout Display Prepare Commit ，最后又介绍了一下 animation 的动画实现，更深刻的了解了渲染机制有助于在日常的开发工作中遇到渲染性能问题时，能够梳理归纳检测问题代码的思路。
+文章针对新闻类 App 内容页的技术实现进行了探索和分析。并将成果封装成三个框架：[HybridPageKit](https://github.com/dequan1331/HybridPageKit)、[ReusableNestingScrollview](https://github.com/dequan1331/ReusableNestingScrollview) 以及 [WKWebViewExtension](https://github.com/dequan1331/WKWebViewExtension)。
 
-### 🐕 [JavaScriptCore 与 Promise 那点事](https://xiaozhuanlan.com/topic/9631852407)
+文章不仅从技术方案选择，组件化架构，加载速度优化给我们高屋建瓴地展示了新闻类的 Hybrid 技术应该如何构建，更重要地是开启了我们的脑洞：Hybrid 应该怎么玩才有意思。不是简单地嵌入 WebView，使用一下 JSBridge 就是 Hybrid 了。而是取长补短，让 WebView 和 Native 技术携手构造更优秀的应用体验，创造属于自己的小程序框架和能力。
 
-文章使用 [JavaScriptCore](https://developer.apple.com/documentation/javascriptcore) 构建一个 JavaScript 和 Native 代码混合的环境。为了解决 JavaScript 里的 [Callback Hell](http://callbackhell.com/) 引出 [Promise 对象](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)，并实现一个 Native 的 [Thenable](https://javascript.info/promise-chaining) 对象，达到在 Native 环境下实现 Promise 的函数的效果。
+### 🐢 🌟 🚧 [Code Review Best Practices](https://medium.com/@palantir/code-review-best-practices-19e02780015f)
 
-### 🐕 🚧 [Conditional conformances in Swift](https://medium.com/@johnsundell/conditional-conformances-in-swift-f6601d40aabb)
+非常细致的介绍了 code review 的整个流程。
 
-介绍了 Swift 4.1 新引入的特性 Conditional Conformaces 的基本用法以及优势，并分析了两个实用场景：递推设计（Recursive design）和多重请求（Multipart request）。
+- 为什么需要，是什么，什么时候需要 code review
+- 在 code review 前需要做哪些准备工作
+- 如何执行 code review
+- code review 的一些示例
 
-### 🐢 [Behavior-Driven Testing Tutorial for iOS with Quick & Nimble](https://www.raywenderlich.com/182118/behavior-driven-testing-tutorial-ios-quick-nimble)
+### 🐕 [Securing iOS Certificates using Modern Cryptography](https://medium.com/xcblog/secure-ios-certificates-using-modern-cryptography-3441bf8661a4)
 
-相比于传统的 UI Testing，行为驱动测试（BDT，Behavior-Driven Testing，类似的概念还有用于软件工程开发领域的 BDD，Behavior-Driven Development）只专注于 App 在某一操作后的表现行为是否如预期，而不关心表现行为具体是怎么实现的。RW 这篇文章介绍了 BDT 的概念，并通过一个例子生动形象地教学了如何使用 Quick 和 Nimble 两个测试框架进行行为驱动测试。对于想通过优化测试流程来提高项目质量的同学，这篇文章的内容很值得阅读与尝试。
+文章的主题为使用现代加密技术保护 iOS 证书（certificates）。我们平时测试，提交应用到AppStore 都需要用到苹果给我们的开发证书。阅读本文，我们可以学习到如何通过 openSSL 对 iOS 开发证书进行加密。
 
-### 🐎 [Video Depth Maps Tutorial for iOS: Getting Started](https://www.raywenderlich.com/185885/video-depth-maps-tutorial-for-ios-getting-started)
+### 🐕 [Design Patterns by Tutorials: MVVM](https://www.raywenderlich.com/192471/design-patterns-by-tutorials-mvvm)
 
-iOS 11 推出了一个全新的特性：针对双摄像头设备录制的视频可以提供深度信息。这对于视频处理而言是一个巨大的进步，在以前纯基于 2D 图像分析的基础上，结合深度信息可以更轻松的实现背景虚化、风格变换等很 fancy 的效果。
+MVVM 作为解决 MVC(Massive View Controller) 最有效的解决方案，已经成为 iOS 程序员的必学模式之一。Ray 的这篇文章抛开传统设计模式教学那种枯燥的说教，而是先手把手的使用 MVVM 的方式来实现一个小 Demo，简单易懂。值得一提的是，这是很少的纯 MVVM 教程，不像大多数 MVVM 教程都喜欢打包讲一些 reactive 和 data binding 的东西，适合萌新选手。
 
-Raywenderlich 这篇文章介绍了这个特性的应用，文章秉承其一贯的优点：非常易读且结合实践，建议做音视频的同学可以阅读，尽早尝试在业务中应用这个新特性。
+### 🐕 [Blurring the Lines Between MVVM and VIPER](https://medium.com/developermind/blurring-the-lines-between-mvvm-and-viper-dcb3dc9815ac)
 
-### 🐕 [实现一个自定义检查规范的 Clang 插件](https://www.jianshu.com/p/c27b77f70616?utm_campaign=hugo&utm_medium=reader_share&utm_content=note)
+VIPER 是又一个移动开发中流行的设计模式，初看 VIPER 中各个模块的分工，总会觉得和 MVVM 其实是有几分神似。这篇文章通过仔细分析 MVVM 和 VIPER 中各个组件的责任划分，认为 MVVM 本质就是只有 V I 和 E 的 VIPER。当业务变得复杂时，VIPER 可以衍生出 Presenter 和 Router 来保证职责划分，所以一个动态调整的 VIPER 模式相比简单的 MVVM 应该是一个更优的实践。
 
-作者从 **给OC代码添加类型检查** 的需求入手，大致介绍了一下 **Clang 插件能做什么** 和 **Clang插件怎么去开发** 两件事情。对于想尝试 **Clang插件开发** 的人来说，是一篇不错的参考文章。
+本文讨论内容有趣，但其思路和论证方法，都值得借鉴。
 
-### 🐕 [What's New in Swift 4.2](https://www.hackingwithswift.com/articles/77/whats-new-in-swift-4-2)
+### 🐎 [Why you should not name your @IBActions didTapButton](http://blog.cocoafrog.de/2018/04/12/How-to-name-IBActions.html)
 
-Swift 4.2 马上要发布了，作者简单介绍了一下 4.2 已经落实的功能。
+我们有时会在代码中看到 @IBAction 方法被命名为 `didTapCancelButton`、`didTapSaveButton` 或是 `didHitSend`、`cancelButtonTapped` 等类型的名称。但我认为这样是错误的，首先因为 Target-Action 是命令模式而不是委托模式，应该命名为 `undo`、`deleteBackward`、`lowercaseWord` 或 `scrollToEndOfDocument` 这样的名字。其次我们在编译时并不知道 sender 具体是谁，所以我们不应在方法名称中指定 sender 的类型。
 
-- **Enum** 新增 **CaseIterable** 协议，支持 **allCases** 属性；
-- 新增编译标记 `#warning` 和 `#error`；
-- 动态成员变量查找 `@dynamicMemberLookup`, 这是一个比较有意思的改动，是 **Chris Lattner** 为了支持 **Python** 而加上的。推荐阅读 - [关于这个改动的讨论](https://forums.swift.org/t/se-0195-introduce-user-defined-dynamic-member-lookup-types/8658/126)
-- 布尔值切换 `toggle()`；
-- 集合移除支持过滤器。
+### 🐢 [SceneKit 与 ARKit 专题](https://juejin.im/post/5a322530f265da43062ac948)
 
-中文版可以看一下 @知识小集 的这篇 [文章](https://mp.weixin.qq.com/s/9LkThhKnjsZS6y5VmaxwcA)。
+[SceneKit 系列文章](https://juejin.im/post/5a322530f265da43062ac948)是作者在学习 Ray Wenderlich 的 SceneKit 教程《3D Apple Games by Tutorials》时做的学习笔记与心得体会，共有26篇文章，内容翔实。[ARKit 专题文章](https://juejin.im/post/5a976cb3f265da4e87010184)还在持续更新中，包括制作类似 AR Stack 游戏的教程、对官方 AR Demo 的解读以及对 ARKit 1.5 新增的图片识别功能的介绍等等。
 
-### 🐕 [metalkit.org 全站翻译](https://juejin.im/post/5a31fcdc51882531b15b8294)
+<<<<<<< HEAD
+### 🐢 [Care and Feeding of Xcode Configurations](http://americanexpress.io/care-and-feeding-of-xcode-configurations)
 
-推荐一个学习 Metal 的资源：[`metalkit.org`](http://metalkit.org) 有一系列 MetalKit 教程，网友 [@XanderXu](https://github.com/XanderXu) 将其翻译成中文，推荐给对 Metal 有兴趣的同学。
+Xcode 默认的 `build setting` 机制在团队协作中经常会因误操作等原因导致编译问题，文章介绍了引入 `xcconfig` 文件来解决此类问题(如果你使用了 `Cocoapods`，那么你已经引入了)，由此带来 `share configurations`、`change history` 等好处，最后还介绍了如何组织 `xcconfig` 文件以及一些 `ProTips`。
 
-### 🐢 [深入剖析 JavaScriptCore](https://ming1016.github.io/2018/04/21/deeply-analyse-javascriptcore/)
+## 设计
+=======
+### 🐎 [Custom Keyboard Extensions: Getting Started](https://www.raywenderlich.com/180180/keyboard-extensions)
+>>>>>>> origin/master
 
-现在大前端的发展大潮下，JS 与客户端结合越来越紧密，大家都知道 JS 可以任意下发代码，在运行期动态执行，这一切都是通过 JavaScriptCore 这个 JS 引擎来实现的，本篇作者会带着大家深入剖析 JavaScriptCore 最底层的工作原理，去探索 JS 代码从编译到执行都是怎样运作的，内部都包含了哪些模块，最后还介绍了除了 JavaScriptCore 之外其他的 JS 引擎。
+自定义键盘扩展的入门教程，从 0 到 1 的讲解如何创建一个摩尔斯电码键盘，包括自定义键盘的界面，自适应键盘配色方案，自动纠正和建议，请求权限等内容。
 
-### 🐎 [iOS 应用逆向工程资料汇总](https://everettjf.github.io/2018/01/15/ios-app-reverse-engineering-stuff/)
+### 🐢 [A Better MVC](https://davedelong.com/blog/2017/11/06/a-better-mvc-part-1-the-problems/)
 
-逆向是一个神秘有趣的领域，很多需求借助逆向可以看看其他 App 怎么实现的，这两年也有若干常用工具发生了变化，产生了一些新的工具。这篇文章总结下基础的 App 逆向的方法，也全方位收集了多种资料包括工具 / 书籍 / 文章 / 论坛。
+很多 iOS 开发不喜欢 MVC，因为 iOS 中的 MVC，往往违反封装原则，且容易形成臃肿的 ViewController。解决封装原则的问题，可以通过引入一个协调器（Coordinator），所有的子视图控制器或者视图，只负责显示，而如何显示它们，则委托给协调器去处理。 ViewController 臃肿的问题，需要知道，1 View Controller ≠ 1 screen of content， 可以将一个页面，分割成一个一个的子 ViewController，去负责页面元素的显示，而主 ViewController 只作为协调器存在。
 
-### 🐕 [Making your iOS application easy to read with these simple steps.](https://medium.com/ios-os-x-development/making-your-ios-application-easy-to-read-with-these-simple-steps-b63067900b72)
+该文作者近期参加了『[App Builders 2018](#-app-builders-2018)』，并也针对这个主题进行了分享，有兴趣的读者可以到 YouTube 上面观看这个分享视频——[Dave DeLong - A Better MVC](https://www.youtube.com/watch?v=YWVzCd5FYbs&index=20&list=PLLcE3DL3f5BzR14FYTO9w0l5REVVSDNB4&t=0s)。
 
-优秀的程序员会用尽可能简单的方式来解释他们的代码，几个步骤，让你的 iOS 代码容易阅读。理解代码不应该是去理解“如何”实现的，而是要理解想要“达成”什么。
+### 🐕 [iOS App 的加固保护原理](http://www.cnblogs.com/163yun/p/8867975.html)
 
-### 🐢 [How to Make a Game Like Candy Crush with SpriteKit and Swift: Part 1](https://www.raywenderlich.com/180638/how-to-make-a-game-like-candy-crush-with-spritekit-and-swift-part-1)
+出自网易杭研的一篇对 iOS App 加固保护原理深度分析的好文。文中从如何对 App 破解出发，从以下 4 个大点阐述了 App 的加固原理：
 
-这个教程分为三个部分，教你如何使用 SpriteKit 和 Swift 制作一款类似 [Candy Crush Saga（糖果传奇）](https://itunes.apple.com/us/app/candy-crush-saga/id553834731?mt=8)的游戏。在这个教程中可以学习到与 Swift 有关的枚举、泛型、下标、闭包和扩展等知识，还可以学习到游戏的架构和最佳实践。
+- 字符串混淆
+- 类名、方法名混淆
+- 程序结构混淆加密
+- 反调试、反注入等一些主动保护策略
 
-### 🐕 [RTL 适配历程](https://www.jianshu.com/p/3383ca5f6de0)
+### 🐢 🌟 🚧 [Playground driven development in Swift](https://medium.com/flawless-app-stories/playground-driven-development-in-swift-cf167489fe7b)
 
-RTL 语言（如阿拉伯语）的适配一直是一个比较令人头疼的问题，本文以 [Apple 官方文档](https://link.jianshu.com/?t=https%3A%2F%2Fdeveloper.apple.com%2Flibrary%2Fcontent%2Fdocumentation%2FMacOSX%2FConceptual%2FBPInternational%2FSupportingRight-To-LeftLanguages%2FSupportingRight-To-LeftLanguages.html) 为基础同时结合作者的自身实践，从布局、手势、图片等多个方面对 iOS 9 之后的 RTL 适配做了详细的归纳与总结，同时给出了具体的示例代码，有相应需求的同学绝对不要错过。
+文章详细描述了如何去构建一个基于 Playground 的 App 开发环境，对于经常要开发 UI 界面的开发者来说，使用作者介绍的这一套流程，可以大大提高自己的开发效率。
+
+### 🐎 [Codable vs. ObjectMapper](https://medium.com/bbc-design-engineering/codable-vs-objectmapper-af5fe8e8efd5)
+
+作者分析了 Codable 和 ObjectMapper 的区别，Codable 相对来说比较简单易用，而 ObjectMapper 提供了更多高级功能，例如数据转换，数据验证，可读性更强的错误信息等等。并且作者也扩展了 Codable ，实现 ObjectMapper 的这几个主要的 feature，让我想起了之前看过的另一个项目 [AnyCodable](https://github.com/Flight-School/AnyCodable)。想要扩展 Codable 但无从下手的同学可以考虑看看。
+
+### 🐎 [Inspect your app’s Documents directory in the Files.app](https://twitter.com/olebegemann/status/987346188591681536)
+
+小技巧，如果我们在 `Info.plist` 中设置了 `LSSupportsOpeningDocumentsInPlace=YES` 和 `UIFileSharingEnabled=YES`，就能够从苹果官方的文件管理器 [Files](https://itunes.apple.com/cn/app/Files/id1232058109?mt=8) 对 App 的 Documents 目录进行查看，更多信息可参考 [苹果官方文档](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/LaunchServicesKeys.html#//apple_ref/doc/uid/TP40009250-SW13)。
+
+### 🐕 [网易HubbleData无埋点SDK在iOS端的设计与实现](https://neyoufan.github.io/2017/04/19/ios/%E7%BD%91%E6%98%93HubbleData%E6%97%A0%E5%9F%8B%E7%82%B9SDK%E5%9C%A8iOS%E7%AB%AF%E7%9A%84%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0/)
+
+这是一篇非常值得一看的文章，从代码埋点到可视化埋点再到无埋点，层层递进。更可贵的是，详细介绍了如何利用aop的方式实现无埋点的整个思路，和解决的一系列问题。从思想到方法都有了。
+
+### 🐢 [Reimplementation of Implicitly Unwrapped Optionals](https://swift.org/blog/iuo/)
+
+为了提升类型检查的一致性，Swift 的下个版本计划对 `ImplicitlyUnwrappedOptional ` 类型相关的一些操作进行重新实现，其实说到底所有的操作都是为了去掉 `ImplicitlyUnwrappedOptional ` 类型，这样可选值类型就剩 `Optional<T>`，`!` 则只是一个操作符而已，不包含 `ImplicitlyUnwrappedOptional ` 这个特殊类型的含义。不过小编看了下所有的改动，目测应该都是可以用代码迁移器搞定的，大家不用特别担心下个版本需要做代码的大变动。
+
+### 🐕 [Swift, Plist and Two Smoking Scripts](https://medium.com/rosberryapps/swift-plist-and-two-smoking-scripts-94bb54cbeded)
+
+有没有想过整个项目从前端到后端全部用 Swift 来开发？甚至包括脚本？本文介绍了怎样用 Swift 在十五分钟内开发一个能够帮助我们对项目设置进行检查的 Build Phase 脚本，值得一看。
 
 ## 工具
 
-### [谷歌开源 iOS 辅助功能自动测试框架 GTXiLib](https://opensource.googleblog.com/2018/03/open-sourcing-gtxilib-accessibility.html)
+### [What's New in Swift 终极版](https://www.whatsnewinswift.com)
 
-[GTXiLib](https://github.com/SwiftOldDriver/iOS-Weekly/issues/318) 采用 Objective-C 编写，能与现存的 XCTests 测试框架整合。并在 XCTest 结束调用 tearDown 前，执行所有注册的可用性检查。当 GTXiLib 检测失败时，XCTest 的测试也会失败，两者相辅相成，能够帮助开发者更好的为每个人提供无障碍服务。
+有人做了一个网站给 Swift，详细介绍每个版本的更新内容，你还可以选择具体的版本范围，然后就能看到这中间更新了什么。
 
-## 代码
+## 音视频
 
-### [JPVideoPlayer 3.0 使用介绍](https://juejin.im/post/5ad168c2518825555e5e44dd)
+### 🚧 [App Builders 2018](https://www.youtube.com/playlist?list=PLLcE3DL3f5BzR14FYTO9w0l5REVVSDNB4)
 
-JPVideoPlayer 是我使用过最棒的基于 AVPlayer 的封装库。曾经在某个在足球项目中深度使用过。当时除了下载这个功能还不完善其他使用体验接近完美。比如，一句话就可以把任何 View 当做播放容器。
-现在作者重构了项目的边下边播功能和 Cell 中的内嵌播放器功能。只能说，如果你的项目中有这类需求，那么 JPVideoPlayer 是不二选择。
-另外，代码的结构和风格也值得阅读。
+App Builders Conference 是由来自欧洲各国的 Android 和 iOS 移动开发者一起举办的分享交流会。本次大会在瑞士举行，目前 YouTube 上已经收录有该大会的 26 个直播视频，平均每个视频约 30 mins，分享的内容从 Google AR 到 iOS 的 CoreML，从 Swift 到 App 架构，方方面面都有涉及。
 
-### [Swift Tagged](https://github.com/pointfreeco/swift-tagged)
-
-同样都是 id，同样都可以用 `Int` 来表示，但用户的 id 和文章的 id 明显是不能混用在一起的，Swift Tagged 这个库就为我们提供了一种便利的类型声明方式 `typealias Id = Tagged<User, Int>`，能够让我们在编译期避免字段误传的问题。
-
-BTW，这是 Kickstarter 两位前任工程师，创办的网站 [Point Free](https://www.pointfree.co/episodes/ep12-tagged) 出品的一部分内容。
+其中本期周报中收录的『[A Better MVC](#-a-better-mvc)』一文也在该会上进行了分享。
 
 ## 关注我们
 
@@ -119,10 +127,11 @@ BTW，这是 Kickstarter 两位前任工程师，创办的网站 [Point Free](ht
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)， [@叶孤城](https://weibo.com/u/1438670852)，[@aaaron7](https://weibo.com/aaaron7)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)， [@叶孤城](https://weibo.com/u/1438670852)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)
 
 ## 说明
 
 🚧 表示需翻墙，🌟 表示编辑推荐
 
 预计阅读时间：🐎 很快就能读完（1 - 10 mins）；🐕 中等 （10 - 20 mins）；🐢 慢（20+ mins）
+
