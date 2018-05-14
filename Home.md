@@ -1,6 +1,6 @@
-# 老司机 iOS 周报 #18 | 2018-05-07
+# 老司机 iOS 周报 #19 | 2018-05-14
 
-![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/raw/master/assets/ios-weekly.png)
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png)
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -8,60 +8,92 @@
 
 ## 新闻
 
-### [知识小集推荐的值得关注的 iOS 博客](https://github.com/awesome-tips/blogs)
+### [Ulysses 13 将更好的支持代码展示](https://ulyssesapp.com/blog/2018/05/preview-code-blocks/)
 
-「 小集 」团队最近利用空余时间，整理了一些我们认为质量高的博客以及博主相关的信息，包括博客、微博、Github，后期我们会加上公众号和小专栏信息。博客的主题不限于移动开发，我们会持续收集各个领域的高质量内容。
+最好的 MarkDown 写作工具之一 Ulysses 对代码的展示一直不够友好，最近宣布将在下个版本中优化对代码段的展示，并且支持 github style。
 
+### [What's New In Vapor 3](https://geeks.brokenhands.io/blog/posts/whats-new-in-vapor-3)
+
+Vapor 3 对 Vapor 进行了彻底的重新设计，为未来几年的发展奠定了基础，让 Vapor 能够成长和进化为最好的服务器端 Swift 框架。Vapor 3 现在完美支持 Swift 4 的 `Codable`，并且从同步阻塞架构进化为异步非阻塞架构，同时还采用 Apple 新的开源服务器端框架 [SwiftNIO](https://github.com/apple/swift-nio) 来管理所有网络连接和 HTTP 解析。
+
+### [在 apple/swift 的 tensorflow 分支上开发 Swift for TensorFlow](https://forums.swift.org/t/swift-for-tensorflow-to-be-developed-on-tensorflow-branch-on-apple-swift-on-github/12595)
+
+[Swift for TensorFlow](https://www.tensorflow.org/community/swift) 的 Swift 编译器开发在 [google/swift](https://github.com/google/swift) 分支上，Ted Kremenek （Swift 项目新主管）和 Chris Lattner（Swift 之父）都认为将这个分支上的工作移动到 [Apple/Swift](https://github.com/apple/swift) 上直接开发，对 Swift 社区更有益处。这样会让 Swift 编译器开发的协同工作集中到一个中心，而且也能避免大家对于 Swift 产生方言的担忧。
+
+新分支 tensorflow 将会在近期创建，tensorflow 上开发的新功能，会通过 [Swift 发展流程](https://github.com/apple/swift-evolution)，将一部分合入 Swift 主分支，tensorflow 分支本身，也会密切追踪 Swift 主分支的更新。
+
+### [iOS 11 App 上传规则变化](https://developer.apple.com/news/?id=05072018a&utm_campaign=iOS%2BDev%2BWeekly&utm_medium=email&utm_source=iOS%2BDev%2BWeekly%2BIssue%2B351)
+
+2018 年 7 月份开始，所有上传 App Store 的应用都必须是基于 iOS 11 SDK 编译并适配 iPhone X 的分辨率。当然，Apple 也对上传流程做了进一步的优化。更多细节，请参照：[https://developer.apple.com/ios/submit/](https://developer.apple.com/ios/submit/)
 
 ## 文章
 
-### 🐕 [计算机系应届生求职指北](https://github.com/easychen/career-guide-for-cs-graduate)
+### 🐢 [AVAudioEngine Tutorial for iOS: Getting Started](https://www.raywenderlich.com/185090/avaudioengine-tutorial-for-ios-getting-started)
 
-两点之间，直线最短，方向对了，你走的就是捷径。
+音频处理一直是 iOS 开发中非常棘手的一部分，因为在 iOS 8 之前只能使用低级的、晦涩难懂的 Core Audio 框架，但随着 iOS 8 发布了高级的音频工具集 **AVAudioEngine**，我们不再需要深入挖掘 Core Audio 也可以实现音频处理，这篇教程会为你介绍如何使用这个新工具。
 
-文章分享了职业规划、校招、求职策略、技术职位选择、语言和技术栈的选择、技术栈的优化、简历的书写等经验，这些东西对于还在学校的计算机系的学生，非常有帮助，早点思考这些问题，未来能走的更顺利。
+### 🐎 [深入了解Flutter界面开发](https://mp.weixin.qq.com/s/z2r2OmnY7r7dQrkO8ndkFQ)
 
-### 🐕 [50 iOS Interview Questions And Answers Part 5](https://medium.com/@duruldalkanat/50-ios-interview-questions-and-answers-part-5-de6241374a8f)
+最近一段时间，通过学习浏览器内核的相关思想来做界面开发的框架层出不穷。从 Reactive Native、Samurai Native、Weex 到最近的 Flutter、Tangram，各个公司都结合自己的业务时间推出了对应的轮子。不过反过来想，轮子多的核心原因恰恰是其实目前还没有完美的轮子。
 
-50 道 iOS 面试题，有一些不错的知识点，还有 part1-4。如果有换工作的打算，建议细看，查缺补漏，技术面试时一些基础知识掌握不全的话很减分的。
+这篇文章并不是 Flutter 的教程，而是重点介绍了 Flutter 的渲染流程和原理，以及探讨了一些背后的 immutable 和 react 之间惺惺相惜的设计思想，很有价值。如果自己所在的团队有这类轮子需求的同学，一定不要错过。
 
-### 🐕 [小程序iOS客户端框架——控件事件逻辑框架与控件原生化](http://www.wxapp-union.com/portal.php?mod=view&aid=3942)
+### 🐎 [DEALING WITH DATES](http://martiancraft.com/blog/2018/05/dealing-with-dates/)
 
-作者在文中介绍了微信客户端如何为小程序的运行提供了框架支持，比如事件响应处理，页面缓存机制及控件原生化等。对于小程序实现原理感兴趣的同学可以看一下。
+时间对于在日常生活中的我们是简单的概念，但是在编程领域却是困难的。本文介绍了在 Apple 平台下，如何利用系统框架来对时间进行正确的处理。
 
-### 🐎 [Delegation in Swift](https://www.swiftbysundell.com/posts/delegation-in-swift)
+### 🐎 [Codable 与 JSONSerialization 性能测试](https://flight.school/articles/benchmarking-codable/)
 
-在日常开发中，我们一直和委托模式打交道。本文介绍了在 Swift 中实现委托模式的几种方式与其优缺点。本文除了介绍老生常谈的 `Protocol` 和 `Closures` 外，还提出通过 `Configuration types` 来使闭包的集合更清晰。
+Swift 4 的新功能 Codable 可以自动生成解析 JSON 的构造器，但这些自动生成的代码跟我们手写的有什么区别呢？这篇文章的作者写了一个性能测试去比较 JSONDecoder 和 JSONSerialization，文末作者表示虽然 Codable 生成的代码效率只有手动解析的一半，但比起这点性能消耗，绝大部分情况下 Codable 带来的便利更加重要。
 
-### 🚧 🐕 [Exploring Apps Without Jailbreaking](https://medium.com/@nathangitter/exploring-apps-without-jailbreaking-e932904f9863)
+### 🐢 [从源码看微信小程序启动过程](https://tech.youzan.com/weapp-booting/)
 
-英文文章，作者介绍了如何不越狱来挖掘探索一些 App 的实现，来判断 App 是原生 Native 的，还是 Webview/Phonegap 的，还是 ReactNative 的。通过对比 Button Touch Move 的一些操作，通过对比 Navigation 的切换动画效果，通过系统自带的 VoiceOver 的支持度，通过改变 iOS 系统动态字体，通过断网看查看 App 无网处理方式。有很多种方式可以用于粗略的判断一些 App。通过文中的多处交互细节我们能感受到，不同开发框架的一些‘一般’差异，可以看出大部分的情况下，原生 Native 在细节中的体验是非常的细腻到位的。
+这篇文章记录了作者经过 3 个礼拜研究后，对小程序框架的基本代码结构，启动流程以及程序实例化过程的理解，并且从小程序的启动流程入手一步步解答了“框架对传入的对象等到底做了什么”的疑问。
 
-但需要强调的是文中介绍的差异不足以做出 100% 肯定的结论，可以作为一个初步的判断与参考。这么多的细节并非是专属于某个框架的能力，其他框架就一定无法实现。只不过因为各个框架有他们常规的开发习惯与特点，有些细节不默认支持并不是做不到，而是出于跨平台的统一策略等原因。各个框架其实也有自己的定制与扩展能力去对这些细节进行定制化的开发。
+### 🌟 [Memory Leaks in Swift](https://medium.com/flawless-app-stories/memory-leaks-in-swift-bfd5f95f3a74)
 
-### 🐎 [Instagram的iOS原生代码热加载技术](https://mp.weixin.qq.com/s/K29u4BDmzKUIvIImyb22Cw)
+`Leaks` 相关的内容在业内虽然已经有很多文章了，但多数是以 OC 来做示例，文章从 Swift 角度讲 `Memory Leaks` 是什么、有哪些危害？为什么会发生 `Leak`？最后重点介绍了消除 `Leaks` 的几种方式。
 
-当年 13 个人就做到 3000 万用户的 Instagram，一直都是通过技术提升效率的标杆。这次介绍了他们原生代码热加载技术的实践，着实是一项令 Native 开发的程序员脸红心跳的技术。
+### 🐎 [Making illegal states unrepresentable](https://oleb.net/blog/2018/03/making-illegal-states-unrepresentable/)
 
-文章介绍了一种基于在模拟器上通过 `dlopen` 来动态加载新模块的技术，配合 ComponentKit 来使得 Native 代码也能像 Weex 和 H5 一样 watch 变更并实时刷新。虽然文中并没有提供能够手把手照做的细节，不过核心的思路都已经阐述，稍加研究应该可以落地。建议做业务较多但缺乏技术产出苦于没好轮子造的同学赶紧上手尝试，说不定今年的晋升就稳了呢？:D
+作者以 URLSession 为例，大致描述了如何通过 Swift 的强类型来消除不明确的状态。在编译器的帮助下，编写出更加逻辑缜密的代码。
 
-### 🐎 [iOS Springboard Security - Revisited](https://medium.com/@dfplaughton/ios-springboard-security-revisited-f55d7f057e4a)
+### 🚧 🐎  [Capture iOS simulator video for App Preview](http://www.avanderlee.com/workflow/capture-ios-simulator-video-app-preview/)
 
-本文介绍了一种在 iOS 的 App 切换页面替换 / 隐藏 App 原始缩略图的方法，有类似安全需求的同学可以作为参考。类似地，可以实现“后台模糊”效果，比如蚂蚁金服旗下的 [蚂蚁财富](https://itunes.apple.com/cn/app/AntWealth/id1025628019?mt=8) 就采用了类似的安全措施，感兴趣的同学可以参考这里的 [示例代码](https://github.com/EyreFree/VSCAM/tree/master/VSCAM/3rdPart/SecurityStrategy)。
+这里介绍了一个 XCode 模拟器的命令行小技巧，很方便的用简单的命令行来实现将模拟器中的操作录制成录像，方便上传到 AppStore 的录像展示之中，浏览该网页需要翻墙。
 
-### 🐎 [Facebook 工作体验小记（一）](https://mp.weixin.qq.com/s/2rCfTutHddKDnpwVHxhSPw)
+### 🐢 🌟 🚧 [Best iOS hacks from Twitter: March & April Edition](https://medium.com/flawless-app-stories/best-ios-hacks-from-twitter-march-april-edition-8b538f553c83)
 
-这次 Peak 老师分享了他在 fb 的工作体验，划重点：“我现在认为加班对于企业生长必要性是个彻底的伪命题”。希望国内的老板们早日明白一个企业成功靠的不是加班文化。
+3 月 和 4 月整理自 Twitter 的各种 iOS 开发、调试小技巧与冷知识，非常干的干货，推荐花时间仔细阅读，绝对会有所收获。
+
+## 设计
 
 ## 工具
 
-### [lobe.ai](https://lobe.ai/tour)
 
-Lobe 可以让开发者不需要撰写任何代码，即可为应用程式加入图像或是声音辨识等机器学习功能。开发者只需要将训练资料拖进 Lobe 工具视图中，Lobe 便能自动建立深度学习模型，并开始训练，训练结束之后，便能输出 TensorFlow 或 CoreML 格式，直接在程序上执行，或者模型存储于云端，使用 Lobe 提供的 API 将深度学习能力整合进程序中。
+## 代码
 
-### 🚧 [TeaCode](http://apptorium.com/teacode)
+库，代码段，开源app
 
-正在处于 Beta 的一个清新的代码段管理 + 文字生成器。相比其他文字生成器，它更懂代码。相比其他代码段管理器，它有灵活的生成规则。目前五折 12 刀，正式发布后的价格为 24 刀。
+## 书
+
+可选
+
+## 音视频
+
+### [RWDevCon 2018 Vault Video Bundle](https://store.raywenderlich.com/products/rwdevcon-2018-vault-video-bundle)
+
+此系列视频收费 $99，共 18 个主题：如 `Serialization in Swift`、`Auto Layout`、`Clean Architecture`、`Android`、`TDD`、`WKWebView`、`ARKit`、`Metal` 等，如对其中两个主题感兴趣也就值回票价了。
+
+## 内推
+
+### [丁香园丁香妈妈团队招中高级 iOS 工程师](https://www.liepin.com/job/1913949377.shtml?imscid=R000000075&ckid=533d5430df9380a3&headckid=533d5430df9380a3&pageNo=0&pageIdx0&totalIdx=0&sup=1&d_pageSize=40&siTag=kW6OQA_mI-f6OR9izNLFIw%7EfA9rXquZc5IkJpXC-Ycixw&d_headId=9ed780f47f2296b01fd302251c1dcb7e&d_ckId=9ed780f47f2296b01fd302251c1dcb7e&d_sfrom=search_fp&d_curPage=0&d_posi=0)
+
+新组建的团队，有电商方面开发经验优先，有意向请发送简历到 gp@dxy.cn
+
+### 百度文库 / 百度阅读，招聘 Android / iOS / Fe 高级 / 资深工程师
+
+百度文库 / 百度阅读，招聘 Android / iOS / 前端 高级 / 资深工程师，坐标北京百度科技园，有意向请发送简历到 wangdefu@baidu.com
 
 ## 关注我们
 
