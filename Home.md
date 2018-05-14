@@ -66,19 +66,6 @@ Swift 4 的新功能 Codable 可以自动生成解析 JSON 的构造器，但这
 
 3 月 和 4 月整理自 Twitter 的各种 iOS 开发、调试小技巧与冷知识，非常干的干货，推荐花时间仔细阅读，绝对会有所收获。
 
-## 设计
-
-## 工具
-
-
-## 代码
-
-库，代码段，开源app
-
-## 书
-
-可选
-
 ## 音视频
 
 ### [RWDevCon 2018 Vault Video Bundle](https://store.raywenderlich.com/products/rwdevcon-2018-vault-video-bundle)
