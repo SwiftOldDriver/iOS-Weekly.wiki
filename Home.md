@@ -1,174 +1,143 @@
-# 老司机 iOS 周报 #22 | 2018-06-04
+# 老司机 iOS 周报 #23 | 2018-06-18
 
-![ios-weekly](../assets/ios-weekly.png)
-老司机 iOS 周报，只为你呈现有价值的信息。
-
-你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
-
-本周将迎来 WWDC 18，我们会在掘金上参与 WWDC 专题文章的编写，周报将停更一周。
+![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png)
+上一周在[掘金](juejin.im)的支持下，我们联合“知识小集”、SwiftGG 针对 WWDC 18 一共完成了 28 篇技术文章。希望广大的开发者多多转发，不要错过：[老司机x知识小集xSwiftGG WWDC 18 专题目录](https://www.jianshu.com/p/6f95f7631d36)。
 
 ## 新闻
 
-### [Apple Silently Launched Creative Testing in App Store Search Ads](https://asostack.com/apple-secretly-launched-creative-testing-in-app-store-search-ads-761a9f7b8abb)
+### 🐎 [FB正在大规模重构React Native，预计今年发布](https://mp.weixin.qq.com/s/afJzC_Pya2S27tmmuSidzA)
 
-Apple 悄悄发布了针对 App Store 搜索广告的 Creative Testing 功能，移动开发者现在可以在 App Store 里测试不同的搜索广告。虽然这并不是很多人期待的 A/B 测试，但它为广告发布者提供了更多的权力，这篇文章详细解释了这个新功能的用法。
-
-## 专栏
-
-### 🌟 🐢 [深入 Decodable —— 写一个超越原生的 JSON 解析器](https://xiaozhuanlan.com/topic/8973560241)
-
-老司机 iOS 专栏最新一篇文章，带大家深入 Decodable，文章分为两个部分，第一部分讲 Decoder 的抽象，分析原生 JSONDecoder 的一部分实现，第二部分带着大家自定义一个 JSONDecoder，并且针对原生的不足，做一些针对性的优化，让自定义的 Decoder 拥有更强的性能和拓展性。
+这毫无疑问是个好消息，和原生代码的协同一直是 React Native 的一个痛点，Facebook 愿意亲自解决这个问题，这对 RN 生态的超级利好。业内一些公司选择 Weex 而不选择 RN 的原因就是因为 Weex 和 Native 之间交互更加方便，这样可以最大限度的复用自己积累的 Native code base(毕竟目前 iOS 业内没多少新项目， 大部分都是有一定历史包袱)。如果 RN 解决了这个问题想必会给 Weex 带来新的压力。
 
 ## 文章
 
-### 🌟 🐢 [Google Swift Style Guide](https://google.github.io/swift/)
+### 🌟 🐕 [Enumerating enum cases in Swift](https://oleb.net/blog/2018/06/enumerating-enum-cases/)
 
-这是一份非常具有实践意义的 style guide。全面、细致的介绍了各种规范，难能可贵的是有些地方还说明了为何选择了这样的规范。即使最后没有利用这份规范也可以看看一份规范包含了哪些方面，极富参考意义。
+本文介绍了 Swift 4.2 新引入了 `CaseIterable` 协议。因为 Enum 会自动实现 `CaseIterable`  的方法，所以作者先介绍了 `CaseIterable` 协议中 `allCases` 方法在 Enum 上的几种使用场景，其中就包括了在 TableView 上的使用。然后作者详细讲解了如何让其他类型去实现 `CaseIterable` 协议。这是 Swift 4.2 非常重要的一个新增项，值得关注！
 
-Linkedin 的 [swift style guide]( https://github.com/linkedin/swift-style-guide) 也是一份比较完整的 style guide。
+### 🐕 [iOS 流量监控分析](http://zhoulingyu.com/2018/05/30/ios-network-traffic/)
 
-### 🌟 🐢 [Core ML入门：构建一个简单的图像识别应用](http://swift.gg/2018/05/28/coreml-introduction/)
+在移动开发早期，流量监控一直是 APM 里很重要的部分。但随着 WiFi 覆盖率的提高以及流量资费的下降，客户端的流量监控渐渐显得不是那么重要了。饿了么基于自己的业务场景需要，分析比较了圈内各大已知 APM 流量监控方案的优缺点，最终实现了自己的流量监控模块。该文章对于加深理解 iOS 客户端内 HTTP 请求流程是很有帮助的。
 
-由 SwiftGG 翻译组翻译自 Sai Kambampati 的博客。文章一步一步地教大家实现一个基于 CoreML 的图像识别器，而且特别贴心的是，作者提供了一系列的 Demo 工程，让读者可以随意跳过一些准备步骤，提高学习效率。完整的 Demo 工程请在 [Github](https://github.com/appcoda/CoreMLDemo) 上查看。
+### 🐢 [SR-7380, Ambiguous KeyPath](http://matt.diephouse.com/swift/0/)
 
-### 🐢 [如何实现 App Store App 的自动下载](https://juejin.im/post/5b0a252d51882538b63af5c3)
-如果 App Store 是开源的，要按照以下步骤实现自动下载，我想对于绝大多数开发者，都不会是难事：
+> 作者是 GitHub 和 Apple 的前员工。
 
-1. 进入 App Store，切换 tab 到搜索界面
-2. 设置搜索关键字、搜索
-3. 进入列表页后，点击 App 进入详情页点击下载
-4. 根据提示完成登陆、下载，并在下载完成以后跳转到推荐 Tab
-5. 进入推荐 Tab 后，退出登陆
+作者在编码过程中发现 Swift `KeyPath` 的一个 bug，从定位和修复问题的过程非常清晰，值得一看。
 
-但不幸的是，App Store 并没有开源，这篇文章则通过逆向技术找到以上步骤所需要 API 并实现了自动下载，对于逆向初学者来说，这是一个很好的练手项目。
+Swfit 的编译前端是 `swiftc`(为什么不是 Clang ? 参考 https://www.youtube.com/watch?v=Ntj8ab-5cvE) 文章写了如何给编译器加参数让其打印出更多信息、如何生成 `AST(抽象语法树)`、`语义分析`如何做类型检查等。
 
-### 🐎 [黑苹果安装学院](https://github.com/huangyz0918/Hackintosh-Installer-University/blob/master/README-CN.md)
+> 关于 Swift 编译过程，可参考 [向开源的 Swift 贡献代码](https://academy.realm.io/cn/posts/tryswift-jesse-squires-contributing-open-source-swift/)
 
-自从苹果采用 Intel 的处理器，OS X 被黑客破解后可以安装在 Intel CPU 与部分 AMD CPU 的机器上。从而出现了一大批非苹果设备而使用苹果操作系统的机器，被称为黑苹果（Hackintosh）。这个仓库收集了各种型号的黑苹果安装方法。我们都知道， 黑苹果其实是一个具有潜在盗版性质的行为，因为它违反了苹果公司的 EULA 法案(EULA)。 所以这个 Github 仓库只是以安装黑苹果为一个引线，进而介绍和分享关于苹果操作系统的相关知识和系统的一些安装方法。
+### 🐕 [WWDC 中提到的浏览器 Fingerprinting 有多可怕？](https://juejin.im/post/5b17de31f265da6e397b70f4?from=timeline&isappinstalled=0)
 
-### 🐎 [这才是 WKWebview Cookie 管理的正确方式](https://www.jianshu.com/p/163c03ed0b5e)
+Web 浏览器上的 fingerprinting 技术指通过 IP 地址、JavaScript 行为、Flash 与 Java 插件、字体、Canvas、WebGL 等多维度信息，来给每一个浏览器打上一个不同的 fingerprint。你修改浏览器的常见配置，fingerprint 往往并不会发生改变，而你换一台电脑，或者换一个浏览器，都会产生不同的 fingerprint。通过这项技术，就能给一个运行在某个 OS 平台上的浏览器打上唯一标识，识别 Cookie 泄露产生的用户伪装，不过目前 fingerprinting 被广泛用于在不同的网页上识别用户，去投放合适的广告。
 
-目前绝大多数的团队处理 WKWebView Cookie 的方式是这样子的：webview 每次发起 load url 请求前客户端塞 cookie 到请求头里传给服务器，并且通过 js 注入的方式将 cookie 同步给前端这种方案。
+### 🚧 🐕 [iOS 12: Notable UIKit Additions](https://medium.com/the-traveled-ios-developers-guide/ios-12-notable-uikit-additions-b50beb0e3729)
 
-文中提出了新的一种方案：首次加载 url 的时候，预先加载一个 cookie webview，将 Cookie 先使用 js注入的方式写到 cookie webview 的共享 WKProcessPool。当 WKWebView 正式加载的时候就实现了 Cookie 的同步。
+作者 Jordan Morgan 每年 WWDC 之后都会深入探索新版本的 iOS 并为大家带来 UIKit 新增的 API，这次包括用于提示密码的 UITextInputTraits、用于图像渲染的 UIGraphicsImageRenderer、自动填充验证码、通知设置等等值得花时间研究的新 API。
 
-### 🐎 [为什么我用 Texture 来搭建 App(并且你也应该)](https://medium.com/flawless-app-stories/why-i-build-my-apps-using-texture-and-why-you-should-too-99587c73f278)
+### 🐕[Training a Text Classifier with Create ML and the Natural Language Framework](https://flight.school/articles/classifying-programming-languages-with-createml/)
 
-作者介绍了 Texture 被创造出来的起源，与 UIKit 的对比，并且列举了几种场景下两个框架的发挥，例如 stackView 的使用，tableView 的列表反转等等，得益于 Flexbox 布局，异步渲染等等的机制让 Texture 在这些场景下发挥得比 UIKit 更加优秀。
+CreateML 是今年 WWDC 苹果发布的新的深度学习训练工具，允许开发人员在不太了解机器学习的情况下，便可以训练自己的 models。本文作者 Mattt 在很短的时间，只写了很少的代码，就通过 CreateML 训练了一个文本分类的 Model，可见 CreateML 在使用上的简单和迅速。我一直认为机器学习慢慢一定会随着各种工具，框架的出现，变得越来越简单，可以让更广大的开发人员使用。虽然 CreateML（目前 CreateML 还是 Beta 版本）还不能完全代替诸如 TensorFlow 这样的框架，但我认为这是一个很好的开始。
 
-### 🐢 [RunLoop 源码阅读](https://juejin.im/post/5aaa15d36fb9a028d82b7d83)
+### 🐕[MessageThrottle Performance Benchmark and Optimization](http://yulingtianxia.com/blog/2018/05/31/MessageThrottle-Performance-Benchmark-and-Optimization/)
 
-现在大部分 iOS 简历上都会写「理解 RunLoop」细问之后却是一知半解。本文通过源码方式讲解 RunLoop 相关知识，包含：
-- 为什么需要 RunLoop?
-- 如何做到一个线程只有一个 RunLoop(Thread-specific data)
-- CFRunLoopDoObservers
-- 如何让线程在空闲时休眠及唤醒(mach_msg)
+MessageThrottle 是 OC 消息节流和防抖的库，换句话说就是控制方法调用的频率，主要利用 OC 的 runtime 机制来实现。由于 Hook 消息转发流程带来了一定的性能损耗。作者在原有基础上，通过改进存储结构和缓存策略，对库的性能进行了优化，使得消息转发流程的耗时下降 50%，同时节省 6% 的 CPU 耗时，并加强了线程安全。建议读者在读这篇文章前，如果对这个库或者 runtime 机制不是太熟悉的，可以先看一下 MessageThrottle 这个库的实现细节。
 
-### 🐢 [iOS App 使用 GCD 导致的卡顿问题](http://mrpeak.cn/blog/ios-gcd-bottleneck/)
+### 🐢 [When your CA turns against you](https://scotthelme.co.uk/the-power-to-revoke-lies-with-the-ca/)
 
-在我们通常的认知中，都认为 `dispatch_async` 非常高效不会卡顿，Peak 在实际项目中发现一个卡顿堆栈可能与 `dispatch_async` 有关， 之后利用 TSI 向 Apple 寻求 technical support，通过问答形式解释了为什么 `dispatch_async` 有时也会卡顿。
+目前主流的网站基本都采用了 HTTPS，而证书都是通过 CA 颁发。TSL 证书主要有三种类型，分别为 DV、OV 以及 EV。其中，EV 是最贵的。而我们知道，CA 总是想引导我们购买更贵的证书，但从安全性而言，它们三个其实并没有多大区别（当然，本文重点不在介绍 EV，主要是证书发布后的问题）。CA 不仅可以颁发证书，还具有撤销证书的权利。本文以实际的案例，Ian Carroll 在美国注册的一家名为 Stripe Inc. 的公司被 CA 撤销了证书，来讨论 CA 的权利是否过大，是否存在滥用职权的问题。
 
-### 🐢 [高效的数据压缩编码方式 Protobuf](https://github.com/halfrost/Halfrost-Field/blob/master/contents/Protocol/Protocol-buffers-encode.md)
+### 🐎 [WWDC 2018 见闻](http://blog.cnbang.net/internet/3578/)
 
-本文通过详细的介绍，帮助读者了解 Protocol buffers 的最新版本 proto3 基本用法和主要特性，并阐述了 Protocol buffers 的编解码流程，是一篇很详尽的 Protocol buffers 入门级学习资料。通过阅读本文，读者能够明白以下几点：
+Bang 参加 WWDC 2018 的见闻，不仅仅提到了 WWDC 中，大家在最近几周看过很多相关文章的 WWDC Session ，还提到了 WWDC Lab 这个现场与苹果开发者，全世界开发者交流探讨的环节，另外 Bang 作为 JSPatch 的作者，也向苹果询问了官方对这类工具，这类热修复，热更新的态度，苹果的回答也颇有意味。
 
-- Protocol Buffer 利用 varint 原理压缩数据以后，二进制数据非常紧凑，option 也算是压缩体积的一个举措。所以 pb 体积更小，如果选用它作为网络数据传输，势必相同数据，消耗的网络流量更少。但是并没有压缩到极限，float、double 浮点型都没有压缩。
-- Protocol Buffer 比 JSON 和 XML 少了 {、}、: 这些符号，体积也减少一些。再加上 varint 压缩，gzip 压缩以后体积更小！
-- Protocol Buffer 是 Tag - Value (Tag - Length - Value)的编码方式的实现，减少了分隔符的使用，数据存储更加紧凑。
-- Protocol Buffer 另外一个核心价值在于提供了一套工具，一个编译工具，自动化生成 get/set 代码。简化了多语言交互的复杂度，使得编码解码工作有了生产力。
-- Protocol Buffer 不是自我描述的，离开了数据描述 .proto 文件，就无法理解二进制数据流。这点即是优点，使数据具有一定的“加密性”，也是缺点，数据可读性极差。所以 Protocol Buffer 非常适合内部服务之间 RPC 调用和传递数据。
-- Protocol Buffer 具有向后兼容的特性，更新数据结构以后，老版本依旧可以兼容，这也是 Protocol Buffer 诞生之初被寄予解决的问题。因为编译器对不识别的新增字段会跳过不处理。
+### 🐕 [[译]现代 js 框架存在的根本原因](https://juejin.im/post/5b111436e51d4506d06205fd)
 
-扩展阅读
+作者从数据状态与UI响应的方向集中阐述了在传统前端开发模式下带来的痛点，因此而产生了现在诸如 React，Angular 或 Vue 等现代 js 框架。在文章中提到此类框架的基本策略是通过虚拟dom来高效操作渲染，使用观察者监听来即时响应状态变化。作者为了大家理解方便，用原生 js 与虚拟 dom，实现了一个响应式 UI 框架的基本流程。
 
-[iOS 中使用 Protocol Buffer](https://juejin.im/post/5a2fe22851882510b2755b23)
 
-[Protobuf 中 set_allocated_xxx 排雷](https://juejin.im/entry/5aa338416fb9a028c675516b)
+### 🐢 [Modular iOS](https://edit.theappbusiness.com/modular-ios-strangling-the-monolith-4a6843a28992)
 
-[Protobuf3 进阶系列](https://blog.csdn.net/hry2015/article/category/6885899)
+下面四篇文章是一个系列文章，主要描述了「如何将我们的项目进行模块化拆分」
 
-[Protobuf 应用实践之RPC框架：Google gRPC](https://juejin.im/post/5b01ec866fb9a07aca7a7289)
+- [Modular iOS Part 1: Strangling the Monolith](https://edit.theappbusiness.com/modular-ios-strangling-the-monolith-4a6843a28992)
+  
+    第一部分描述了项目模块化的好处，以及可以将一个庞大的项目通过 Main App、Feature、Shared、Common 等层级进行划分。
 
-[随手记实践 Protobuf 经验分享](https://mp.weixin.qq.com/s/y0dyK47_sirCteAkbh_ebw)
+- [Modular iOS Part 2: Splitting A Workspace into Modules](https://edit.theappbusiness.com/modular-ios-splitting-a-workspace-into-modules-331293f1090)
+  
+    第二部分主要描述了如何让将一个项目拆分出一个模块的实战演练。
 
-### 🐕 [iOS-factor](https://ios-factor.com/)
+- [Modular iOS Part 3: Configuration & Testing of Modules](https://edit.theappbusiness.com/modular-ios-part-3-configuration-testing-of-modules-2f287b19eeef)
+  
+    第三部分主要是模块化测试相关的内容，通过 CocoaPods 对不同的模块进行依赖配置，并将测试模块作为主项目的一个模块，并支持多个模块复用一块测试逻辑。
 
-12-Factor 是软件即服务应用（SaaS）的一个著名方法论集合。iOS-factor 则从这个项目得到灵感，提炼出 iOS 开发相对应的方法论。本文则是阐述了这一方法论。目前总共有：依赖管理，配置，开发环境与线上环境等价，部署，本地优先于远端，向后兼容的API，版本号，持久化数据这八个类别。
+- [Modular iOS Part 4: Sharing Configuration Between Modules](https://edit.theappbusiness.com/modular-ios-part-4-sharing-configuration-between-modules-b08a31490447)
+  
+    最后一部分描述了如何解决不同模块之间传递配置信息。作者使用一个面向协议的方式去解决不同模块之间的初始化配置信息的传递问题。
 
-### 🐢 [Static linking vs dyld3](https://allegro.tech/2018/05/Static-linking-vs-dyld3.html)
+上述四篇文章篇幅不大，但是每篇文章都对模块化过程中产生的问题提供了一个很好的思路，对于正在写模块化的你们来说，值得都看一遍。
 
-优化应用启动时间是 app 开发中必不可少的一个环节。Allegro 的开发工程师在文中总结了他们如何通过静态链接优化减少启动时间的实践过程。以及遇到了如下几个问题：
+### [细说 Swift 4.2 新特性：Dynamic Member Lookup](https://www.jianshu.com/p/13e6aa1ad584)
 
-- 如何解决 Xcode8 不支持 Swift 静态链接的问题
-- 如何解决静态链接后资源文件管理问题
-- 如何解决一个静态库被多个库引用的问题
+Swift 4.2 中新增加的 dynamic member lookup 对 swift 未来的动态特性有着很大的影响。同时也增强了和动态语言如 python 和 js 的交互。是个值得关注的新特性。
 
-在文章的第二本部分，Allegro 的开发工程师描述了他如何绕过系统限制让 app 用上 dyld3，并且通过冷热启动的方式对比了 dyld2、dyld3、静态链接三个之间方式的启动速度对比。
+## 设计
 
-### 🐕 [不必要的 HTTP 头信息](https://www.fastly.com/blog/headers-we-dont-want)
+### [【国内首发 + 中国价】Design+Code 绝佳 iOS 设计和开发教程一年订阅](https://h5.youzan.com/v2/goods/36abe77d0mm0u)
 
-作者统计了 30 个最常见的 HTTP 头信息，其中很多并没有使用的必要。例如并没有什么用，只是起到注释作用的 Server、X-Powered-By、Via。有实际效果，但并不是实现该效果的最佳方式的 P3P、Expires、X-Frame-Options、X-UA-Compatible。在标准之外的不会被任何浏览器识别的 X-ASPNet-Version，X-Cache。 而一些更有用的头信息却很少网站使用，例如提高安全性的 Content-Security-Policy 和 Strict-Transport-Security，提升性能的 Link rel=preload。
-
-### 🐕 [Writing self-documenting Swift code](https://www.swiftbysundell.com/posts/writing-self-documenting-swift-code)
-
-我们应该尽可能使我们的代码和我们设计的 API 更容易被理解，可以拆分复杂的方法，使用清晰明了的 API， 为标识符创建新类型或别名。写好自解释代码，可以让我们的注释专注于架构设计，而不是经常变化的实现细节。
+Design+Code 系列教程教你从 0 到 1 设计、开发一款完整的 [iOS app](https://itunes.apple.com/cn/app/design-code/id1281776514?mt=8)，非常适合希望入门设计或编程的朋友，包括 Sketch、Swift 4、Xcode 9、CocoaPods、Core Data、Realm、动画、SpriteKit、TestFlight、发布 App 到 App Store 等等内容，不仅有文字教程，还有超过 40 小时的视频课程以及 10GB 可供下载的资源文件。
 
 ## 工具
 
-### [Crunch](https://github.com/chrissimpkins/Crunch)
-一款超好用的 PNG 图片无损压缩工具，提供了三种方便的使用方式：CLI、GUI 和右击服务，虽然与其他大多数压缩工具一样都是基于 Google 的 [zopfli](https://github.com/google/zopfli) 算法，但 Crunch 会根据不同的图片，动态调整压缩参数，以达到最好的压缩效果。
+### [Mac Bootstrap](https://github.com/bestswifter/macbootstrap)
 
-另外，如果对压缩率要求不高，但是希望有个万能的 CLI 压缩工具的话，[Leanify](https://github.com/JayXon/Leanify) 会是个不错的选择，它支持多达 20 多种文件格式的压缩。
+这是一个针对新 Mac 开发的，快速配置开发环境的脚本，里面集成了一些常用的配置。所有的配置和功能都有文档说明， 它既是使用手册，也是教学指南。
 
-## 代码
+虽然环境配置是一件非常主观的事，不同的人审美和需求不一样，但也可以看看文档，了解一些好玩的用法，看看它是怎么实现的，然后把部分函数抄走并提高自己的工作效率。
 
-### [KTVVideoProcess](https://github.com/ChangbaDevs/KTVVideoProcess)
+### [Sonar](https://fbsonar.com/)
 
-KTVVideoProcess 是唱吧开源的一个视频处理框架，整体的设计灵感（Source -> Filter Pipeline -> Output）参考了 GPUImage，但其声称提供了比 GPUImage 更高的性能。和作者简单交流得知其中核心提升就是加入了 concurrent 的能力，GPUImage 只有一个 video process queue 来串行的执行 filter，没有最大限度压榨 CPU/GPU 的性能。对于视频处理的场景，我们需要对每一帧都应用同一组 filter，如果 filter 处理时间太久就会导致丢帧。KTVVideoProcess 针对该场景，实现了并行处理多个帧的机制，较好的解决了极端情况丢帧的问题。
+Facebook 出品，一个可扩展的移动应用调试工具，同时支持 iOS 及 Android，让你能够从桌面可视化地控制你的应用。Sonar 基于插件化设计，已经内建了 Logs (日志)、Layout Inspector (布局检查器)、Network (网络检查器)。当然，你也可以自己为其编写插件来满足自身业务需求。不过当前[还没有支持 Swift](https://github.com/facebook/Sonar/issues/13)，项目中全面使用 Swift 的同学还得再等等。
 
-为了提升串行 filter 队列的性能就写一个全新的框架，是不是最好的解决办法呢？这点我持保留意见。一般情况下多 Filter 性能问题可以通过合并 filter、优化 shader 算法的实现的方式来解决。
+### [在线 AI 生成 LOGO](https://app.brandmark.io/v2/)
 
-初步看了一下，目前完成度还不算高，提供的内置 Filter 还比较少，而且缺少 TwoInputFilter 这样的常用的基础 Filter，如果使用免不了会有较多场景需要手写 shader 来完成。不过框架的代码简洁清晰，如果有希望学习 GPUImage 内部实现的同学倒是可以考虑从这个框架学起。
-
-
-### [The unofficial WWDC app for macOS](https://github.com/insidegui/WWDC)
-
-macOS 平台上的 Unofficial WWDC app for macOS 这款第三方 WWDC 应用更新了，新版本加入了对 iCloud 同步、Touch Bar 和日历集成等功能的支持。该应用完全开源，感兴趣可以到它的 [GitHub 项目页面](https://github.com/insidegui/WWDC)看看。
+相信每位开发者都有会自己做的应用却不会自己做 Logo 的窘境，也更不希望和不靠谱的收费设计师来回扯皮，那么快让这款 AI 工具来帮助你。输入名称、标语、关键词并选择配色方案，然后等待数秒，就会得到若干个基于你配置的设计结果，总有一款适合你。
 
 ## 音视频
 
-### 🚧 [WWDC 97](http://bslabs.net/2018/05/28/wwdc-1997-videos/)
+### [Swift Unwrapped #62: Interview with Ted Kremenek](https://spec.fm/podcasts/swift-unwrapped/154699)
 
-有网友意外发现 WWDC 97 的 session 居然发行过光盘，发布到了 youtube。有怀旧情节的朋友可以看看。
-
-推荐两个视频：
-
-- [Closing Keynote - Steve Jobs Fireside Chat](https://www.youtube.com/watch?v=KWJ6rGiopvo)
-
-  乔帮主和开发者的闲聊，阐述了他对科技产品、软件的一些思考，魅力依旧。
-
-- [Session 500 - Apple Hardware Roadmap](https://www.youtube.com/watch?v=ekkSkuY1EcI)
-
-  苹果硬件路线介绍，20年前的 **Phil Schiller** 看起来和现在并没有什么区别。还有现在已经不太露面的  **Jonathan Ive**（32 分钟开始）。
-
+这期 Swift Unwrapped 采访了 Swift 的核心团队负责人 Ted，主要讲了 Swift ABI 相关的内容，很大的篇幅都在讨论 ABI 稳定的概念以及影响，例如 ABI / API / Module Stability 的概念和区别，Swift Runtime 跟系统的交互，以及 Swift 稳定对于操作系统 SDK 开发的影响。
 
 ## 内推
 
-[深圳头条研发中心诚招各路iOS好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)
+### [字节跳动](https://job.toutiao.com/society) 北京 iOS 团队持续招人中
+
+这是一家非常年轻的创业公司，充满活力与激情，只招优秀的人，一起做有挑战的事情。直接内推可以将简历及心仪岗位发送至我的邮箱 raozhizhen@bytedance.com，或者添加我的微信 jingmu1994 了解更多公司信息。有需要的我也可以直接帮你对接技术 Leader 详聊。
+
+### [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)
+如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
+
+### [杭州/广州/深圳 奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)
+奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。Mesh 在运用 yarn, rollup, vue 等技术栈的同时，利用 Couchbase 设计多端数据同步方案，并深入研究 React Native。也可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
 
 ## 关注我们
 
-我们开通了公众号「RealOldDriver」，每期发布时公众号会推送消息，欢迎关注。
+我们开通了公众号，每期发布时公众号会推送消息，欢迎关注。
+
+![](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/qrcode_for_wechat.jpg?raw=true)
 
 同时也支持了 RSS 订阅：https://github.com/SwiftOldDriver/iOS-Weekly/wiki.atom 。
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，kyo，[tom510230](https://xiaozhuanlan.com/u/6682065345)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@EyreFree](https://weibo.com/eyrefree777)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)， [@叶孤城](https://weibo.com/u/1438670852)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，@Kyo
 
 ## 说明
 
 🚧 表示需翻墙，🌟 表示编辑推荐
 
 预计阅读时间：🐎 很快就能读完（1 - 10 mins）；🐕 中等 （10 - 20 mins）；🐢 慢（20+ mins）
-
