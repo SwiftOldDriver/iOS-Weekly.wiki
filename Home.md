@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #26 | 2018-07-09
+# 老司机 iOS 周报 #27 | 2018-07-16
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,192 +6,137 @@
 
 ## 新闻
 
-### [WiFi 联盟制定 WPA2 认证的升级版 WPA3，让 WIFI 变得更安全](https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security)
 
-2018年6月25日，Wi-FiAlliance® 推出 WPA3™ ，WPA3™ 是下一代 Wi-Fi 安全技术，向市场提供了最先进的安全协议。在 WPA2™ 的基础上，WPA3™ 专门为个人和企业网络 Wi-Fi 提供了额外功能，以简化 Wi-Fi 安全保障方法、实现更可靠的身份验证、为高度敏感的数据市场提高加密强度并保持关键任务型网络的弹性。
-下一代iPhone说不定会支持WPA3™，有必要提前了解一下。中文参考：[探索 Wi-Fi - 安全性](https://www.wi-fi.org/zh-hans/discover-wi-fi/security)。
+### [WWDC18 Video Transcripts Now Available](https://developer.apple.com/news/?id=07092018a)
+WWDC 2018 的字幕支持全文关键词检索了！而且通过这个关键词打开的视频会直接定位到关键词所在的位置，另外分享的视频也支持分享某个特定的时间点了。
 
 ## 文章
 
-### 🌟 [知识小集 2018 上半年文章汇总](https://mp.weixin.qq.com/s/vB5F2Mc0TlJyt-bLyJ_dpg)
+### 🐎 [Swift GYB](https://nshipster.com/swift-gyb/)
 
-知识小集的内容一直以简单实用、覆盖范围广著称。内容大多是项目中实际问题的解决方案，小编建议大家多用用它的小程序，因为有查询功能，能让你更高效的解决项目中碰到的实际问题。
+大家经常听到 boilerplate 这个单词，一般都用来指代一些相似但又不完全相同的代码结构。这篇文章讲述了关于这个单词由来的趣闻，而且还介绍了在 Swift 开发中最常用的一个处理 boilerplate 代码的工具：[gyb.py](https://github.com/apple/swift/blob/master/utils/gyb.py)。如名字所示，gyb.py 是一个 python 脚本，这个脚本可以理解成一个模板生成器，你可以按照规定的格式书写一个 Swift 模板文件（其中可以使用 python 的代码来做一些重复代码的生成）。然后使用 gyb.py 执行该模板文件即可生成最终的 Swift 代码文件。
 
-### 🐎 [How Graphics Cards Work](https://www.extremetech.com/gaming/269335-how-graphics-cards-work)
+除了基本使用方法的介绍，文章中还介绍了如何将 gyb.py 配合 Xcode 一起使用。工程中有不少 boilerplate 代码但又苦于 Swift 没有宏支持没办法很好的简化的小伙伴们，不妨试试看这个方案。
 
-近些年来，随着短视频、深度学习、挖矿等领域的兴起，GPU 的关注度日益提升。人们逐渐发现除了用来更好的跑游戏之外 GPU 还有很多的用途。这篇文章可谓是及时雨，介绍了 GPU 的前世今生以及 GPU 常见的架构以及如此设计的思想, 笔者看完后感觉以后凑热闹都凑得更有底气了。
 
-除去介绍，本文还分析了 GPU 中常见的 bottleneck，以及内存显存数据同步性能的一些指标。在移动端做视频特效的同学应该都知道要避免频繁的在内存和显存中同步数据，相信看完本文后也能收获一些新的优化 sense。
+### 🐕 [Web Architecture 101](https://engineering.videoblocks.com/web-architecture-101-a3224e126947)
 
-### 🐢 [Test Driven Development Tutorial for iOS: Getting Started](https://www.raywenderlich.com/185640/test-driven-development-tutorial)
+曾经有一段时间很流行一个面试题：请描述一下用户在浏览器输入一个网址点击访问，到最终网页显示出内容这之间都发生了什么。如果你对这个问题感到困惑，这篇文章就是为你而生。该文剖析了一个时下流行的网站系统最常见的组成部分。内容很新，比如还介绍了时下流行的 “Data” 系统的概念，现在大数据时代，越来越多的公司会专门开一个 Data Service 来解决日志数据存储、分析、挖掘、模型训练等需求, 和 Database Service 这样仅仅完成数据存储的目的不同，Data Service 往往指一整套数据生命周期的逻辑，而在之前这类数据往往只是扔到一个日志系统里进行定期存档。除此之外，经典的负载均衡、DNS、Cache、搜索等组件也有逐一介绍，是不可多得的 web 系统入门文章，墙裂推荐。
 
-测试驱动开发（TDD）是一种流行的编写软件的方法，却被国内很多开发者或开发团队所忽视。我们项目也忽视了编写 Test，最近我们项目面临重构，就要求编写 Test，这是为什么呢？这篇文章开头解解释了原因。
-- TDD 提供了有关开发人员期望应用程序行为的文档，此文档保持最新，因为测试用例与代码一起更新。
+### 🐕 [[译]Create ML 教程: 开始入门](https://juejin.im/post/5b2f66a9f265da59a1172896)
 
-- 使用 TDD 可以带来更好的代码覆盖率。
+Core ML 把机器学习的模型应用变得如此简单，而唯一的问题就是如何快捷地训练自己的模型。为此，Apple 在 WWDC18 推出了 Create ML。这篇文章以图片分类器为例，同时使用了 Create ML 与 [Turi Create](https://github.com/apple/turicreate) (WWDC17 后被苹果收购，使用 Python 来自定义模型）作为对比，让你对图形化的模型训练有一个直观的认识。如何训练、评估、改进模型都是值得进一步深入思考的。
 
-- TDD 非常适合配对编程，其中一个开发人员编写测试，另一个编写代码以通过测试，这可以带来更快的开发周期以及更强大的代码。
+很明显，你能在 Create ML 的身上看到许多 Turi Create 的影子，在 Create ML 上实现所有 Turi Create 的功能也只是时间的问题。另一方面，Swift for TensorFlow 也已经来势汹汹。想要使用 Core ML 又不会训练模型的同学，绝对值得推荐。唯一的问题是，Create ML 需要 macOS 10.14 Mojave Beta。
 
-- 使用 TDD 的开发人员在将来制作主要重构时更容易。
+### 🐕 [腾讯社招 iOS 面试记录](https://juejin.im/post/5b3c40f4e51d45191a0d0aae)
 
-如果你还没实际使用过 TDD，可以跟着这个文章进行尝试，本文使用图 + 代码得形式编写了一个非常好的入门级教程。
+最新出炉的面试真题，一面常规基础问题，帮助你查漏补缺。二面聊项目，看完也可以回顾一下自己的项目，对使用到的技术，解决的问题是浅尝辄止，还是层层深入，从原理层面理解技术，理解问题。
 
-### 🐕 🚧 [ReactJS vs Angular5 vs Vue.js — What to choose in 2018?](https://medium.com/@TechMagic/reactjs-vs-angular5-vs-vue-js-what-to-choose-in-2018-b91e028fa91d)
+### 🐕 [Flutter混合工程改造实践](https://juejin.im/post/5b3f098ce51d45199840f4bb)
 
-这篇文章通过分析 Angular 5、ReactJS 和 Vue.js 的优势与劣势，帮你选择出最符合开发需求的前端框架。其中 Angular 适合构建高度可交互性的 web 应用，ReactJS 则适合构建数据定期变更的大型 web 应用，Vue.js 则适合构建高度适应性的用户界面和复杂的单页面应用。此外文章还列举出了采用各个框架的知名公司。
+咸鱼团队作为国内 Flutter 的先行者，给我们带来了好多优秀的 Flutter 实践，这次给大家带来的便是 Flutter 与原有 iOS 工程混合改造实践。在 RN/Weex 的框架机制下，原 iOS 工程只需要引入基础 SDK ，js 开发的功能只需要将打出来的 jsbundle 下发/资源引入到原有 iOS 工程即可。而 Flutter 由于在机制上和他们截然不同，在 Release Mode 下，dart 开发的功能需要编译成 iOS 的 framework ，再由原工程引入，因此在工程混合上会需要对现有工程的持续集成打包构建体系进行不小的改造工作。闲鱼团队针对此给大家带来了他们的解决方案。
 
-### 🐕 🚧 [Parallel Programming with Swift: What could possibly go wrong?](https://medium.com/flawless-app-stories/parallel-programming-with-swift-what-could-possibly-go-wrong-f5bcc38b1814)
+### 🐕 [Better iOS projects: How to manage your tooling with mint](https://www.number42.de/blog/2018/07/03/mint-2018-07-03-mint.html)
 
-文章讲述了使用 Swift 进行多线程操作，会产生的诸多问题。如非原子操作导致的数据在多个线程进行设置时，即不为线程 1 设置的值，也不为线程 2 设置的值。或者是因为 CPU 的乱序执行影响了不同线程的逻辑判断。你可以使用锁、内存屏障（Memory Barriers）、Dispatch Queues 来避免这些状况。使用锁的话又可能会产生死锁、活锁（Livelock）、线程饿死（Thread Starvation）等诸多问题。最后，你做了你能做的一切，但 Swift 编译器并不保证您的代码顺序得到保留，可能会导致您的同步机制出现其它的问题，也就是 Swift 本身并不是 100% 线程安全的。Apple 提供了一些调试并发操作的工具，如 Activity groups 和 Breadcrumbs，但它们暂时还不支持 Swift。
+Number42 的 "Better iOS projects" 系列旨在收集能够方便高效处理 iOS 项目的一些工具和环境。这次介绍的是 [Mint](https://github.com/yonaskolb/Mint) —— 一个通过 Swift Package Manager 来构建 Swift 命令行工具的依赖管理器。Mint 最大的亮点就是可以指定工具在不同项目环境下运行不同的版本，解决由于环境配置不一致会影响开发效率的问题。同时它也支持通过 Mintfile 来配置和隔离不同项目中使用的工具，确保各个项目在所有开发环境里使用的工具都是相同的版本。一直被环境配置问题困扰的 Swift 开发团队可以尝试下，不管是设计思路，还是使用体验都是不错的。
 
-### 🐕 [Operation and OperationQueue Tutorial in Swift](https://www.raywenderlich.com/190008/operation-and-operationqueue-tutorial-in-swift)
+### 🐕 [你可能会忽略的 Git 提交规范](http://jartto.wang/2018/07/08/git-commit/) [约束你的git操作，让你生无可恋。](https://juejin.im/post/5b44d0cc5188251aa0162abe)
 
-一个使用 Operation 和 OperationQueue 的教程，Operation & OperationQueue 相比 GCD 而言，可以在 Operation 之间添加依赖关系决定它们的执行顺序，并且可以取消暂停和恢复.作者利用这些特性，来改善一个图片列表页的体验。将图片的下载及加工添加到 OperationQueue 中。在列表页开始滑动时，暂停所有的 OperationQueue，停止滚动时，恢复 OperationQueue，并取消掉屏幕外 cell 的 Operation，启动屏幕内 cell 的 Operation，提升了列表页滑动的流畅度。
+现今，Git 已经非常广泛的应用了。它不仅仅被用在代码的版本控制上，甚至类似 UI 设计图（ Sketch ）这种工程都开始用 Git 进行版本控制。然而，当团队到了一定规模的时候，没有一个统一，合理的 Commit Message 会成为严重阻碍开发效率的障碍。
 
-### 🐕 [Ways we make the Slack iOS app accessible](https://slack.engineering/ways-we-make-the-slack-ios-app-accessible-18039d3fdb34)
+这两篇文章都是通过介绍一些相关的工具来展示如何规范 Commit Message ，进而通过规范化的 Commit Message 来生成 Changelogs 等。虽然文中案例都不是 iOS 相关，但是依然值得学习参考。
 
-Accessibility 这个话题由于种种原因，在国内的重视程度通常远远不及国外，可以说是国内应用普遍的短板。Slack 团队在 iOS app 里专门针对这一点做了许多优化，如对于眩晕症用户禁止动画/转场，视力不佳的用户提供字体缩放，听障用户支持 VoiceOver 等等手段来增强 app 的 accessibility，同时还增加了代码的可测试性，相信对于我们的日常工作会有一些启发。
+### 🐕 [Video Streaming Tutorial for iOS: Getting Started](https://www.raywenderlich.com/188867/video-streaming-tutorial-for-ios-getting-started)
 
-### 🐕 [FOUND: 7 lost principles of continuous delivery](https://medium.com/@warren.engineer/found-7-lost-principles-of-continuous-delivery-2125a3049d09)
+Ray Wenderlich 的入门教程基本都是通过一个具体，渐进式的案例，来介绍做法，非常适合刚接触某个领域的开发者。
 
-持续交付在当前产品测试发布中扮演着很重要的角色。通过 Fastlane & Jenkins 的组合搭建持续集成和持续交付环境也深受广大 iOS 开发者喜爱。但我们在开发和部署这些持续交付环境时，往往容易因为一些错误的原因而做得过度了。该文总结了我们在实践持续交付时需要注意的七点原则。分别是：
+本文通过几个简单的播放器案例来介绍如何使用 AVPlayer 进行开发。对于刚接触 iOS 视频的开发者来说，是个很不错的入门资料。
 
-- 为软件发布创造一个可复用和可靠的步骤，例如持续集成（CI）技术；
-- 让一切能够做成自动化的自动化；
-- 所有东西都是基于版本控制的；
-- 将痛苦的流程提前，比如通过单元测试，组件测试等将测试流程提前；
-- 保持构建和测试的过程是简短的，敏捷开发和快速迭代；
-- 保证产品构建、部署、测试和发布流程中的每一个部分都对其参与人可见，每个人都是问题反馈者；
-- 完成就意味着已发布，在产品迭代中，我们常会把完成等同于开发完成，但在持续交付管理中，完成应该是指的已经面向客户发布阶段；
+### 🐕 [实现一个优雅的 iOS 事件总线](https://blog.csdn.net/Hello_Hwc/article/details/81023561)
 
-### 🐎 [View Controller Lifecycle Explained: When to Use viewDidLayoutSubviews](https://www.appcoda.com/view-controller-lifecycle/)
+iOS 开发中与不同事件打交道是家常便饭，苹果提供了不同的方式来订阅各种类型的事件。比如通过观察者模式订阅不同的 Notification，通过代理模式实现不同回调的订阅，或者通过 Target-Action 模式 UIButton 等控件的用户事件。那么能不能有一种更加优雅的方式来处理这些事件呢？接触过函数响应式编程的同学应该都会知道 ReactiveCocoa，它通过 Signal 订阅的方式提供了一系列的 API 来帮助我们方便地处理这些事件。本文则自己实现了一套优雅的事件总线机制，只要通过『定义事件』、『订阅事件』和『发布事件』三部曲，就可以优雅地使用这套事件总线。
 
-我想每个人在学习 iOS 开发时都会去认真思考的一个问题便是 View Controller 的生命周期是什么样的。这篇文章通过几个例子，分别说明了 `viewDidLoad`、`viewDidAppear` 以及 `viewDidLayoutSubviews` 三个回调方法的含义及其使用场景。
+### 🐎 [带着《iOS应用逆向与安全》，我还在路上](http://bbs.iosre.com/t/ios/12301)
 
-值得一提的是，文中提到的一个观点本人很是认可。作者主张通过细节去进一步理解框架，这和我们古人『知微见著』和『一叶知秋』的智慧不谋而合。
+距离庆哥新书『[iOS应用逆向与安全](https://item.jd.com/12361729.html)』发布已经有一个多月了，这篇文章上半部分庆哥发表了自己对学习与选择的一些看法，下半部分则通过《逆向世界杯直播App 央视影音 - iOS 客户端》的实战，为大家演示了如何完成一次简单的逆向。
 
-### 🐢 [AutoLayout 中的线性规划 - Simplex 算法](https://xiaozhuanlan.com/topic/5378941206)
+文中关于学习的看法，深表认同，摘录一部分与大家分享：
 
-从数学角度出发探究 AutoLayout 可能采用的高效算法。
-熟悉 AutoLayout 的朋友应该知道，AutoLayout 的实现本质就是提供一个有解的多元一次方程，由系统去解出方程，用来确定 Layout 位置。当然，想要解开一个有大量未知数的方程，不同的算法会带来截然不同的结果。
-而今年 WWDC 上苹果一再强调的 AutoLayout 性能的大幅提升，更是再次证明了算法的重要性。
-作者从 Simplex 算法出发，提供了完整的解法过程，也提供了 Python 实现的样例代码，值得学习。
+>还有就是总会想为什么别人这么优秀，都是“大佬”，其实并没有什么大佬，或者说每个人都是大佬，只是在不同领域不同方向别人比你多花那么一点点时间和多那么一点经验，换一个领域我们都是小白。或者你有没有想过，你在做什么事情的时候总是想着推迟一点点再想，晚一点点再做，或者每一点点就是现在的你和优秀的你之间的一点点差距。
 
-### 🐎 A look at UIView Animation Curves [Part 1](https://medium.com/@RobertGummesson/a-look-at-uiview-animation-curves-part-1-191d9e6de0ab) [Part 2](https://medium.com/@RobertGummesson/a-look-at-uiview-animation-curves-part-2-b68412e441bf) [Part 3](https://medium.com/@RobertGummesson/a-look-at-uiview-animation-curves-part-3-edde651b6a7a)
-文章用具体的动画，向你展现了各种不同的动画曲线的效果差异。
-很多时候，我们通过看各种曲线的名字并不能很好的理解在实际中，具体动画效果的差异。而文章中提供了具体的动画曲线来解释每种曲线的效果，同时也提供了简单的自定义 Bezier 曲线的效果。
-在此提供一个[第三方网站](http://cubic-bezier.com/#.17,.67,.83,.67)，可以更好的让你理解控制点对 Bezier 曲线效果的影响。
-当然，如果有机会的话，自己亲自动手实践能进一步加深对各种曲线效果的理解。
+### 🐕 [Anti-If: The missing patterns](https://code.joejag.com/2016/anti-if-the-missing-patterns.html)
 
-### 🐎 🚧 [15 Years Ago, I Went Indie and Didn’t Know It.](https://medium.com/building-ulysses/15-years-ago-i-went-indie-and-didnt-know-it-cca7ab53c8d2)
+代码中如果有大量嵌套的 if 逻辑判断会增加代码的理解难度，降低可维护性。文中针对几个使用 if 的场景提出了优化的方案。
 
-Ulysses 15 周年之际，Ulysses 创始人 [Max Seelemann](https://medium.com/@maxseelemann?source=post_header_lockup) 回顾了他与 Ulysses 的渊源。15 年前，他 16 岁还没上大学，和朋友用业余时间一起打造了 Ulysses。2011 年他大学毕业的时候，将 Ulysses 放到了 Mac App Store 上，出人意料的是居然大受欢迎，并且第一次给他们带来了一笔收入。收入够他们两人花三四个月，于是他们抱着热忱开始全职开发 Ulysses，到现在团队已经有 12 人。
+### 🐎 [深入理解 iOS Crash Log](https://blog.csdn.net/Hello_Hwc/article/details/80946318)
 
-行文间能感受到作者作为一个开发者的纯粹，所以最后他发出标题这样的感慨：15 年前，我开始独立开发，然而我并不知道最后它能发展成什么样样。作者从来没有制定一个远大的目标，只是抱着对开发的热忱一步一步走到了今天。
+有一定开发经验的同学对 crash 日志分析相信都已经非常熟悉了。不论是自研或者第三方的，还是苹果自带的 Crash 收集框架，我们往往都能够通过 dsym 文件将日志符号化后找到有用的异常信息。这篇文章通过系统自动收集的一个微信 Crash Log，很系统地介绍了如何获取 Crash 日志文件，以及如何解读 Crash 日志文件中的每个信息。最后作者还分享了自己的一些常见的 Code 和 Debug 技巧。
 
-### 🐕 [iOS代码调试: Safari / Chrome 调试 WebView](https://blog.csdn.net/hello_hwc/article/details/80721246)
+### 🐢 [So, you want to build a “Silicon Valley-like” software developer culture](https://medium.com/men-in-healing/so-you-want-to-build-a-silicon-valley-software-culture-f5674d22dcf6)
 
-随着越来越多的应用使用混合架构，开发者和 WebView 打交道总是免不了的。本文介绍了通过 Safari / Chrome 来调试模拟器/真机中 WebView 的方法。即使对于 iOS 原生开发者，这些技能也是用得到的，推荐阅读。
+我们经常谈论“工程师文化”，而其中说的最多的是“硅谷的工程师文化”。作者从五个角度来分析工程师文化到底是什么，包括效率、自我驱动、激励、试错、成长这几个角度。过程和结果同样重要，而“怎么做每一件事”恰恰是铸就工程师文化的基础，尤其对于带团队的 team leader 们来说非常值得一看。
 
-### 🐕 [iOS代码调试: 启动参数和环境变量](https://blog.csdn.net/hello_hwc/article/details/80865787)
+### 🐕 [New in iOS 12: Adding a Custom UI and Interactivity in Local and Push Notifications](https://www.appcoda.com/user-notifications-ios12/)
 
-对于 Xcode 的环境变量，大家最熟悉的一定是刚用 Xcode 8.0 时，使用 `OS_ACTIVITY_MODE = disable` 来屏蔽一些多余的控制台日志。除此以外，估计大多数人都没有动过 Edit Scheme 的念头。本文介绍了 Edit Scheme 中的 Argument/Options 模块。通过这两个模块，我们可以在启动应用时定义一些额外参数，从而实现特定场景的调试。例如覆盖 UserDefaults 中的默认值、变更语言等，赶紧试一试吧。
+从 iOS 10 开始，苹果陆续增强了系统推送通知的能力，包括推送中附带图片、重按快捷操作等等。在 iOS12 中苹果进一步拓展了推送通知的能力，支持在推送详情中直接加入按钮等控件，给开发者带来更丰富的可能性。作者介绍了实现新特性所需要操作的每一个步骤，写的非常详细。
 
-### 🐢 [React Native: A retrospective from the mobile-engineering team at Udacity](https://engineering.udacity.com/react-native-a-retrospective-from-the-mobile-engineering-team-at-udacity-89975d6a8102)
+### 🐕 [iOS 界面性能优化浅析](https://coderzsq.github.io/2018/07/iOS-%E7%95%8C%E9%9D%A2%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E6%B5%85%E6%9E%90/)
 
-又一家公司 Udacity 宣布放弃使用 React Native 。尽管 Udacity 的团队中大部分人都对 RN 的开发很满意，但因为他们用 RN 开发的业务功能模块被下线了，所以 App 内移除了 RN 相关的功能代码。他们也把他们的经验整理汇总希望对其他人有帮助，至于未来还会不会有新的业务模块重新用RN进行开发，团队内部也有不同的看法，iOS 团队表示如果有机会还是愿意在用 RN 试一试，但 Android 团队持保留意见。
+随着硬件升级及系统优化，日常开发中需要针对性的做性能优化的地方可能不多，但遇到问题时需要大量预备知识来应对。本文着重讲复杂页面的性能优化，包含了`布局预排版`、`重用池`、`图片预解码及预渲染`、`异步绘制`及在异步绘制实现时候遇到的坑，推荐阅读。
 
-本文从产品设计角度，代码整合角度，RN 自身角度，团队协作角度，分别阐述了 Udacity 团队的一些看法与经验。
+### 🐎 [@autoclosure what, why and when](https://medium.com/ios-os-x-development/https-medium-com-pavelgnatyuk-autoclosure-what-why-and-when-swift-641dba585ece)
 
-- 产品设计角度：从 UI/UX 的设计越来越无法做到两个平台一样的设计统一，总会根据各自平台的各种特性与用户群体有不同的交互设计，导致他们其实并没怎么用 RN 来实现跨平台的一次性开发工作，尤其是安卓设备太多的碎片化差异化的独有硬件功能，基本上用了 RN，还是在两个平台各写各的功能。
-- 代码整合角度：安卓平台与 iOS 平台都在是用各自的包管理工具。当把 RN 整合进现有仓库之中后，他们的持续集成系统被迫要根据 RN 的引入进行很大的调整，这对他们造成了很大的负担，并且现在也解决的不是很顺畅。
-- RN 自身角度：RN 的文档缺失，导航问题，页面性能问题等，在 RN 相关的社区其实都有很多的讨论，不仅如此，每当 Google IO 或者 WWDC 发布新功能的时候，RN 组件跟进慢也是一个问题。
-- 团队协作的角度：由于他们本身产品设计已经在针对安卓和 iOS 有着不同的功能，当 JS 快速迭代的时候，经常会面临一个问题，当一个平台快速开发或修复一个功能很容易引起另一个平台的问题。使得以前修 bug 只需要懂一个平台就好了，现在修 bug 需要同时考虑 js Android iOS 三个平台，无形之中增加了沟通成本以及测试成本。
+Swift 真是门常用常新的语言，如果你之前没用过 `@autoclosure`(不是 `@autoreleasepool`)，我相信你看完本文后会说「哇，还能这样」。
 
-### 🐎 [厌倦了 Core ML？试试 Google ML](https://www.appcoda.com/mlkit/)
+### 🐎 [Swift 里的原子属性](http://www.vadimbulavin.com/atomic-properties)
 
-今年 Google I/O 上，发布了一款叫做 Google ML 的跨平台机器学习框架，最大的特点就是开箱即用，可以直接使用 Google 已经训练好的模型，包括表情识别，文字识别以及图片标识等等，感兴趣的同学可以看看这篇入门教学，写出属于你的 Not Hotdog 应用😏。
+虽然 Swift 里没有任何语言层面的支持让我们去声明属性的原子性，但苹果平台的框架里却有多种锁的 API，这篇文章就介绍了原子性的定义，各种锁的定义和应用场景，以及通过各种锁实现出来的原子属性。
 
-### 🐎 [程序员应不应该背锅？](https://mp.weixin.qq.com/s/2OZu7FApXJz7BXW66HuEaQ)
+### 🐎 [减少 ViewController 的继承](https://www.swiftbysundell.com/posts/subclass-free-view-controllers-in-swift)
 
-Peak 大神在本文分享了 Fackbook 对于线上事故的 Review 流程和处理思路，对比了国内和国外团队对于事故追责的不同做法，Peak 大神本人倾向于赞同对事不对人的做法，建议应该查清流程上的漏洞而不是定性人为疏忽。窃认为国内的制度本质上是保持团队的紧张感，对于工程化程度不高的团队而言是一个很好的管理工具，能够保证整个管理体系不会腐烂掉，属于通往高效能团队的起始阶段，我们很难要求在国内的大环境下做到一步登天。
+这周 Swift by Sundell 的文章尝试着不使用继承去写页面，一个 ViewController 对应一个页面已经成为我们常识，但我们很多时候其实并不需要那些 ViewController 相关的功能，尝试着打破这样常识是改善我们代码的开始。
 
-### 🐢 [REST vs. GraphQL: A Critical Review](https://blog.goodapi.co/rest-vs-graphql-a-critical-review-5f77392658e7)
+### 🐕 [How To Make Your Code Readable](https://medium.com/@chbchb55/the-importance-of-readable-code-165895e939c7)
+代码写得好与坏，很多时候不是跟技巧性有关，其实也是一种产品意识，即使是自己单干，3个月以后看自己如天书般的代码（尤其是带着傻气的算法实现）也往往无法追忆当时的思路，更何况大部分的项目都是团队协作型的，一份代码往往会由多个人负责维护，这个时候代码的可读性和可维护性就显得格外重要了。本文从一个常见的 bad case 出发，一步步展示代码的优化思路，让读者对于好代码和坏代码有一个直观的认识。如果想要了解更多的案例，可以读一下经典书籍[《重构：改善既有代码的设计》](https://book.douban.com/subject/4262627/)
 
-当前 REST 风格的 API 架构方式已经成了主流解决方案了，它是对于资源( Resource )的模型化而非步骤( Procedure )。因此它可以很好地将前端和后端的工作进行解耦，只需要设计好 API 以后就可以分别进行开发。
+### 🐕 [Two Years of Functional Programming in JavaScript: Lessons Learned](https://hackernoon.com/two-years-of-functional-programming-in-javascript-lessons-learned-1851667c726)
 
-GraphQL 是近来比较热门的一个技术话题，相比 REST 和 RPC ，它汲取了两者的优点，即不面向资源，也不面向过程，而是面向数据查询( ask for exactly what you want )。同时 GraphQL 本身需要使用强类型的 Schema 来对数据模型进行定义，因此相比 REST 它的约束性更强，所以 GraphQL 也有 REST 2.0 的别称
+本文的作者是一位有着十年以上开发经验的资深的工程师，本文是他在接触函数式编程两年后所获得的心得和体验。首次面对函数式编程应该如何入手；函数式编程的重点不在于`monads`等晦涩的概念，而在于编写简洁清晰，无副作用的函数；函数式编程在团队协作中应该如何看待；明白刚开始切换到函数式编程时的困难。作者对以上几点都做了很不错的分析和解答。这是一篇值得对函数式编程感兴趣的小伙伴们阅读的好文章。
 
-本文分别比较了 REST 和 GraphQL 两种技术方案的优缺点和适用场景，对于想要对新项目制订技术方案的读者有很好的参考价值。
+### 🐕 [Debugging on iOS With Unified Logging System](https://agostini.tech/2018/06/24/unified-logging-system/)
+介绍了 iOS10 新特性标准日志的特性以及使用方式。标准日志会对日志进行基本的分类，并且会附带一些关键信息，所以可读性将会大大增强，建议大家尝试一下。
 
-> 参考资料
-> [如何给老婆解释什么是 RESTful](https://juejin.im/entry/59f5f8cbf265da4327177e08)
-> [RPC vs REST vs GraphQL](https://segmentfault.com/a/1190000013961872)
-> [安息吧 REST API，GraphQL 长存](https://segmentfault.com/a/1190000011109222)
-> [30分钟理解GraphQL核心概念](https://juejin.im/post/5ac1b03bf265da237b223e82)
+### 🐕 [iOS视频开发（一）：视频采集](https://www.jianshu.com/p/eccdcf43d7d2)
 
-### 🐎 [A fresh way to build native apps for Apple platforms with Swift](https://flint.tools)
+本文作者采用图文结合的方式清晰的介绍了 iOS 视频采集的相关概念及视频采集的工作原理，并给出了其在使用过程中的踩到的一些坑，是作为 iOS 视频开发快速上手不错的参考文章。
 
-现如今，各个 App 普遍集成了越来越多的功能，开发人员需要为此付出大量的精力在诸如应用内购买、系统权限授权、universal links、Siri 支持等等。一直以来我们可能都期待一个简单的框架能够让我们快速实现这些基础功能，而 Flint 恰好就是可以让我们轻松应对这一切的框架。Flint 可以使我们更加专注于产品特性。它采用 FDD（Feature-Driven Development，即特性驱动开发）的开发模式，在开发中我们可以围绕 Feature 和 Action 两个部分进行编程，而其余的部分 Flint 会帮助我们来完成。Flint 特别适合中小团队或者个人开发者进行快速的迭代开发，有兴趣的同学不妨一试，换一种新的开发思路。
-
-### 🐕 [华为快应用引擎技术架构详解](https://mp.weixin.qq.com/s/JdNJifhpkGzd0VpLZhN6Eg)
-
-> 2018 年 3 月华为与小米，Oppo，Vivo 等 9 家手机厂商，联合发布快应用联盟标准。快应用是一种基于手机硬件平台的新型应用形态，无需安装，即点即用，又兼具原生应用体验（性能、系统整合、交互等）。
-
-本文讲了华为快应用的技术架构，及通过「流式加载」来解决网络延时问题、「快照」解决首屏渲染问题。虽然都是安卓平台，但对其引擎内核的研究有助于自研或部署垮平台方案。
-
-### 🐢 [如何在 iOS 11 里把你的 App 集成到 Files](https://www.appcoda.com/files-app-integration/)
-
-iOS 11 里首次加入了文件管理应用，让我们可以在手机和平板上更加方便地管理文件，并且提供了 API 让第三方应用集成到 Files App 里，如果你的 App 也像 Dropbox 或者 Office 那样重度依赖文件管理系统的话，那这篇文章就很适合你，作者通过 Demo 逐行代码带你走一遍接入流程，并且把过程中所有需要注意的点都非常详细地讲述了一遍，绝对是新手友好的一篇文章。
-
-### 🐎 [美团出品：EasySequence](https://github.com/meituan/EasySequence)
-
-美团在国内一直是 MVVM 以及 FRP 的资深玩家了，前不久他们刚刚宣布即将开源一套基于响应式的基础库 EasyReact，同时也将陆续开源与之相关的其他 Easy 系列框架，这次刚刚开源的EasySequence 想必就是其中之一。对这一块技术有兴趣的同学，可以先 Down 下来率先开源的这个框架，相信后面陆续开源的一些列 Easy 框架会给该领域带来一个强大的新鲜血液。
-
-### 🐕 🚧 [What It Was Like to Write a Full Blown Flutter App](https://hackernoon.com/what-it-was-like-to-write-a-full-blown-flutter-app-330d8202825b)
-
-作者拥有 17 年的开发经验，其中近 4 年专注于 iOS 开发，期间也接触了如 React Native、Flutter 这些跨平台开发框架。在他做了一个完整的 Flutter 应用后，就感觉自己可以放心地投入更多的精力在 Flutter 框架上。并且计划要做一个叫 Practical Flutter 的课程 —— 通过移植自己的 Steady Calendar 应用到 Flutter，来从头到尾地教其他人使用 Flutter。对 Flutter 感兴趣的可千万不能错过，课程将会在 7月18日 后开启，可以通过登记 [邮件列表](https://mailchi.mp/5a27b9f78aee/practical-flutter) 第一时间获得通知。
-
-本文开头描述了作者对移动/跨平台开发的一些想法，接着罗列了自己在把 iOS 应用移植到 Flutter 上的经历、学习 Flutter 后的一些思考以及对 Google 团队的几点建议。其中提到比较多的有开发体验、开发教程以及 UI 设计相关。可以看出作者对 Flutter 社区的依赖性和用户体验的执着感都是比较强的。这也从侧面说明很多人对 Flutter 是非常看好的，预示着 Flutter 正在开启下一阶段跨平台开发的浪潮。
-
-### 🐎 [UITableView Infinite Scrolling Tutorial](https://www.raywenderlich.com/187041/uitableview-infinite-scrolling-tutorial)
-
-本文是一篇新手向的文章。介绍了如何构造可无限滚动的 TableView。内容涉及了网络请求，TableView 基础知识。值得一提的是，本文使用了 iOS10后 引入的 Prefetching API，用于优化 TableView的性能和体验。
-
-### 🐕 [追踪 Objective-C Block 代码定义的位置](http://yulingtianxia.com/blog/2018/06/24/Objective-C-Block-Mangle-Name/)
-
-之前周报收录过一篇 [《追踪 Objective-C 方法中的 Block 参数对象》](http://yulingtianxia.com/blog/2018/03/31/Track-Block-Arguments-of-Objective-C-Method/)。本文则是在此基础上，通过 Mach-O 文件格式获取 Mangle Name 并根据 Clang 源码实现对其解析，探寻如何追踪 block 代码定义的位置。
-
-
-## 设计
-
-### 🐕 [The iPad as a fast, precise tool for creativity](https://uxdesign.cc/the-ipad-as-a-fast-precise-tool-for-creativity-21384ea18659)
-
-这篇 [Ink & Switch](https://www.inkandswitch.com/) 研究团队的文章分析了如何让 iPad 应用向桌面级生产力工具迈进（甚至不依靠实体键盘）：
-
-* 利用 Apple Pencil 提供高效的操作方式（画个 □ 就是新建，画个 ∧ 是拷贝，画个 ∨ 是粘贴，画个 × 就是删除）
-* 尽可能减少界面上的按钮（尤其是靠近边框的按钮），让用户可以随心所欲地抓持 iPad（像纸质笔记本那样）而不会误触
-* 为每个界面都提供类似桌面端菜单栏的快捷键列表
-* 移除所有不直接的操作（例如长按触发），多采用拖拽等直接的交互方式
-* 为用户提供使用说明书，生产力工具需要说明书（例如 Photoshop、vim、AutoCAD 等等）
+### 🐕 [Design Ops — A New Discipline](https://clearleft.com/posts/design-ops-a-new-discipline)
+当项目越来越大，参与的人员越来越多的时候，即使在目前很多公司已经做了诸如敏捷开发这样的流程来保证项目的迭代，但或多或少也会面临一些其他问题。例如设计标准的统一，工作流程的冲突，各种质量问题等等，尤其对于一些可能多地协同办公的公司就更加明显。 DesignOps 是一种全新的工作方式，通过这种方式，可以有效协调产品、设计、以及开发人员，通过设计即代码的理念，保证产品从规划、设计、开发、交付整个过程不至于出现流程上的问题，并且提高整个团队的效率。DesignOps 不是一个只存在于理论上的东西，像 Airbnb 团队就已经尝试使用这一工作模式，也有相关文章的分享，有兴趣的同学可以 google 一下。而且，目前国外甚至已经有一些公司开始招聘这个方面的职位了，相信后面会有越来越多的公司开始重视这一块。
 
 ## 工具
 
-### [机器学习50个最佳免费数据集](https://gengo.ai/articles/the-50-best-free-datasets-for-machine-learning/)
+### [iOS 调试线上 app 中 WebView 的方法](https://github.com/PixelCyber/Thor/blob/master/tips-zh-Hans/breakpoint.md)
 
-深度学习的研究和生产之间存在较大差异，在学术研究中，人们一般更重视模型架构的设计，并使用较小规模的数据集。特斯拉 AI 总监 Andrej Karpathy 在某次会议上祭出了一张图，展示了工业界和学术界在数据和模型上的时间花费对比。从这张图中，我们可以看到业界在处理数据集上所花费的时间比学术研究多得多，几乎占据了 3/4 的时间。这里列出了 50 个可以用来训练模型的免费大型数据集，大大帮助研究者和开发者减少寻找合适数据集的时间。
+在 JSBox 这款工具中提供了一种 Safari 浏览器插件，可以注入 Eruda / vConsole 等知名 web 控制台调试工具，来调试已经上线的 Web 页面。但是面对线上三方 App 就无从下手了。这里介绍一款调试工具 Thor ，以 HTTP 代理的方式修改网页中的内容，插入了调试脚本，从而实现调试已上线 app 中 WebView 的能力。
+
 
 ## 代码
 
-### [Bartinter](https://github.com/MaximKotliar/Bartinter)
+### [Awesome macOS open source applications.](https://github.com/serhii-londar/open-source-mac-os-apps/blob/master/README.md)
 
-Bartinter 是一个状态栏外观管理器，根据状态栏的背景内容来动态改变状态栏的颜色，以便让状态栏清晰易读。
+Mac 上的高质量开源应用列表，包含大量原生或跨平台的 app，这个 repo 的主要目的是帮助开发者找到免费的开源 app 并贡献代码。这个列表按照功能将应用分为 36 个大类，包括浏览器、通讯、数据库、开发者工具等等，此外还列出了每个项目的开发语言。无论是希望参考代码，还是希望找到优质的开源软件，这个列表都很有价值。
+
+### [GPUImage3](https://github.com/SwiftOldDriver/iOS-Weekly)
+GPUImage 的作者实在是太高产了。GPUImage3 的 shader 处理部分完全使用 Metal 框架重写了。当然 GPUImage 的 pipeline 还是和 swift2 一样，基于 Protocol，利用 ImageSource 和ImageConsumer 两个 protocol 来处理多滤镜的链接问题。
+因为 Metal 的 shader 不是用 glsl 写的。用的是 C++，所以 Brad Larson 也用 C++ 重写了一部分shader 的代码。
+如果研究过 GPUImage2 的同学看 3 应该也不会有什么压力。毕竟刨去 Metal 的内容，GPUImage3 和 2 区别很小。
 
 ## 内推
 
-### [字节跳动](https://job.toutiao.com/society) 北京 iOS 团队持续招人中
+### [字节跳动北京 iOS 团队持续招人中](https://job.toutiao.com/society)
 
-这是一家非常年轻的创业公司，充满活力与激情，只招优秀的人，一起做有挑战的事情。直接内推可以将简历及心仪岗位发送至我的邮箱 raozhizhen@bytedance.com，或者添加我的微信 jingmu1994 了解更多公司信息。有需要的我也可以直接帮你对接技术 Leader 详聊。
+这是一家非常年轻的创业公司，充满活力与激情，希望能有更多优秀的人，加入字节跳动，一起让人们看见更大的世界（今日头条、西瓜视频、悟空问答、懂车帝 、TopBuzz、News Republic...），也让更多人的美好生活被看见（抖音、火山小视频、Musical.ly、图虫、Faceu...），我的邮箱 raozhizhen@bytedance.com，或者添加我的微信 jingmu1994 了解更多公司及岗位信息。
 
 ### [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)
 
@@ -210,18 +155,26 @@ Bartinter 是一个状态栏外观管理器，根据状态栏的背景内容来�
 即刻 iOS 团队从一开始就使用纯 Swift 开发，至今已有三年多时间，是国内较早大规模使用 Swift 的团队。我们比较偏爱 RxSwift 和 Texture 等框架，追求和最优秀的工程师一起，用最高的标准做用起来最爽的 app。
 如果你认识聪明勤奋、胆大心细、有追求的工程师，那就来加入我们吧！任何推荐或简历可直接发给 Jason（即刻 iOS leader）: jasy@okjike.com，或微博 [@JasonYuh](https://weibo.com/jasonyuh)。
 
+### [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)
+
+蚂蚁金服招聘，负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。虽然招聘链接只给了 iOS 的 JD，但前端/安卓/iOS 都要，要求相近。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱） 或这微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
+
 ## 关注我们
 
-我们开通了公众号【OldDriverWeekly】，每期发布时公众号会推送消息，欢迎关注。
+我们开通了公众号，每期发布时公众号会推送消息，欢迎关注。
+
+![](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/qrcode_for_wechat.jpg?raw=true)
 
 同时也支持了 RSS 订阅：https://github.com/SwiftOldDriver/iOS-Weekly/wiki.atom 。
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[kyo](https://github.com/KyoLi)，[tom510230](https://juejin.im/user/58d8cd78570c350058e249eb)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@mmoaay](https://weibo.com/u/1302422271)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[kyo](https://github.com/KyoLi)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445), [@叶孤城](https://weibo.com/u/1438670852)
 
 ## 说明
 
 🚧 表示需翻墙，🌟 表示编辑推荐
 
 预计阅读时间：🐎 很快就能读完（1 - 10 mins）；🐕 中等 （10 - 20 mins）；🐢 慢（20+ mins）
+
+
