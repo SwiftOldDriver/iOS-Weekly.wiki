@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #29 | 2018-07-30
+# 老司机 iOS 周报 #30 | 2018-08-06
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,89 +6,80 @@
 
 ## 新闻
 
-### [Mattt 和一些国内开发者一起重启了 NSHipster.cn](https://github.com/NSHipster/articles-zh-Hans)
+### [新变化不多，但最新的 iOS 12 「剧透」了今年可能发布的新硬件 | 具透](https://sspai.com/post/45936)
 
-自 Mattt 今年从苹果离职并重新投入到开发社区后，先后创建了 [@Flight-School](https://github.com/Flight-School) 和重启了 [@NSHipster](https://github.com/NSHipster) 的更新。而就在上周，有心的开发者会发现 NSHipster 的中文版仓库也开始有更新了，Mattt 已经确认将会和中国开发者一起完成 NSHipster 的翻译工作（[详见这里](https://github.com/SwiftOldDriver/iOS-Weekly/issues/584)）。目前一些旧的文章正在进行一些审校更新工作，相信新的文章也很快会完成翻译更新。同时，也欢迎有能力和精力的开发者一起投入到 NSHipster.cn 更新维护中来！
-
+在 iOS 12 的第四个公开测试版中，苹果可透露了不少新硬件的信息：比如支持双卡双待的 iPhone；支持 Face ID 的 iPad；支持无线充电的 AirPods 充电盒；以及 HomePod 将支持打电话。其他软件方面的改动也不少，具体还是仔细看看原文。当然，如果你问我自己能否瞧瞧固件里的秘密，[IDA](https://www.hex-rays.com) 和 [Hopper](https://www.hopperapp.com) 了解一下。
 
 ## 文章
 
-### 🐎 [Updating Strings For Swift 4.2](https://useyourloaf.com/blog/updating-strings-for-swift-4.2/)
+### 🐕 [Swift 4 弱引用实现](https://swift.gg/2018/08/02/swift-4-weak-references/)
 
-Swift 4.2 中的 String 只有一个属性 `characters` 被标记为废弃，因为从 Swift 4 开始 String 已经是集合类型，所以直接删掉 `characters` 属性即可。
+> 原文作者 Mike Ash，是知名博客 [Friday Q&A](https://www.mikeash.com/pyblog/) 作者，现在是 Swift 团队一员。
 
-一个改进是原来只有获取第一个元素的方法： `first(where predicate: (Character) throws -> Bool)`，在 4.2 中增加了获取最后一个元素的相关方法： `last(where predicate: (Character) throws -> Bool)`, `lastInex(of: Character)`。为了方法名称的统一，原来的`index(of: Character)`重命名为 `firstIndex(of: Character)` ，但是原来的方法名依然可以正常使用，推测下一个大版本 `index(of: Character)` 会被标记为废弃。
+2015 年的时候 Mike Ash 就已经介绍过 Swift 弱引用的实现了，这次 Swift 4.0 的对象内存布局做了一些调整，加入了 side table 去存放额外的对象信息，改变了弱引用的实现。文章还对 Objective-C 和 Swift 4 之前的旧实现做了对比分析。
+
+### 🐕 [如何在几十个 Repo 中游刃有余](https://mp.weixin.qq.com/s/jyURunuToRyLwOFyeMrcQA)
+
+本文对“研发效率”这个话题进行了非常深入的讨论，平时我们为了提升研发效率，会开发一些脚手架，工程模板等，但大多数时候都不会有量化指标去衡量，秉承“不谈目标的优化都是耍流氓”的原则，作者提出了一系列衡量项目迭代和发布时间的指标，来帮助衡量优化的目标。除此之外，还探讨了在复杂系统开发中保持高效开发的经验，很有价值。专注研发效能、工程架构的同学可以重点参考。
+
+另外，作者陈天也是我很喜欢的程序员，经常会发表一些质量很高的技术文章，推荐大家关注他的公众号。
 
 
-### 🐕 [Snapshot Testing on iOS](https://ashfurrow.com/blog/snapshot-testing-on-ios/)
+### 🐕 [MessageThrottle Safety](http://yulingtianxia.com/blog/2018/07/31/MessageThrottle-Safety/)
 
-Snapshot Testing on iOS （快照测试）是这样一个想法：拍摄用户界面的屏幕截图并将其存储为参考图像。然后进行单元测试以获取同一 UI 的屏幕截图并将其与参考图像进行比较, 基于此想法应运而生的工具有很多，其中由 Facebook 创建 Uber 维护的 [iOSSnapshotTestCase](https://github.com/uber/ios-snapshot-test-case) 测试框架使这个过程变得非常容易 。
-本文作者萌生了在项目中使用快照测试的想法而发起了这个关于快照测试的的讨论，并且整理出了一系列优缺点，对快照测试感兴趣的朋友可以关注下哦~
+[MessageThrottle](https://github.com/yulingtianxia/MessageThrottle) 是作者玉令天下开发的 Objective-C 节流限频组件，其原理基于 Hook 消息转发流程，在运行时应用了一套节流限频的规则。本文介绍了新版本中对于 hook 流程、多线程操作、规则管理的安全性实现细节。
+本文是关于 MessageThrottle 的第四篇文章。前三篇如下：
+- [Objective-C Message Throttle and Debounce](http://yulingtianxia.com/blog/2017/11/05/Objective-C-Message-Throttle-and-Debounce/)
+- [Associated Object 与 Dealloc](http://yulingtianxia.com/blog/2017/12/15/Associated-Object-and-Dealloc/)
+- [MessageThrottle Performance Benchmark and Optimization](http://yulingtianxia.com/blog/2018/05/31/MessageThrottle-Performance-Benchmark-and-Optimization/)
 
-### 🚧 🐎 [RESTful API Design — Step By Step Guide](https://hackernoon.com/restful-api-design-step-by-step-guide-2f2c9f9fcdbf)
+### 🐎 [Structuring Swift code](https://www.swiftbysundell.com/posts/structuring-swift-code)
 
-Restful API 的设计对于很多客户端工程师来说可能有一点陌生，但其实这些设计原则不仅仅可以用来指导服务端接口的设计，客户端的一些公用组件的设计依然可以参考其规范来提升可理解性、可复用、可扩展性等方面。本文首先介绍了 restful 接口实践的标杆 - Amazon 的一些经验，然后重点介绍了几个设计的关键原则，其中提到，优先使用名词，而不是动词来命名接口，相信是绝大多数从 C 语言和面向过程编程开始入门的程序员经常犯的错误。文章措辞简练，读起来很轻松，举例也很生动，推荐阅读。
+随着时间的流逝，几乎所有的 app 和框架都会变得更大、更复杂，所以维持一个稳定的、一致的架构就变得非常关键。这篇文章介绍了提升 Swift 项目架构的几个小技巧，包括"三个原则"（如果有三个相同类型的类、文件夹或文件，就将它们组合起来）、根据功能来组织架构的原则以及"侦查原则"（在改动代码库的时候时刻让文件处于更容易找到的位置）。
 
-### 🐢 [iOS 启动时间优化](http://www.zoomfeng.com/blog/launch-time.html)
+### 🐕 [Flutter 的编译模式](https://mp.weixin.qq.com/s/O4Yws6KUc1O6q-yzRPRPJA)
 
-标题虽短但这篇文章却是小编阅读过对 iOS App 启动时间分析和优化类最为系统透彻的。该文从 App 启动的两个阶段 - 『**pre-main 阶段**（点击桌面图标到 main 函数被系统调用这段时间）』和『**main 阶段**』分别进行原理剖析，并对一些涉及到的概念进行释疑，而后针对剖析出的可优化点结合实际项目进行优化实践。其中 pre-main 阶段的优化主要基于 linkmap 分析各个静态库依赖包大小并针对性瘦身，而 main 阶段的优化主要是减少阻塞主线程的任务。
+Flutter 在 Google I/O 之后也算是火了一把，虽然之后能不能继续火下去也还是个未知，但是能多学习了解新东西总是有益无害。
 
-整篇文章阅读下来，会对 iOS 中 App 的启动有一个很清晰深刻的认识，对我们自己动手进行启动时间优化很有参考意义。
+蚂蚁金服的 stephenwzl 在自己的微信公众号写了一系列关于 Flutter 基础知识的文章，对于还在学习 Flutter 的人来说，比较有学习价值。
 
-### 🐕 [Swift HTTP Server 开发体验](http://posts.enumsblog.com/posts/18014)
+本文介绍了 Flutter 编译中的一些基本概念，阐释了基本的编译过程和不同平台上的区别。除了这篇文章，还可以参考学习一下他的其他文章。
 
-从 Swift 开源并支持 Linux 运行之后，Swift Server API 趋热，先后出现了 `Perfect`、`Vapor`、`Kitura` 和 `Zewo` 几个框架。
+### 🐎 [Migrating an Objective-C class to Swift: a piecemeal approach](https://oleb.net/2018/objc-swift-transition/)
 
-本文作者使用 `Perfect` 开发了一个 `以 MySQL 和 HDFS 作为支撑，应用了包含 Web 服务、JSON 接口服务、以及基于 Socket 的文件传输和视频直播流服务的项目` 给大家讲解开发体验及部署过程，并介绍如何接入第三方服务(以 `MySQL` 和 `HDFS` 举例)。
+随着 Swift 越来越普及，很多人都会面临如何将 Swift 与已有的 OC 代码相结合的问题。对于一个已有的 OC 类，如果我们无法马上把它完全用 Swift 来重写，但是又想用 Swift 为它扩展功能，特别是添加不兼容于 OC 的存储属性（如带泛型的枚举类型），我们是无法把这个属性直接加到 OC 类定义里的。作者巧妙地做了一层简单的封装，轻松绕过了这个限制，相信对大家处理类似问题会有启发。
 
-### 🐎 [Custom Types for Powerful Matching](http://www.figure.ink/blog/2018/7/23/custom-types-for-powerful-matching)
+### 🐕 [Never](https://nshipster.com/never/)
 
-我们经常会遇到关于 url 解析的场景，输入一个 url，输出跳转的目的地，来实现类似路由的功能。作者利用了 Swift 的强类型、模式匹配和运算符重载的特性，给出了一个相对优雅的解决方案，逻辑清晰易懂，相信会对大家会有所启发。
+**Never** 是 Swift 标准库中一个很特别的类型。在 [SE-0102](https://github.com/apple/swift-evolution/blob/master/proposals/0102-noreturn-bottom-type.md) 中提出用 **Never** 去代替 **@noreturn**。在文中 Mattt 先介绍了 **Never** 这个特殊的类型是什么，紧接着以 `Result<Value, Error: Swift.Error>` 为例介绍了一个 **Never**  用于解决不可能发生的场景的实际应用的妙处。最后在文章的末尾，Mattt 还写了一些对未来的 Swift 中 **Never** 可以以一个 **Bottom Type** 的角色去实现更多的功能的期待。
 
-### 🐕 [Conditional Compilation in Swift, Part 1](https://davedelong.com/blog/2018/07/25/conditional-compilation-in-swift-part-1/)
+### 🐕 [JSON Web Token 入门教程](http://www.ruanyifeng.com/blog/2018/07/json_web_token-tutorial.html)
 
-本文讲述了 Swift 中方的条件编译。当然首先是传统的方法 `arch()`，作者对各个参数都做了详细的介绍。不过随着 Swift 4.1 的到来，你更应该了解一下方便好用的 `targetEnvironment()`([SE-0190](https://github.com/apple/swift-evolution/blob/master/proposals/0190-target-environment-platform-condition.md))。其次是使用配置文件（`.xcconfig`），这个方式其实被 CocoaPods 大量使用。作者也用示例做出了详细的介绍，同学们不妨也在自己的工程中试一试。
+JSON Web Token（缩写 JWT）是目前最流行的跨域认证解决方案，本文主要是介绍它的原理和用法。
 
-### 🐕 [让你的 Swift 代码保持良好的向后兼容性](https://www.swiftbysundell.com/posts/writing-backward-compatible-swift-code)
+对于用户认证来说，用户的 session 数据如果存在服务端，那对于服务器集群，或者是跨域的服务导向架构。session 数据的共享，会是一个比较麻烦的问题。 JWT 方案则是将不可篡改的 session 数据储存到客户端，每次请求再将 session 数据发回给服务端进行用户认证。不同服务器之间，不再需要进行 session 数据共享，比较容易实现扩展。
 
-重构是代码构建过程中不可避免的一个阶段，尽可能保持 API 的稳定对于平稳的迁移是一件很重要的事情，这周的 Swift Sundell 就介绍了一些保持语法稳定的重构技巧，Swift 由于其良好的语法设计，可以在修改接口的同时保持语法的向后兼容性，这篇文章里挖掘了很多相关的语法特性，强烈推荐大家阅读！！！
+### 🐎 [Scrollable UIStackView](https://blog.alltheflow.com/scrollable-uistackview/)
 
-### 🐕 [Better iOS projects: Getting (nearly) rid of Xcodeproject - A (not so) short Introduction to Xcodegen](https://www.number42.de/blog/2018/07/24/xcodegen-article.html)
+对 UIScrollView 进行自动布局(Auto Layout)时需要设置两套约束，分别是 frame 和 content。设置 frame 很简单，跟普通的 view 操作一样；但是 content 就比较特殊了，自动布局引擎会通过子视图的大小自动调整 content，所以加到 UIScrollView 里的视图必须是已经指定大小或者能自动计算大小（intrinsic content size）的。
 
-在我们日常开发中，绝大部分情况都是手动创建和维护`.xcodeproj`文件。但是在团队开发中，我们经常需要处理项目文件冲突，维护依赖也是一件比较麻烦的事情。本文则是介绍了`Xcodegen`这一工具。通过创建一个描述文件，就可以自动生成项目文件，和管理依赖。
-
-### 🐕 [Password Rules / UITextInputPasswordRules](https://nshipster.com/uitextinputpasswordrules/)
-
-自 iOS 8 以来，Safari AutoFill 已经能够生成随机密码，但只能生成字符加数字（顶多中间补点横杠）。Apple 在 iOS 12 中的 Automatic Strong Passwords 解决了这个问题，其中包括一个新的 UITextInputPasswordRules API，以及其他一些密码管理功能，包括验证码自动填充和联合身份验证。UITextInputPasswordRules API 可以用来指定服务需要的特定密码规则，例如必须的字符种类、允许的字符种类、允许的最大连续字符数、最小密码长度、最大密码长度。但这个 API 是 String Base  的，可以使用更加安全的枚举形式改造一下。
-
-### 🐕[NSHipster.cn：WKWebView](https://nshipster.com/wkwebview/)
-
-Mattt 重启了 NSHipster.cn 之后，更新了一篇关于 WKWebView 的旧文，列举 WKWebView 与 UIWebView API 差异，还有一些 iOS 11 之后的新特性，包括内容过滤规则，浏览器截屏等等。本次 Mattt 更新文章一大原因就是 iOS 12 苹果将 UIWebView 标记为 deprecated ，还未尽快升级 WKWebView 的朋友们，可以看看 Mattt 的这篇文章复习一下。
-
+本文主要解释了把 UIStackView 加到 UIScrollView 进行自动布局时出现的一些棘手的问题，并实现了一个可滚动的高度自适应的 StackView。相信大家看完后，对如何使用自动布局处理滚动视图会有一个比较清晰的认识。
 
 ## 代码
-### [DBDebugToolkit](https://github.com/dbukowski/DBDebugToolkit) | [Wormholy](https://github.com/pmusolino/Wormholy) | [CocoaDebug](https://github.com/CocoaDebug/CocoaDebug) | [GodEye](https://github.com/zixun/GodEye)
 
-最早看到监控或是 Debug 类 SDK 完整功能的实现是子循的 Godeye ，最近似乎此类 SDK 又重新被大家关注起来了。
+### [PerfectAccelerators - 加速 Perfect Server Side Swift 开发](https://github.com/PerfectAccelerators/PerfectAccelerators.github.io)
 
-这里提供了几个最近比较有代表性的库的链接，大家可以了解一下。
-
-## 书
-
-### [iOS面试之道](https://item.jd.com/12403068.html)
-
-故胤道长和唐巧合著的这本《iOS面试之道》终于在长时间的等待后上架了。
-
-唐巧从他多年招聘经验出发，给出了诸多面试流程，简历修改，Offer 选择的知识，而故胤道长则是从他多年在北美的 iOS 面试经验出发，给出了具体的算法及 iOS 基础指示的准备。
-
-相信读完本书，您一定能对 iOS 面试有一个更深刻的理解和认识。
+上期我们推荐了篇文章[介绍 Perfect 开发体验](http://posts.enumsblog.com/posts/18014)，这次，给大家推荐一组 Perfect 封装库，可以帮助 Perfect 加速 Server Side Swift 开发。
 
 ## 音视频
 
-### 🚧 [Appdevcon 视频](https://vimeo.com/appdevcon)
-Appdevcon 是由 App 开发者组织，面向 App 开发者的技术大会，它的前身是 mdevcon。他们目前已经把今年大会上的所有演讲视频都上传到了 vimeo，供大家免费观看学习。当然也可以对照[日程表](http://appdevcon.nl/schedule/)，选自己感兴趣的主题看。
+### [ADDC 2018](https://www.youtube.com/playlist?list=PLwR4QwnnbBuLHBfsD0Spj6hAcI4yT3uib)
+
+ADDC 是 2018 年 7 月 4 日至 6 日在西班牙巴塞罗那举办的 App 设计师和开发者大会，这个大会的目的是给设计师和开发者提供一个开放的、包容的、合作的空间，让他们在一起碰撞想法，找到新的合作方式。ADDC 请到的嘉宾都是移动 app 领域的顶级开发者和设计师，这个 YouTube 频道收录了他们精彩的、具有启发性的演讲。
 
 ## 内推
+### [北京-拉勾网招聘 iOS 工程师](https://www.lagou.com/jobs/3301073.html)
+拉勾团队目前需要一枚 iOS 大牛，负责公司核心产品功能的开发和维护。
 
 ### [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)
 
@@ -103,7 +94,6 @@ Appdevcon 是由 App 开发者组织，面向 App 开发者的技术大会，它
 - [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
 - [字节跳动北京 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@bytedance.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
 
-
 ## 关注我们
 
 我们开通了公众号，每期发布时公众号会推送消息，欢迎关注。
@@ -114,7 +104,7 @@ Appdevcon 是由 App 开发者组织，面向 App 开发者的技术大会，它
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[kyo](https://github.com/KyoLi)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445)
 
 ## 说明
 
