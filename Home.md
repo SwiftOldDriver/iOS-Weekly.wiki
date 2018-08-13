@@ -1,85 +1,97 @@
-# 老司机 iOS 周报 #30 | 2018-08-06
+# 老司机 iOS 周报 #31 | 2018-08-13
 
+![ios-weekly](../assets/ios-weekly.png)
 老司机 iOS 周报，只为你呈现有价值的信息。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
 ## 新闻
 
-### [新变化不多，但最新的 iOS 12 「剧透」了今年可能发布的新硬件 | 具透](https://sspai.com/post/45936)
+### [备受 iOS 开发者喜爱的 raywenderlich 社区全新改版！](https://www.raywenderlich.com/6646-welcome-to-the-new-raywenderlich-com)
 
-在 iOS 12 的第四个公开测试版中，苹果可透露了不少新硬件的信息：比如支持双卡双待的 iPhone；支持 Face ID 的 iPad；支持无线充电的 AirPods 充电盒；以及 HomePod 将支持打电话。其他软件方面的改动也不少，具体还是仔细看看原文。当然，如果你问我自己能否瞧瞧固件里的秘密，[IDA](https://www.hex-rays.com) 和 [Hopper](https://www.hopperapp.com) 了解一下。
+raywenderlich 这次进行大改版，为开发者提供更为优质的教程。此次更新主要有：
+
+- 教程将全部按照主题分类，目前已经有 [iOS & Swift tutorials](https://www.raywenderlich.com/ios)、[Android & Kotlin tutorials](https://www.raywenderlich.com/android)、[Unity tutorials](https://www.raywenderlich.com/unity) 以及 [Unreal Engine tutorials](https://www.raywenderlich.com/unreal-engine) 四大类，未来 rw 也将继续增加新的分类；
+- 每个分类都会有自己的主页，可以帮助你更快地找到自己所需要的教程；
+- 全新的学习路径规划，真正实现从『入门』到『精通』；
+- 个人主页上线，掌控自己的学习进度；
+- 教程库，成千上万的教程资源供你筛选；
+
+### [WWDC 2018 视频已经全部配上简体中文和日文字幕](https://developer.apple.com/news/?id=08082018a)
+
+在早些时候，苹果已经为所有视频配上了英文字幕，仅少部分视频有中文字幕，这次全部都已配上简体中文和日文字幕。相比去年第一次有中文字幕，今年的又额外增加了日文字幕，看来日语区的 Apple 开发者也不少。如果你对之前的看的某个 Session 还有疑问，不如趁着中文字幕上线的热乎劲再回顾一遍。
+
+### [Dart 重启！Dart 2 正式发布，目标成为移动与 Web 开发主流语言](https://mp.weixin.qq.com/s/7h9MLe9YJn0VmZ9Rsni-KA)
+
+Google Dart 产品经理宣布 Dart 2 正式发布，这标志着 Dart 语言的重启，目标成为主流的移动和 Web 开发语言。同时，Google 还宣布重构 Dart Web 平台，这对开发者来说，是一个高效率、高性能和可扩展的组合。
+Google 称，Dart 2 的目的有三个：优化语言开发，增强 Google 对 Web 和移动框架的支持能力，将 Google 内部的一些支持 Dart 的工具和组件带给外部的开发者。
 
 ## 文章
 
-### 🐕 [Swift 4 弱引用实现](https://swift.gg/2018/08/02/swift-4-weak-references/)
+### 🐕 [Guys, REST APIs are not Databases](https://medium.com/@marinithiago/guys-rest-apis-are-not-databases-60db4e1120e4)
 
-> 原文作者 Mike Ash，是知名博客 [Friday Q&A](https://www.mikeash.com/pyblog/) 作者，现在是 Swift 团队一员。
+作为目前最常见的后端设计风格，REST API 已经成为任何项目中不可缺少的一部分。然而在实际使用的时候，开发者很容易把 REST API 设计成直接对数据库进行操作。
 
-2015 年的时候 Mike Ash 就已经介绍过 Swift 弱引用的实现了，这次 Swift 4.0 的对象内存布局做了一些调整，加入了 side table 去存放额外的对象信息，改变了弱引用的实现。文章还对 Objective-C 和 Swift 4 之前的旧实现做了对比分析。
-
-### 🐕 [如何在几十个 Repo 中游刃有余](https://mp.weixin.qq.com/s/jyURunuToRyLwOFyeMrcQA)
-
-本文对“研发效率”这个话题进行了非常深入的讨论，平时我们为了提升研发效率，会开发一些脚手架，工程模板等，但大多数时候都不会有量化指标去衡量，秉承“不谈目标的优化都是耍流氓”的原则，作者提出了一系列衡量项目迭代和发布时间的指标，来帮助衡量优化的目标。除此之外，还探讨了在复杂系统开发中保持高效开发的经验，很有价值。专注研发效能、工程架构的同学可以重点参考。
-
-另外，作者陈天也是我很喜欢的程序员，经常会发表一些质量很高的技术文章，推荐大家关注他的公众号。
+作者在文章中解释了为什么直接对数据库操作是有问题的，同时也给出了自己的对 REST API 设计的一些理解。
 
 
-### 🐕 [MessageThrottle Safety](http://yulingtianxia.com/blog/2018/07/31/MessageThrottle-Safety/)
+### 🐕 [Refactoring Massive App Delegate](http://www.vadimbulavin.com/refactoring-massive-app-delegate/)
 
-[MessageThrottle](https://github.com/yulingtianxia/MessageThrottle) 是作者玉令天下开发的 Objective-C 节流限频组件，其原理基于 Hook 消息转发流程，在运行时应用了一套节流限频的规则。本文介绍了新版本中对于 hook 流程、多线程操作、规则管理的安全性实现细节。
-本文是关于 MessageThrottle 的第四篇文章。前三篇如下：
-- [Objective-C Message Throttle and Debounce](http://yulingtianxia.com/blog/2017/11/05/Objective-C-Message-Throttle-and-Debounce/)
-- [Associated Object 与 Dealloc](http://yulingtianxia.com/blog/2017/12/15/Associated-Object-and-Dealloc/)
-- [MessageThrottle Performance Benchmark and Optimization](http://yulingtianxia.com/blog/2018/05/31/MessageThrottle-Performance-Benchmark-and-Optimization/)
+每一个 iOS 程序员都需要和 AppDelegate 类打交道，App 生命周期的逻辑一般都会放在这个类中进行处理。该文作者提出了一个“Massive App Delegate”的概念，表示当一个 App 越来越复杂，其 AppDelegate 类也会变得越来越庞大并且难以维护，作者分析了一些有名的开源项目并抽取了一些大家喜欢放在 AppDelegate 类中处理的逻辑列表，并且针对性的提出了三个方向：命令模式，组合模式和中介者模式来更好的组织 AppDelegate 中的代码，很有参考价值。
 
-### 🐎 [Structuring Swift code](https://www.swiftbysundell.com/posts/structuring-swift-code)
+### 🐕 [Type inference-powered serialization in Swift](https://www.swiftbysundell.com/posts/type-inference-powered-serialization-in-swift)
 
-随着时间的流逝，几乎所有的 app 和框架都会变得更大、更复杂，所以维持一个稳定的、一致的架构就变得非常关键。这篇文章介绍了提升 Swift 项目架构的几个小技巧，包括"三个原则"（如果有三个相同类型的类、文件夹或文件，就将它们组合起来）、根据功能来组织架构的原则以及"侦查原则"（在改动代码库的时候时刻让文件处于更容易找到的位置）。
+类型推断是 Swift 作为强类型语言的一个特性。本文介绍了利用泛型实现类型推断简化 Codable 解析 JSON 的操作。阅读本文可以学习到在实践中如何应用泛型。
 
-### 🐕 [Flutter 的编译模式](https://mp.weixin.qq.com/s/O4Yws6KUc1O6q-yzRPRPJA)
+### 🐢 [面试中的个人竞争力](https://xiaozhuanlan.com/topic/3670248951)
 
-Flutter 在 Google I/O 之后也算是火了一把，虽然之后能不能继续火下去也还是个未知，但是能多学习了解新东西总是有益无害。
+很多人都觉得自己没有竞争力，那相信这篇专栏会戳到你的痛点，找工作是不可能的，这辈子都不可能找工作，算法又不会，原理又不懂，只能做一个 github 的搬运工，才能维持会写代码的样子。
 
-蚂蚁金服的 stephenwzl 在自己的微信公众号写了一系列关于 Flutter 基础知识的文章，对于还在学习 Flutter 的人来说，比较有学习价值。
+写简历要挑重点，用最简洁的篇幅，展现出你个人独一无二的亮点。面试需要多展现自己的思考过程，思考的深度。但这一切都基于过去的积累，就算是再平凡的工作，也能通过发现问题，探寻本源，自驱优化来锻炼自己，提升竞争力，从而赢得好机会的青睐。
 
-本文介绍了 Flutter 编译中的一些基本概念，阐释了基本的编译过程和不同平台上的区别。除了这篇文章，还可以参考学习一下他的其他文章。
+### 🐕 [由 NSObject \*obj = \[\[NSObject alloc\] init\] 引发的一二事儿](https://juejin.im/post/5b63b857e51d455f5f4d1d74)
 
-### 🐎 [Migrating an Objective-C class to Swift: a piecemeal approach](https://oleb.net/2018/objc-swift-transition/)
+这是一篇随想类型的文章，由 `[[NSObject alloc] init]` 开始讲起，覆盖了 Objective-C 内存分配、ARC、`@property`、`atomic` 等，看的过程遇到不是很清晰的知识点建议另找资料细读。
 
-随着 Swift 越来越普及，很多人都会面临如何将 Swift 与已有的 OC 代码相结合的问题。对于一个已有的 OC 类，如果我们无法马上把它完全用 Swift 来重写，但是又想用 Swift 为它扩展功能，特别是添加不兼容于 OC 的存储属性（如带泛型的枚举类型），我们是无法把这个属性直接加到 OC 类定义里的。作者巧妙地做了一层简单的封装，轻松绕过了这个限制，相信对大家处理类似问题会有启发。
+### 🐢 [剖析 ARM 64 架构中的 objc_msgSend](https://juejin.im/post/5b67c781e51d4519202e601b)
 
-### 🐕 [Never](https://nshipster.com/never/)
+我们都知道 Objective-C 的"方法调用"其实是消息转发，`[obj foo]` 其实都会转变成 `objc_msgSend` 调用。本文概述了 `objc_msgSend` 内部的代码处理流程，而在具体代码实现层面，整个消息处理流程代码可以分为两个部分：通过汇编代码实现的快速路径部分（fast path），C 语言实现的慢路径流程（slow path）。其中汇编代码对应缓存表中查询方法部分并且未命中时跳转 C 代码来进行下一步处理。本文重点讲了 `arm64` 架构下 `objc_msgSend` 汇编部分指令细节。
 
-**Never** 是 Swift 标准库中一个很特别的类型。在 [SE-0102](https://github.com/apple/swift-evolution/blob/master/proposals/0102-noreturn-bottom-type.md) 中提出用 **Never** 去代替 **@noreturn**。在文中 Mattt 先介绍了 **Never** 这个特殊的类型是什么，紧接着以 `Result<Value, Error: Swift.Error>` 为例介绍了一个 **Never**  用于解决不可能发生的场景的实际应用的妙处。最后在文章的末尾，Mattt 还写了一些对未来的 Swift 中 **Never** 可以以一个 **Bottom Type** 的角色去实现更多的功能的期待。
+### 🐢 [构建流畅的人机交互](https://medium.com/@nathangitter/building-fluid-interfaces-ios-swift-9732bb934bf5)
 
-### 🐕 [JSON Web Token 入门教程](http://www.ruanyifeng.com/blog/2018/07/json_web_token-tutorial.html)
+今年 iOS 花了很大的功夫在优化系统基础体验上，甚至在 WWDC 里专门开一个 session 来讲如何构建流畅的人机交互。这篇文章的作者在看了这个 session 之后有感而发写了这篇文章，在介绍和总结 session 内容的同时，还动手通过代码实现了那些 Design Tips，里面特定交互的最佳实现和动画实现的思路都非常棒，推荐一看。
 
-JSON Web Token（缩写 JWT）是目前最流行的跨域认证解决方案，本文主要是介绍它的原理和用法。
+### 🐕 [血泪总结:如何从微信小程序的坑跳进支付宝小程序的大坑](https://juejin.im/post/5b651e9ee51d4535c7564fd1) 
 
-对于用户认证来说，用户的 session 数据如果存在服务端，那对于服务器集群，或者是跨域的服务导向架构。session 数据的共享，会是一个比较麻烦的问题。 JWT 方案则是将不可篡改的 session 数据储存到客户端，每次请求再将 session 数据发回给服务端进行用户认证。不同服务器之间，不再需要进行 session 数据共享，比较容易实现扩展。
+支付宝小程序也在公测之中，开发者可以自由申请进行体验。不同于微信小程序的社交传播场景，在一些线下支付场景使用支付宝小程序也能获得很多流量，对产品也是大有助益，因为迁移成本低，也是值得尝试。
 
-### 🐎 [Scrollable UIStackView](https://blog.alltheflow.com/scrollable-uistackview/)
+本文虽说是血泪总结，跳进大坑，但其实从代码的角度来看支付宝小程序的代码规范与API和微信小程序相比，真的是非常非常的近似，只有一些细节的差异。如果你的微信小程序已经很成熟了，那么尝试支付宝小程序将会没有障碍，毕竟微信已经成熟了如果差异很大就没人会用支付宝小程序了。不过终究还存着API差异，如果打算一套代码然后通过前端工程化的方案同时适配2种小程序，那么本文作者踩的这些坑值得关注。
 
-对 UIScrollView 进行自动布局(Auto Layout)时需要设置两套约束，分别是 frame 和 content。设置 frame 很简单，跟普通的 view 操作一样；但是 content 就比较特殊了，自动布局引擎会通过子视图的大小自动调整 content，所以加到 UIScrollView 里的视图必须是已经指定大小或者能自动计算大小（intrinsic content size）的。
+### 🐕 [WubaRN分步打包流程](https://mp.weixin.qq.com/s/KVDKheeUvaeLwxERcY-nbQ)
 
-本文主要解释了把 UIStackView 加到 UIScrollView 进行自动布局时出现的一些棘手的问题，并实现了一个可滚动的高度自适应的 StackView。相信大家看完后，对如何使用自动布局处理滚动视图会有一个比较清晰的认识。
+用官方命令打出来的 ReactNative(RN) JSBundle 都会带上自身框架代码。如果每个 Bundle 都自带框架代码的话，对于业务模块多的 App 来讲就不是很友好了。所以很多公司都会采取将框架和基础模块代码拆分出来，让所有业务使用同一份基础代码。
 
-## 代码
+本文是 58无线技术 分享的一篇关于 RN 打包的文章，作者按照打包流程来解释他们的 WubaRN 拆分打包的思路，同时也介绍了如何通过缓存来加速打包。还在使用 RN 或对 RN 工程化感兴趣的都可以了解下。
 
-### [PerfectAccelerators - 加速 Perfect Server Side Swift 开发](https://github.com/PerfectAccelerators/PerfectAccelerators.github.io)
+### 🐕 [NLLanguageRecognizer](https://nshipster.com/nllanguagerecognizer/)
 
-上期我们推荐了篇文章[介绍 Perfect 开发体验](http://posts.enumsblog.com/posts/18014)，这次，给大家推荐一组 Perfect 封装库，可以帮助 Perfect 加速 Server Side Swift 开发。
+在 iOS 12中，苹果开放了更多机器学习的能力给开发者。`NLLanguageRecognizer` 便是其中的一员。本文介绍了如何使用`NLLanguageRecognizer`判断字符串是属于哪种语言，检查拼写错误和合成声音。
 
-## 音视频
+### 🐎 [5 分钟教你成为会赚钱的独立开发者](https://juejin.im/post/5b67f69a5188251aaa2d5138)
 
-### [ADDC 2018](https://www.youtube.com/playlist?list=PLwR4QwnnbBuLHBfsD0Spj6hAcI4yT3uib)
+作者几个月前辞去大公司 iOS 工程师的工作，成为了一名全职独立开发者，目前已经在 App Store 发布了 17 款 app，累计下载量超过 56W 次，其中两款应用被 App Store 多次推荐。作者目前的独立开发月收入已经与辞职之前持平，在这篇文章里他会为你介绍如何把知识直接通过代码变成钱，包括获得创意、建立付费和内购模式、优化 ASO 等等。
 
-ADDC 是 2018 年 7 月 4 日至 6 日在西班牙巴塞罗那举办的 App 设计师和开发者大会，这个大会的目的是给设计师和开发者提供一个开放的、包容的、合作的空间，让他们在一起碰撞想法，找到新的合作方式。ADDC 请到的嘉宾都是移动 app 领域的顶级开发者和设计师，这个 YouTube 频道收录了他们精彩的、具有启发性的演讲。
+## 工具
+
+### [Xcode::Install](https://github.com/krausefx/xcode-install)
+
+Xcode::Install 是一款从命令行更新 Xcode 的工具，它可以帮助你安装并管理多个版本的 Xcode。它使用了 Apple 的 [开发者下载中心](https://developer.apple.com/download/more/) 来查找并下载指定的版本。
+
+### [Knil](https://github.com/ethanhuang13/knil)
+
+Knil 是一款帮助你测试和验证 Universal link 是否有效的工具。在 Knil 中输入对应的 host，它就会帮你把对应的 apple-app-site-association 文件下载到本地，并列出其中的 path 方便你进行测试。可以直接在 App Store 搜索下载 Knil。
 
 ## 内推
-### [北京-拉勾网招聘 iOS 工程师](https://www.lagou.com/jobs/3301073.html)
-拉勾团队目前需要一枚 iOS 大牛，负责公司核心产品功能的开发和维护。
 
 ### [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)
 
@@ -92,7 +104,10 @@ ADDC 是 2018 年 7 月 4 日至 6 日在西班牙巴塞罗那举办的 App 设�
 - [杭州/广州/深圳 奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)：奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。感谢可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
 
 - [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
+
 - [字节跳动北京 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@bytedance.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
+
+- [百度教育事业部招 iOS 开发](https://www.baidu.com/s?wd=百度)：百度教育事业部，地点：北京西二旗。部门下面有百度阅读，百度文库，百度爱听等 App 产品。团队技术氛围浓厚，有兴趣的同学欢迎将简历发送到我的邮箱：lizelei@baidu.com。
 
 ## 关注我们
 
@@ -104,7 +119,7 @@ ADDC 是 2018 年 7 月 4 日至 6 日在西班牙巴塞罗那举办的 App 设�
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[kyo](https://github.com/KyoLi)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445)
 
 ## 说明
 
