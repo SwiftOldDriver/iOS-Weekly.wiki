@@ -1,95 +1,82 @@
-# 老司机 iOS 周报 #31 | 2018-08-13
+# 老司机 iOS 周报 #32 | 2018-08-20
 
-![ios-weekly](../assets/ios-weekly.png)
 老司机 iOS 周报，只为你呈现有价值的信息。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
 ## 新闻
 
-### [备受 iOS 开发者喜爱的 raywenderlich 社区全新改版！](https://www.raywenderlich.com/6646-welcome-to-the-new-raywenderlich-com)
+### [最亲民的 HomeKit：用 Siri 控制米家智能硬件](https://weibo.com/ttarticle/p/show?id=2309404273586260070285)
 
-raywenderlich 这次进行大改版，为开发者提供更为优质的教程。此次更新主要有：
-
-- 教程将全部按照主题分类，目前已经有 [iOS & Swift tutorials](https://www.raywenderlich.com/ios)、[Android & Kotlin tutorials](https://www.raywenderlich.com/android)、[Unity tutorials](https://www.raywenderlich.com/unity) 以及 [Unreal Engine tutorials](https://www.raywenderlich.com/unreal-engine) 四大类，未来 rw 也将继续增加新的分类；
-- 每个分类都会有自己的主页，可以帮助你更快地找到自己所需要的教程；
-- 全新的学习路径规划，真正实现从『入门』到『精通』；
-- 个人主页上线，掌控自己的学习进度；
-- 教程库，成千上万的教程资源供你筛选；
-
-### [WWDC 2018 视频已经全部配上简体中文和日文字幕](https://developer.apple.com/news/?id=08082018a)
-
-在早些时候，苹果已经为所有视频配上了英文字幕，仅少部分视频有中文字幕，这次全部都已配上简体中文和日文字幕。相比去年第一次有中文字幕，今年的又额外增加了日文字幕，看来日语区的 Apple 开发者也不少。如果你对之前的看的某个 Session 还有疑问，不如趁着中文字幕上线的热乎劲再回顾一遍。
-
-### [Dart 重启！Dart 2 正式发布，目标成为移动与 Web 开发主流语言](https://mp.weixin.qq.com/s/7h9MLe9YJn0VmZ9Rsni-KA)
-
-Google Dart 产品经理宣布 Dart 2 正式发布，这标志着 Dart 语言的重启，目标成为主流的移动和 Web 开发语言。同时，Google 还宣布重构 Dart Web 平台，这对开发者来说，是一个高效率、高性能和可扩展的组合。
-Google 称，Dart 2 的目的有三个：优化语言开发，增强 Google 对 Web 和移动框架的支持能力，将 Google 内部的一些支持 Dart 的工具和组件带给外部的开发者。
+一直以来，HomeKit 配件因为[过于昂贵的原因](https://www.apple.com/cn/shop/accessories/all-accessories/homekit)，阻碍着它进入寻常百姓家。另一方面，国内小米的生态布局已经初见规模：开关、插座、灯等品种繁多。但是，Apple 的生态中，使用 Siri 来控制家中的硬件无疑是最方便的。而通过米家应用来控制硬件总有点隔靴搔痒的感觉。为此，先行者们曾考虑使用树莓派来曲线救国，不过操作复杂，对一般用户还门槛颇高。这一次，米家原生的 HomeKit 控制器来了，使用原汁原味的家庭和 Siri。如果你正准备做智能化改造，不妨试一试。
 
 ## 文章
 
-### 🐕 [Guys, REST APIs are not Databases](https://medium.com/@marinithiago/guys-rest-apis-are-not-databases-60db4e1120e4)
+### 🌟 🐎 [为什么大公司还在采用过时的技术？](https://mp.weixin.qq.com/s/4ndekCuS9n4eYpUIj80Eiw)
 
-作为目前最常见的后端设计风格，REST API 已经成为任何项目中不可缺少的一部分。然而在实际使用的时候，开发者很容易把 REST API 设计成直接对数据库进行操作。
+本文描述了一个很现实的问题，就是部分人费劲心力加入的大公司，实际上却跟自己想的不一样。其实很多大公司都是从小公司发展来的，不可避免会遗留一些古董，甚至不良风气。从公司盈利的角度看，成本是首先需要考虑的，如果重构后带来的收益大于继续修补维护，那么大部分老板会愿意进行改良。但假如没有过硬的技术能力，大公司是不太可能会让你拿新技术试水的。并不是大公司技术不行，而是他们懂得风险控制，想寻找最合适的人来做而已。正如作者在文中所说，“工作中，不断的提升自己，少一些抱怨吧”。所以我们更应该努力成为公司老板们努力寻找的 —— 我们需要的就是你这样的 —— 人。
 
-作者在文章中解释了为什么直接对数据库操作是有问题的，同时也给出了自己的对 REST API 设计的一些理解。
+### 🐕 [Let it Rip](https://indiestack.com/2018/08/let-it-rip/)
 
+作者记录了一次用 LLDB 的 regular expression breakpoints（正则表达式断点） 和 breakpoint commands 结合起来有效地追踪一个看起来毫无头绪的问题根源的过程。下一次当你面对貌似束手无策的 warning / error 时，考虑设置一个广泛的、基于正则表达式的断点和一系列命令来帮助你吧。
 
-### 🐕 [Refactoring Massive App Delegate](http://www.vadimbulavin.com/refactoring-massive-app-delegate/)
+### 🐕 [谈谈 RxSwift 和状态管理](https://juejin.im/post/5b6d72636fb9a04fd93e611b)
 
-每一个 iOS 程序员都需要和 AppDelegate 类打交道，App 生命周期的逻辑一般都会放在这个类中进行处理。该文作者提出了一个“Massive App Delegate”的概念，表示当一个 App 越来越复杂，其 AppDelegate 类也会变得越来越庞大并且难以维护，作者分析了一些有名的开源项目并抽取了一些大家喜欢放在 AppDelegate 类中处理的逻辑列表，并且针对性的提出了三个方向：命令模式，组合模式和中介者模式来更好的组织 AppDelegate 中的代码，很有参考价值。
+现在大前端的概念非常深入人心，在大前端中一个体系是几乎无法被忽略的：React 体系。React 体系深入地影响了前端、客户端近几年的技术发展。从基于 JS 的 React，Vue，Rax 到基于客户端语言的 RxSwift，RxJava，虽然实现细节各有各的不同，但背后反映的思想都出奇的一致：通过利用函数式和响应式编程的思想，总结出了一套新的模式来更好的实现业务需求。
 
-### 🐕 [Type inference-powered serialization in Swift](https://www.swiftbysundell.com/posts/type-inference-powered-serialization-in-swift)
+这篇文章探讨了在前端中已经取得广泛应用的两个模式，基于 React 的 Redux 和基于 Vue 的 VUEX，在 Swift 中的落地实现，分析了其中的优劣，并且在最后提出了一种相对简化的模式。文章写得循序渐进而且介绍相对全面，即便是之前并不熟悉这些概念的同学也能很容易看懂，推荐。
 
-类型推断是 Swift 作为强类型语言的一个特性。本文介绍了利用泛型实现类型推断简化 Codable 解析 JSON 的操作。阅读本文可以学习到在实践中如何应用泛型。
+### 🐎 [把 Objective-C 类迁移到 Swift](https://oleb.net/2018/objc-swift-transition/)
 
-### 🐢 [面试中的个人竞争力](https://xiaozhuanlan.com/topic/3670248951)
+30 期周报中 [Migrating an Objective-C class to Swift](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/Reports/%2330-2018.08.06.md#-migrating-an-objective-c-class-to-swift-a-piecemeal-approach) 的续篇，在重构的同时保持原有功能并且继续添砖加瓦，除了 extension 之外最显而易见的方法就是继承，逐渐把 Objective-C 类的抽象挪到 Swift 类里就可以平滑地完成迁移，其中的优劣势可以看 Ole 给你细细分析。
 
-很多人都觉得自己没有竞争力，那相信这篇专栏会戳到你的痛点，找工作是不可能的，这辈子都不可能找工作，算法又不会，原理又不懂，只能做一个 github 的搬运工，才能维持会写代码的样子。
+### 🐕 [Scalable bulleted lists with UILabel or UITextView](https://bendodson.com/weblog/2018/08/09/bulleted-lists-with-uilabel/)
 
-写简历要挑重点，用最简洁的篇幅，展现出你个人独一无二的亮点。面试需要多展现自己的思考过程，思考的深度。但这一切都基于过去的积累，就算是再平凡的工作，也能通过发现问题，探寻本源，自驱优化来锻炼自己，提升竞争力，从而赢得好机会的青睐。
+一个使用 UILabel 实现段落样式的范例，主要是通过一个 NSParagraphStyle 的 headIndent 属性来完成整体段落缩进（首行除外）。
 
-### 🐕 [由 NSObject \*obj = \[\[NSObject alloc\] init\] 引发的一二事儿](https://juejin.im/post/5b63b857e51d455f5f4d1d74)
+### 🐎 [iOS App 后台 Crash 调查](https://mp.weixin.qq.com/s/8yOhyTDzFjFlqj_3tol-GQ)
 
-这是一篇随想类型的文章，由 `[[NSObject alloc] init]` 开始讲起，覆盖了 Objective-C 内存分配、ARC、`@property`、`atomic` 等，看的过程遇到不是很清晰的知识点建议另找资料细读。
+Peak 最近在调查一个诡异的 crash，该问题无法通过 App 内部的 crash 捕获框架获取日志，但可以通过 Xcode 查看系统自带的崩溃日志看到。经过排查，最终将问题锁定在了系统为了保证本地共享目录下数据库的同步，从而强杀 App 生成 code 为 `0xdead10cc` 的闪退日志。
 
-### 🐢 [剖析 ARM 64 架构中的 objc_msgSend](https://juejin.im/post/5b67c781e51d4519202e601b)
+在这次问题排查后，Peak 还总结了现在 iOS 后台任务运行的一些场景以及一些无法通过 App 内部 crash 收集工具的 crash 类型，对于我们平常排查闪退问题，有一定参考意义。
 
-我们都知道 Objective-C 的"方法调用"其实是消息转发，`[obj foo]` 其实都会转变成 `objc_msgSend` 调用。本文概述了 `objc_msgSend` 内部的代码处理流程，而在具体代码实现层面，整个消息处理流程代码可以分为两个部分：通过汇编代码实现的快速路径部分（fast path），C 语言实现的慢路径流程（slow path）。其中汇编代码对应缓存表中查询方法部分并且未命中时跳转 C 代码来进行下一步处理。本文重点讲了 `arm64` 架构下 `objc_msgSend` 汇编部分指令细节。
+### 🐎 [Creating a Bottom Sheet](https://skagedal.github.io/2018/08/03/bottom-sheet.html)
 
-### 🐢 [构建流畅的人机交互](https://medium.com/@nathangitter/building-fluid-interfaces-ios-swift-9732bb934bf5)
+这篇文章比较详细的描述了如何实现一个类似于系统地图首页的底部带有一个列表的界面。虽然说这并不是一个很难的问题，但是作者提供的思路包括他的代码实现，都给人以一种十分精简的感觉。特别是通过组合的控制器，而不是在一个控制器上面操作不同的视图方式也给我带来不少新的思考。
 
-今年 iOS 花了很大的功夫在优化系统基础体验上，甚至在 WWDC 里专门开一个 session 来讲如何构建流畅的人机交互。这篇文章的作者在看了这个 session 之后有感而发写了这篇文章，在介绍和总结 session 内容的同时，还动手通过代码实现了那些 Design Tips，里面特定交互的最佳实现和动画实现的思路都非常棒，推荐一看。
+### 🐕 [端内外融合拉新，用户增长 -- 相关技术方案选型分析](https://juejin.im/post/5b762f876fb9a009b03623a8)
 
-### 🐕 [血泪总结:如何从微信小程序的坑跳进支付宝小程序的大坑](https://juejin.im/post/5b651e9ee51d4535c7564fd1) 
+H5 网页端有着便于传播，方便在各类 APP 与浏览器容器中进行推广，而 APP 客户端用来承接，有着更好的体验与长久用户存留的收益与价值。如果能将用户从 H5 -> APP 的流程进行打磨，将体验进行优化，就能极大程度的提高拉新的转化率，而这其中的关键就是打破 H5 -> APP 之间传递数据，进行无缝衔接的方式。
 
-支付宝小程序也在公测之中，开发者可以自由申请进行体验。不同于微信小程序的社交传播场景，在一些线下支付场景使用支付宝小程序也能获得很多流量，对产品也是大有助益，因为迁移成本低，也是值得尝试。
+众所周知，从H5 -> APP 传递数据广泛使用 deeplink ，也就是通过 Scheme/UniversalLink 直接唤起 APP 进行无缝衔接。那么假如你在浏览 H5 网页的时候未安装APP，那么如何无缝的实现 APP 刚一安装就能自动拿到H5数据，从而进行体验上的无缝衔接呢？本文会带给你答案。
 
-本文虽说是血泪总结，跳进大坑，但其实从代码的角度来看支付宝小程序的代码规范与API和微信小程序相比，真的是非常非常的近似，只有一些细节的差异。如果你的微信小程序已经很成熟了，那么尝试支付宝小程序将会没有障碍，毕竟微信已经成熟了如果差异很大就没人会用支付宝小程序了。不过终究还存着API差异，如果打算一套代码然后通过前端工程化的方案同时适配2种小程序，那么本文作者踩的这些坑值得关注。
+### 🐎 [The 5 Whys for Product Managers](https://www.bignerdranch.com/blog/the-five-whys-for-product-managers/)
 
-### 🐕 [WubaRN分步打包流程](https://mp.weixin.qq.com/s/KVDKheeUvaeLwxERcY-nbQ)
+“5 个为什么”是借鉴自丰田产品系统的分析技术，用于寻找问题的根本原因。这个模型鼓励连续回答几个简单的“为什么”，然后会发现每个看似是技术上的问题，最后归根结底都是人的问题。但是“5 个为什么”并不是为了归责，而是为了找出异常出现的根本原因，以便让团队不断进步，让类似的问题不再发生。
 
-用官方命令打出来的 ReactNative(RN) JSBundle 都会带上自身框架代码。如果每个 Bundle 都自带框架代码的话，对于业务模块多的 App 来讲就不是很友好了。所以很多公司都会采取将框架和基础模块代码拆分出来，让所有业务使用同一份基础代码。
+### 🐢 [How to Build Swift Compiler-Based Tool? The Step-by-Step Guide](https://www.polidea.com/blog/how-to-build-swift-compiler-based-tool-the-step-by-step-guide)
 
-本文是 58无线技术 分享的一篇关于 RN 打包的文章，作者按照打包流程来解释他们的 WubaRN 拆分打包的思路，同时也介绍了如何通过缓存来加速打包。还在使用 RN 或对 RN 工程化感兴趣的都可以了解下。
+Polidea 开源了一个名为 Sirius 的代码混淆工具，他们同时也根据在实现 Sirius 过程中遇到的问题和相关经验，写了一篇关于如何使用 Swift Compiler-Based Tool 的文章。
 
-### 🐕 [NLLanguageRecognizer](https://nshipster.com/nllanguagerecognizer/)
+文章分两部分介绍他们在实现 Swift 代码混淆工具过程中的经验：
 
-在 iOS 12中，苹果开放了更多机器学习的能力给开发者。`NLLanguageRecognizer` 便是其中的一员。本文介绍了如何使用`NLLanguageRecognizer`判断字符串是属于哪种语言，检查拼写错误和合成声音。
+1. 如何拓展 Swift 编译器，让其可在编译和集成阶段调用自己写的工具。
+2. 如何使用编译器内部方法，从 LLVM，Clang 和 Swift 本身提供的功能来增强写的工具。
 
-### 🐎 [5 分钟教你成为会赚钱的独立开发者](https://juejin.im/post/5b67f69a5188251aaa2d5138)
+文章比较长，最好大家能亲自动手实践一次，才能更好的理解文章。
 
-作者几个月前辞去大公司 iOS 工程师的工作，成为了一名全职独立开发者，目前已经在 App Store 发布了 17 款 app，累计下载量超过 56W 次，其中两款应用被 App Store 多次推荐。作者目前的独立开发月收入已经与辞职之前持平，在这篇文章里他会为你介绍如何把知识直接通过代码变成钱，包括获得创意、建立付费和内购模式、优化 ASO 等等。
+### 🐕 [Sourcery - Swift元编程实践，告别样板代码](https://juejin.im/post/5addec4df265da0b7025860e)
+Swift Codable 优化了解析 JSON 的体验。但是如果有一个属性的解析名称需要自定义，或者跳过某个属性的 JSON 映射，都需要自己手写全部的 Codingkey。本文介绍了利用 Sourcery 的元编程能力来优化一些需要手写 Codingkey 的场景。
 
-## 工具
+### 🐎 [Trimming long argument lists in Swift](https://www.swiftbysundell.com/posts/trimming-long-argument-lists-in-swift/)
 
-### [Xcode::Install](https://github.com/krausefx/xcode-install)
+当我们想为一个已有的方法增加新功能，但又不想重新写一个类似方法的时候，通常会往参数列表里增加新的参数。虽然每一次修改看起来都没什么问题，但是久而久之参数列表会变得冗长，对其他维护者来说也越来越难以理解。作者列举了几个小技巧，包括通过封装相关联的几个参数为新类型、通过拆分/组合的方法解耦复合逻辑等，展示了如何在扩展功能的同时，最大可能保持代码的整洁性。
 
-Xcode::Install 是一款从命令行更新 Xcode 的工具，它可以帮助你安装并管理多个版本的 Xcode。它使用了 Apple 的 [开发者下载中心](https://developer.apple.com/download/more/) 来查找并下载指定的版本。
+## 代码
 
-### [Knil](https://github.com/ethanhuang13/knil)
+### [可视化调试时将指针地址转为 emoji](https://gist.github.com/cellularmitosis/d425aae5f1a2e5d9bfa1d4c1a5968d22)
 
-Knil 是一款帮助你测试和验证 Universal link 是否有效的工具。在 Knil 中输入对应的 host，它就会帮你把对应的 apple-app-site-association 文件下载到本地，并列出其中的 path 方便你进行测试。可以直接在 App Store 搜索下载 Knil。
+我们调试时经常需要判断两个变量是否是同一个实例，然而大部分时候 `po obj` 只能得到得到一串内存地址，需要人眼去比对。这个 gist 扩展了 `NSObject`，使得 `print obj.asPointer.asEmoji` 可以打印出 emoji 字符(比如 🌰)，而不是指针地址。
 
 ## 内推
 
@@ -101,7 +88,7 @@ Knil 是一款帮助你测试和验证 Universal link 是否有效的工具。�
 
 - 上海即刻：如果你认识聪明勤奋、胆大心细、有追求的工程师，那就来加入我们吧！任何推荐或简历可直接发给 Jason（即刻 iOS leader）: jasy@okjike.com，或微博 [@JasonYuh](https://weibo.com/jasonyuh)。
 
-- [杭州/广州/深圳 奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)：奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。感谢可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
+- [杭州：奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)：奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。感兴趣可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
 
 - [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
 
