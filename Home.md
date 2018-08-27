@@ -1,100 +1,123 @@
-# 老司机 iOS 周报 #32 | 2018-08-20
+# 老司机 iOS 周报 #33 | 2018-08-27
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
-## 新闻
-
-### [最亲民的 HomeKit：用 Siri 控制米家智能硬件](https://weibo.com/ttarticle/p/show?id=2309404273586260070285)
-
-一直以来，HomeKit 配件因为[过于昂贵的原因](https://www.apple.com/cn/shop/accessories/all-accessories/homekit)，阻碍着它进入寻常百姓家。另一方面，国内小米的生态布局已经初见规模：开关、插座、灯等品种繁多。但是，Apple 的生态中，使用 Siri 来控制家中的硬件无疑是最方便的。而通过米家应用来控制硬件总有点隔靴搔痒的感觉。为此，先行者们曾考虑使用树莓派来曲线救国，不过操作复杂，对一般用户还门槛颇高。这一次，米家原生的 HomeKit 控制器来了，使用原汁原味的家庭和 Siri。如果你正准备做智能化改造，不妨试一试。
 
 ## 文章
 
-### 🌟 🐎 [为什么大公司还在采用过时的技术？](https://mp.weixin.qq.com/s/4ndekCuS9n4eYpUIj80Eiw)
+### 🐎 [Easier Scrolling With Layout Guides](https://useyourloaf.com/blog/easier-scrolling-with-layout-guides/)
 
-本文描述了一个很现实的问题，就是部分人费劲心力加入的大公司，实际上却跟自己想的不一样。其实很多大公司都是从小公司发展来的，不可避免会遗留一些古董，甚至不良风气。从公司盈利的角度看，成本是首先需要考虑的，如果重构后带来的收益大于继续修补维护，那么大部分老板会愿意进行改良。但假如没有过硬的技术能力，大公司是不太可能会让你拿新技术试水的。并不是大公司技术不行，而是他们懂得风险控制，想寻找最合适的人来做而已。正如作者在文中所说，“工作中，不断的提升自己，少一些抱怨吧”。所以我们更应该努力成为公司老板们努力寻找的 —— 我们需要的就是你这样的 —— 人。
+iOS 11 为 `UIScrollview` 增加了新的 layout guide：`frameLayoutGuide`、`contentLayoutGuide`，目的在于让 scroll view 的 constraints 设置变得更加直观，这篇文章会为你实际展示如何使用它们。
 
-### 🐕 [Let it Rip](https://indiestack.com/2018/08/let-it-rip/)
+### 🐕 [Model controllers in Swift](https://www.swiftbysundell.com/posts/model-controllers-in-swift)
 
-作者记录了一次用 LLDB 的 regular expression breakpoints（正则表达式断点） 和 breakpoint commands 结合起来有效地追踪一个看起来毫无头绪的问题根源的过程。下一次当你面对貌似束手无策的 warning / error 时，考虑设置一个广泛的、基于正则表达式的断点和一系列命令来帮助你吧。
+如何封装 Model 相关的逻辑是保持代码高可维护性的关键之一，通常来说，设计优良的类型定义通常奠定了一个好架构的基础。作者介绍了如何通过创建一个 ModelController 类，将 Model 层相关逻辑封装其中，只暴露需要外界了解的一部分接口，相信会给大家一些启发。
 
-### 🐕 [谈谈 RxSwift 和状态管理](https://juejin.im/post/5b6d72636fb9a04fd93e611b)
+### 🐕 [Atomic Properties in Swift](http://www.vadimbulavin.com/atomic-properties)
 
-现在大前端的概念非常深入人心，在大前端中一个体系是几乎无法被忽略的：React 体系。React 体系深入地影响了前端、客户端近几年的技术发展。从基于 JS 的 React，Vue，Rax 到基于客户端语言的 RxSwift，RxJava，虽然实现细节各有各的不同，但背后反映的思想都出奇的一致：通过利用函数式和响应式编程的思想，总结出了一套新的模式来更好的实现业务需求。
+Swift 语言没有定义原子属性的功能，但 atomic 内部也是通过自旋锁保证的 set、get 方法的原子性，Swift 中我们也能使用锁来实现属性的原子性，除了锁，使用队列也能达到同样的效果。
 
-这篇文章探讨了在前端中已经取得广泛应用的两个模式，基于 React 的 Redux 和基于 Vue 的 VUEX，在 Swift 中的落地实现，分析了其中的优劣，并且在最后提出了一种相对简化的模式。文章写得循序渐进而且介绍相对全面，即便是之前并不熟悉这些概念的同学也能很容易看懂，推荐。
+### 🐎 [Swift Property Observers](https://nshipster.com/swift-property-observers/)
 
-### 🐎 [把 Objective-C 类迁移到 Swift](https://oleb.net/2018/objc-swift-transition/)
+文章详细介绍了 Swift 中的属性观察器，并通过两个例子来深入浅出地说明属性观察器适用的场景。如果你刚入门 Swift ，值得一读。
 
-30 期周报中 [Migrating an Objective-C class to Swift](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/Reports/%2330-2018.08.06.md#-migrating-an-objective-c-class-to-swift-a-piecemeal-approach) 的续篇，在重构的同时保持原有功能并且继续添砖加瓦，除了 extension 之外最显而易见的方法就是继承，逐渐把 Objective-C 类的抽象挪到 Swift 类里就可以平滑地完成迁移，其中的优劣势可以看 Ole 给你细细分析。
+### 🐢 [Hook 所有 `+load` 方法（包括 Category）](https://mp.weixin.qq.com/s/kL__CM3CfP_7i8Obg8qzWQ) 和 [Hook static initializers](https://mp.weixin.qq.com/s/5XnO5tWXK5pTtbOkPbluzw)
 
-### 🐕 [Scalable bulleted lists with UILabel or UITextView](https://bendodson.com/weblog/2018/08/09/bulleted-lists-with-uilabel/)
+在做 App 启动时间的深度性能优化时，我们会对 pre-main 阶段的耗时进行统计（如需更系统了解这部分，可参考 [29 期周报中推荐的『App 启动时间优化』一文](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/Reports/%2329-2018.07.30.md#-ios-%E5%90%AF%E5%8A%A8%E6%97%B6%E9%97%B4%E4%BC%98%E5%8C%96)），其中统计所有 `+load` 方法以及 `static initializers` 的耗时就是很重要的一部分。everettjf 的这两篇文章分别阐述了如何进行这类耗时的统计。
 
-一个使用 UILabel 实现段落样式的范例，主要是通过一个 NSParagraphStyle 的 headIndent 属性来完成整体段落缩进（首行除外）。
+### 🐕 [Examples of NSPredicate usage](https://nspredicate.xyz/)
 
-### 🐎 [iOS App 后台 Crash 调查](https://mp.weixin.qq.com/s/8yOhyTDzFjFlqj_3tol-GQ)
+NSPredicate (谓词)类是用来定义逻辑条件约束的获取或内存中的过滤搜索。可以使用谓词来表示逻辑条件，用于描述对象持久性存储在内存中的对象过滤。作者详细的列出了 NSPredicate 的各种使用示例。是 NSPredicate 使用者的不错参考文章。
 
-Peak 最近在调查一个诡异的 crash，该问题无法通过 App 内部的 crash 捕获框架获取日志，但可以通过 Xcode 查看系统自带的崩溃日志看到。经过排查，最终将问题锁定在了系统为了保证本地共享目录下数据库的同步，从而强杀 App 生成 code 为 `0xdead10cc` 的闪退日志。
 
-在这次问题排查后，Peak 还总结了现在 iOS 后台任务运行的一些场景以及一些无法通过 App 内部 crash 收集工具的 crash 类型，对于我们平常排查闪退问题，有一定参考意义。
+### 🚧 🐎[The difference between Flux and Redux](https://edgecoders.com/the-difference-between-flux-and-redux-71d31b118c1)
 
-### 🐎 [Creating a Bottom Sheet](https://skagedal.github.io/2018/08/03/bottom-sheet.html)
+使用 React 或者 ReactNative 的朋友们在开发中都接触过组件与组件之间的状态管理与数据传递。传统的通过 props 层层传递，在面对组件复杂互相嵌套等情况下就显得开发困难不利于维护。因此产生了状态管理的工具 Flux 后续又发展出来了 Redux。这篇文章就详细的为我们介绍了 Flux 与 Redux 的一些设计上的区别。
 
-这篇文章比较详细的描述了如何实现一个类似于系统地图首页的底部带有一个列表的界面。虽然说这并不是一个很难的问题，但是作者提供的思路包括他的代码实现，都给人以一种十分精简的感觉。特别是通过组合的控制器，而不是在一个控制器上面操作不同的视图方式也给我带来不少新的思考。
+### 🐢 [Let's Talk Architecture](http://kean.github.io/post/app-architecture)
 
-### 🐕 [端内外融合拉新，用户增长 -- 相关技术方案选型分析](https://juejin.im/post/5b762f876fb9a009b03623a8)
+iOS 的应用架构实际上是一个老生常谈的问题。相比于各种打太极的文章，本文从 iOS 应用架构的前世今生，详细讲解了 MVC、MVVM、MVP 在 iOS 上的使用以及他们各自的优缺点。并将 MVC 划分为过去，将 MVVM 和 MVP 划分为现在，而至于未来，作者也给出了自己的答案，函数式编程。当然，笔者认为，我们在真正开发中，具体要选择哪种架构最好还是要切合团队项目的实际情况。就像作者在文章末尾也有提到，这些框架都可以帮助我们实现相同的目标，也就是编写优秀的软件。
 
-H5 网页端有着便于传播，方便在各类 APP 与浏览器容器中进行推广，而 APP 客户端用来承接，有着更好的体验与长久用户存留的收益与价值。如果能将用户从 H5 -> APP 的流程进行打磨，将体验进行优化，就能极大程度的提高拉新的转化率，而这其中的关键就是打破 H5 -> APP 之间传递数据，进行无缝衔接的方式。
+### 🐢 [[译]构建流畅的交互界面](https://juejin.im/post/5b7e2b34e51d4538843612cc)
 
-众所周知，从H5 -> APP 传递数据广泛使用 deeplink ，也就是通过 Scheme/UniversalLink 直接唤起 APP 进行无缝衔接。那么假如你在浏览 H5 网页的时候未安装APP，那么如何无缝的实现 APP 刚一安装就能自动拿到H5数据，从而进行体验上的无缝衔接呢？本文会带给你答案。
+> 今年 iOS 花了很大的功夫在优化系统基础体验上，甚至在 WWDC 里专门开一个 session 来讲如何构建流畅的人机交互。这篇文章的作者在看了这个 session 之后有感而发写了这篇文章，在介绍和总结 session 内容的同时，还动手通过代码实现了那些 Design Tips，里面特定交互的最佳实现和动画实现的思路都非常棒，推荐一看。
+>
+> -- [#31 构建流畅的人机交互](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/Reports/%2331-2018.08.13.md#-构建流畅的人机交互) 
 
-### 🐎 [The 5 Whys for Product Managers](https://www.bignerdranch.com/blog/the-five-whys-for-product-managers/)
+31 期里提到的文章`构建流畅的人机交互`通过掘金计划进行了翻译，如果是因为英文而错过了这篇文章的朋友，这次可以毫无负担地进行阅读了。
 
-“5 个为什么”是借鉴自丰田产品系统的分析技术，用于寻找问题的根本原因。这个模型鼓励连续回答几个简单的“为什么”，然后会发现每个看似是技术上的问题，最后归根结底都是人的问题。但是“5 个为什么”并不是为了归责，而是为了找出异常出现的根本原因，以便让团队不断进步，让类似的问题不再发生。
+## 工具
 
-### 🐢 [How to Build Swift Compiler-Based Tool? The Step-by-Step Guide](https://www.polidea.com/blog/how-to-build-swift-compiler-based-tool-the-step-by-step-guide)
+### [统计 CocoaPod 组件大小的工具集](https://github.com/google/cocoapods-size)
 
-Polidea 开源了一个名为 Sirius 的代码混淆工具，他们同时也根据在实现 Sirius 过程中遇到的问题和相关经验，写了一篇关于如何使用 Swift Compiler-Based Tool 的文章。
-
-文章分两部分介绍他们在实现 Swift 代码混淆工具过程中的经验：
-
-1. 如何拓展 Swift 编译器，让其可在编译和集成阶段调用自己写的工具。
-2. 如何使用编译器内部方法，从 LLVM，Clang 和 Swift 本身提供的功能来增强写的工具。
-
-文章比较长，最好大家能亲自动手实践一次，才能更好的理解文章。
-
-### 🐕 [Sourcery - Swift元编程实践，告别样板代码](https://juejin.im/post/5addec4df265da0b7025860e)
-Swift Codable 优化了解析 JSON 的体验。但是如果有一个属性的解析名称需要自定义，或者跳过某个属性的 JSON 映射，都需要自己手写全部的 Codingkey。本文介绍了利用 Sourcery 的元编程能力来优化一些需要手写 Codingkey 的场景。
-
-### 🐎 [Trimming long argument lists in Swift](https://www.swiftbysundell.com/posts/trimming-long-argument-lists-in-swift/)
-
-当我们想为一个已有的方法增加新功能，但又不想重新写一个类似方法的时候，通常会往参数列表里增加新的参数。虽然每一次修改看起来都没什么问题，但是久而久之参数列表会变得冗长，对其他维护者来说也越来越难以理解。作者列举了几个小技巧，包括通过封装相关联的几个参数为新类型、通过拆分/组合的方法解耦复合逻辑等，展示了如何在扩展功能的同时，最大可能保持代码的整洁性。
+这是一款用来计算把 CocoaPod 库打成二进制后的大小的工具。实现思路很简单，就是搞两个一样的壳工程，把其中一个通过 pod 安装好类库，再 archive 两个工程，最后计算差值。这种测量方式通常会在持续集成平台上用来自动计算每次发版包大小的变化。从文档描述中得知，实际安装大小会比使用该工具计算的大小多 3% 左右。试用下来的体验还是不错的，但也有很大的改进空间。还没有开始做安装包或 SDK 大小变化统计的同学可以开始搞起来了。
 
 ## 代码
 
-### [可视化调试时将指针地址转为 emoji](https://gist.github.com/cellularmitosis/d425aae5f1a2e5d9bfa1d4c1a5968d22)
+### [Schedule](https://github.com/jianstm/Schedule)
 
-我们调试时经常需要判断两个变量是否是同一个实例，然而大部分时候 `po obj` 只能得到得到一串内存地址，需要人眼去比对。这个 gist 扩展了 `NSObject`，使得 `print obj.asPointer.asEmoji` 可以打印出 emoji 字符(比如 🌰)，而不是指针地址。
+Schedule 是一个轻量级的定时任务框架，提供了许多友好语法供开发者执行定时任务。 我们可以从下面这行代码一窥这个库的用法。
+
+~~~swift
+Schedule.every(.monday, .tuesday).at("9:00:00").do { }
+~~~
+
+### [DifferenceKit](https://github.com/ra1028/DifferenceKit)
+
+继上次推荐的 [DeepDiff](https://github.com/onmyway133/DeepDiff) 之后，又一个计算两个列表的 **Diff** 差异的库，目前 **iOS** 大部分 **Diff** 库的灵感都来自于 [IGListKit](https://github.com/Instagram/IGListKit)，因为 **IGListKit** 采用了一个 **O(n)** 的算法来寻找两个列表的不同，相比较于 **DeepDiff** 的动态规划寻找最短路径算法，有明显的性能提升。**DifferenceKit** 最值得推荐的一点就是 **API** 相比较而言更为丰富。但是，相比较于使用，我更推荐大家看一下源码或者学习一下这些 **Diff** 库的实现算法 [Paul Heckel's Diff Algorithm](https://gist.github.com/ndarville/3166060) 。
+
+### [Validated](https://github.com/pointfreeco/swift-validated)
+
+Validated 是一个同时处理多重错误的库，用于简化需要多次验证数据正确性的代码。
+
+Validated 框架融合了之前一些已有的概念，例如 [Result](https://github.com/antitypical/Result) 。
+
+我们也可以从以下几个样例代码中一探究竟：
+
+```swift
+let user = try validateUser(id: 1, email: "blob@pointfree.co", name: "")
+// throws Invalid.error("name can't be blank")
+
+func validate(id: Int) -> Validated<Int, String> {
+  return id > 0
+    ? .valid(id)
+    : .error("id must be greater than zero")
+}
+
+let validInputs = zip(
+  validate(id: 1),
+  validate(email: "blob@pointfree.co"),
+  validate(name: "Blob")
+)
+// Validated<(Int, String, String), String>
+
+zip(with: User.init)(
+  validate(id: -1),
+  validate(email: "blobpointfree.co"),
+  validate(name: "")
+)
+// invalid([
+//   "id must be greater than zero",
+//   "email must be valid",
+//   "name can't be blank"
+// ])
+```
 
 ## 内推
 
-### [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)
-
-蚂蚁金服招聘，负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。虽然招聘链接只给了 iOS 的 JD，但前端/安卓/iOS 都要，要求相近。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱） 或这微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
-
-### 编辑内推
+- [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)：负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱） 或这微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
 
 - 上海即刻：如果你认识聪明勤奋、胆大心细、有追求的工程师，那就来加入我们吧！任何推荐或简历可直接发给 Jason（即刻 iOS leader）: jasy@okjike.com，或微博 [@JasonYuh](https://weibo.com/jasonyuh)。
 
-- [杭州：奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)：奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。感兴趣可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
+- [杭州奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)：奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。感兴趣可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
 
 - [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
 
-- [字节跳动北京 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@bytedance.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
+- [北京字节跳动 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@bytedance.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
 
-- [百度教育事业部招 iOS 开发](https://www.baidu.com/s?wd=百度)：百度教育事业部，地点：北京西二旗。部门下面有百度阅读，百度文库，百度爱听等 App 产品。团队技术氛围浓厚，有兴趣的同学欢迎将简历发送到我的邮箱：lizelei@baidu.com。
+- [北京百度教育事业部招 iOS 开发](https://www.baidu.com/s?wd=百度)：百度教育事业部，地点：北京西二旗。部门下面有百度阅读，百度文库，百度爱听等 App 产品。团队技术氛围浓厚，有兴趣的同学欢迎将简历发送到我的邮箱：lizelei@baidu.com。
 
 ## 关注我们
 
