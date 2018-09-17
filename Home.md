@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #35 | 2018-09-10
+# 老司机 iOS 周报 #36 | 2018-09-17
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,139 +6,135 @@
 
 ## 新闻
 
-### [Swift Server 工作组](https://swift.org/server/)
+### [DCloud 发布又一个跨端开发框架 uni-app](https://mp.weixin.qq.com/s/oujjGXFaK4qc44KWuj0zXw)
 
-Swift Server 工作组现在正式宣布进入下一个阶段，工作组接下来的目标是建立一套健康强壮的生态系统，让开发者可以更容易找到高质量的库和工具。其实早在 2016 年这个工作组就已经成立了，当时的目标是创建一套通用的底层 API，供上层的 Swift 服务端框架使用，这就是 [Swift-NIO](https://github.com/apple/swift-nio)，那么接下来实际要做些什么呢？
+随着微信、支付宝、百度陆续发布小程序，手机厂商联盟发布快应用，移动互联网快速向以 js 为核心的动态 App 发展。手机硬件性能日益提升，动态App体验也越来越好。一方面前端工程师迎来历史性的机遇，另一方面又发现开发如此多版本让开发者苦不堪言。
 
-类似于 Swift 的核心开发团队，这个工作组会负责提供总体的技术方向和制定标准，围绕 Swift Server 去构建一系列的服务端生态，工作组的成员包括了来自苹果，IBM 和 Vapor 的工程师，他们也会积极参与开发，并且希望社区也可以参与到这个过程中，目前工作组已经[在论坛里列了一份草稿](https://forums.swift.org/t/server-work-group-new-focus-areas/15969)去描述未来的工作方向，包括了工具链，Database Driver，分布式系统架构等等。
+DCloud 大力投入资源为开发者打造动态 App 时代的最佳解决方案：**uni-app**。开发者使用vue技术，开发一次，可以同时生成 iOS、Android、微信小程序。接下来 uni-app 还将覆盖到 H5、其他厂商小程序及快应用。
 
-BTW，Swift 官网把 Server Work Group 放到了 Focus Areas 那一栏里，表现出了对于服务端重视。（同一栏里的还有 ABI Stability）
+### [提交 app 适配 iOS 12，watchOS 5, and tvOS 12](https://developer.apple.com/news/?id=09122018c)
 
-### [10 月 3 号起所有 App 必须在 App Store Connect 里配置隐私政策链接](https://developer.apple.com/news/?id=08312018a)
-
-10 月 3 日起，所有新的应用和更新的应用程序都必须在 App Store Connect 里配置隐私政策链接。隐私政策必须清晰且直白的告知用户，他们的应用会收集什么数据，以及根据他们的隐私保护协议，这些被收集好的数据会被如何利用，幷确认是否有第三方机构有权接触到这些数据。
+现在，可以使用 Xcode10 GM 版本构建您的应用，并对 iOS 12, watchOS 5, and tvOS 12的最新版本进行测试。从2019年3月开始，苹果会要求所有 iPhone 的应用更新都要使用 iOS12 SDK，以支持 iPhone XS Max；而手表的应用更新需要使用 watchOS 5 SDK 以支持 Apple Watch Series 4.
 
 ## 文章
 
-### 🐕 [Early returning functions in Swift](https://www.swiftbysundell.com/posts/early-returning-functions-in-swift)
+### 🌟 🐎 [老司机推荐书单](https://xiaozhuanlan.com/topic/6134790258)
 
-Early Return, 顾名思义，就是早点儿 return 的意思。作者指出当我们做一些分支逻辑的时候，结合 guard 来在不满足条件的时候直接 return 掉 function，可以使得我们的代码更加清晰，以及更易于 debug。不过我个人认为对于类似的逻辑，更合理的逻辑应该是用 `do{} while(false)`, 在不满足条件的时候直接 break 这样确保函数有一个单一的 exit point，更有可维护性。除了 Early Return，文章还推荐使用函数来封装复杂的条件判断，使代码更具可读性。
+周报编辑们根据各自喜好推荐给程序员的书单。每一本被推荐的书都有它的独到之处，按照自己的兴趣挑几本去买来看看吧。
 
-总体来说，文章深度一般，但是探讨的 case 还是比较有趣的，可以看看。
+### 🐎 [你的标签是什么？](https://github.com/SwiftOldDriver/iOS-Weekly/issues/722)
 
-### 🐎 [TODO FIXME And Compiler Directives](https://useyourloaf.com/blog/todo-fixme-and-compiler-directives/)
+每个人都会被打上标签，可能是正向的善于解决问题、Web 安全专家或者是擅长创新。也可能是负向的粗心、眼高手低。程序员不能一直埋头苦干，要适当建立起自己的标签，尤其对职场新人而言，好的标签会让你脱颖而出，更多的机会会垂青于你。
 
-Swift 4.2 中添加了两个新的编译器命令，`#warning("message")` 和 `#error("message")`，可以让你的代码在编译的时候，产生警告及错误。
+### 🐢 [Swift for TensorFlow 官方教程](https://github.com/tensorflow/swift-tutorials/blob/master/iris/swift_tensorflow_tutorial.ipynb)
 
-### 🐎 [iOS App 连接外设的几种方式](https://segmentfault.com/p/1210000009602953/read)
+Swift for TensorFlow 是今年的 TensorFlow 峰会上，Chris 团队发布的一项新的技术，旨在为 Swift 提供内置的、first class 的机器学习的能力。Swift for TensorFlow 使用一系列很有趣的技术来实现了同时具备可用性和性能，有兴趣的同学可以进一步了解。同时，Swift for TensorFlow 也提供了 jupyter kernal 得支持，使得可以使用 notebook 来写 swift。
 
-如果开发的应用功能涉及到和硬件交互，那么知道 iOS app 连接外设有几种方式就很重要了。
+机器学习入门教程最经典就是识别鸢尾花，iris detection。本篇教程就是 Swift for TensorFlow 版本的 iris detection，对 Swift 做机器学习感兴趣的筒子不要错过。
 
-- 无线的连接是日常里非常常见的蓝牙、WIFi。
-- 有线分成两派：
-  - MFI：苹果认证的外设。亲儿子 CarPlay 是特供的 NCM。其他外设则是基于 External Accessory Protocol，通过引入 ExternalAccessory.framework 进行通讯。但是 MFI 的申请门槛非常高。
-  - 没什么卵用的 USB 热点共享。
+### 🐢 [镣铐之舞：美团安全工程师 Black Hat USA 演讲](https://juejin.im/post/5b9b178ce51d450e5d0aec26)
 
-> [spirit-jsb](https://github.com/spirit-jsb) 推荐
+这是一篇来自美团安全团队的分享。美团安全团队在今年的 Black Hat USA 上做了关于 App Store Malware Automatic Hunting System 的演讲分享。团队设计了一套可自动大规模获取应用样本的 Crawl 系统，通过使用基于树莓派的构建集群来实现沙盒自动分析系统，最终实现了自动化收集样本并对样本进行自动化安全分析的APT攻击捕获及分析系统。
 
-### 🐎 [iOS 如何精确还原 UI 稿多行文字间距](http://joeshang.github.io/2018/03/29/ios-multiline-text-spacing/)
+这篇文章中很多概念对于不做安全或者对安全领域接触较少的同学来说比较难理解，但是不妨边搜索概念和知识点边读，可增加一些安全方面的基础概念知识。
 
-大家开发中一定遇到过文字间距如何精确还原的问题，不论是 `PhotoShop + 标注工具`还是 `Sketch` 。文章介绍了通过设置 `minimumLineHeight ` `maximumLineHeight `，然后利用 `baselineOffset` 修正完美还原多行文本间距。
+### 🐕 [How Apps Adapt to the Series 4 Apple Watch Screen Sizes](https://medium.com/@hacknicity/how-apps-adapt-to-the-series-4-apple-watch-screen-sizes-2be49f8ae8f5)
 
-### 🐎 [Why you’re not supposed to call description](https://oleb.net/2018/dont-call-description/)
+9 月 21 日新一代 Apple Watch Series 4 就要开始发货了，包含 40、44 毫米两个新屏幕尺寸，文章介绍了 watchOS App 如何适配新的设备：对于 watchOS 4 的 App， watchOS 5 默认兼容，只是还是以老的 38、44 毫米显示，以 Xcode 10 编译后，再辅以适当的调整，就能在不同屏幕尺寸上以实际大小显示。
 
-大家在使用 Swift 的时候，一定会经常把一些任意的字符串、整型或者对象作为调试信息的一部分来输出到控制台。可能你注意过 CustomStringConvertible 和 CustomDebugStringConvertible 这两个协议，还有 String(describing:) 但是却不太清楚其中有什么区别。本文作者讲解了这几个类型分别做些什么，以及为什么使用时调用 String(describing:) 和 String(reflecting:) 是最佳的选择。
+### 🐕 [JSPatch 的 dealloc 忧伤](http://lingyuncxb.com/2018/01/21/JSPatch%E7%9A%84dealloc%E5%BF%A7%E4%BC%A4/)
 
-### 🐎 [Practical Dynamic Type](https://medium.com/livefront/practical-dynamic-type-d2b5774e8a8a)
+有挖过 JSPatch 源码的同学应该都会留意到，它为了让 JS 能够更安全合理地 Hook `dealloc`，做了以下的处理：
 
-在 iOS 11 之前，如果想根据 iOS 系统字体大小来动态调整字体尺寸，只能观察 UIContentSizeCategoryDidChange，并在变动发生时手动渲染视图。但 iOS 11 推出了一些改进，方便 app 针对视弱用户开发辅助功能，作者在这篇文章里展示了如何实际利用 iOS 11 对 Dynamic Type 的提升，对视弱用户提供完整的辅助功能，同时还能支持之前的 iOS 版本。
+1. 调用 dealloc 时 self 不包装成 `weakObject`，而是包装成 `assignObject` 传给 JS，解决了 over-released crash 问题；
+2. 调用 `ORIGdealloc` 时因为 `selectorName` 改变，ARC 不认这是 `dealloc` 方法，所以需要欺骗 ARC，解决了对象正常释放的问题；
 
-### 🐎 [iOS App 后台任务的坑](https://mp.weixin.qq.com/s/MW02G1qiyce9v2cRYHCzLQ)
+这样的处理可谓巧妙，但这位细心的读者却发现了另一个遗留问题 - JS 的 `dealloc` 方法和 `OC` 里面的 `dealloc` 方法会同时被调用。于是他针对这个问题进行了深挖，从 OC 对象的 `dealloc` 原理开始，一步步尝试，最终仅使用几行代码便解决了这个遗留问题。目前该问题已经反馈给 Bang，相信很快便会发版解决。值得一提的是，这是小编看到的第一篇从解决实际问题角度出发，来解读 Runtime 中 `dealloc` 原理的好文，好奇作者解决方案的同学快点开文章链接阅读吧。
 
-Peak 最近一直在调研和分享 Background Crash 相关的知识，比如 32 期周报中推荐的『[iOS App 后台 Crash 调查](https://mp.weixin.qq.com/s/8yOhyTDzFjFlqj_3tol-GQ)』一文。而这篇文章则是他最近这段时间调研结果的总结。文中提到，涉及 Background Task 的 Crash 主要有以下三种类型：
+### 🐕 [iOS 中的多进程，下拉关闭系统的词典界面（Tweak 开发）](http://iosre.com/t/ios-tweak/12806)
 
-- 0xdead10cc - 为了保证 Extension 和 Host App 对 DB 操作的数据库完整性，系统强杀应用；
-- 0xbada5e47 - 发起过多的 Background Task，或者 Background Task 在超时之后会调用 expiry handler 超过几秒钟，都会被系统强杀；
-- 0x8badf00d - 主线程卡死，被系统的 WatchDog 强杀；
+本文作者就下拉关闭系统的词典界面需求的实现过程进行了记录，从发现 `_UIRemoteViewController` 到找目标进程，再到 hook delegate 实现功能。整个过程都比较常规，但是 iOS 多进程这块确实是个冷门，资料也很少，iOS 开发一般是接触不到这块知识的，就算知道，也很难在实际开发中得到运用。不过当作扩展知识了解一下还是很有意思的，特别是文中提到的 Ole Begemann 写的那几篇 [关于 Remote View Controllers 的博文](https://oleb.net/blog/2012/10/remote-view-controllers-in-ios-6/)。
 
-另外此类 Crash 第三方的收集框架捕获不到，所以需要借助苹果自带的 Crash 日志才能排查。
+### 🐕 [关于 iOS 私有 API 扫描](https://www.jianshu.com/p/24026b30975f)
 
-### 🐎 [打造高可拓展的 iOS KeyValueStore](https://xiangwangfeng.com/2017/01/20/打造高可拓展的-iOS-KeyValueStore/)
+作者就网易游戏开源的 iOS private api checker 项目，一一阐述了如何构建私有 API 库、该项目又是如何识别 APP 中的私有 API、该方案存在哪些问题。并提出了行之有效的改进建议。
+构建私有 API 库需要先构建 documented API 数据集，而新版 Xcode 的 API 文档不再使用 docSet 这种格式。[这篇文章](https://www.jianshu.com/p/999f4cc7e1fc)分享了 Xcode 9 在 Mac 上存储 documented API 的细节。
 
-本文循序渐进地讲解了如何打造一个高可拓展的 iOS KeyValueStore。从最开始一个 Key,一个 Data 的表,逐步讲解如何支持存储元数据，分组，索引。行文流畅，没有废话，值得一看。
+> 推荐人：[balloonsys](https://github.com/balloonsys)
 
-### 🐢 [MacOS 的安全和隐私指南](https://github.com/drduh/macOS-Security-and-Privacy-Guide/blob/master/README-cn.md)
+### 🐕 [Preparing Your App For iOS 12 Notifications](https://www.smashingmagazine.com/2018/09/preparing-your-app-for-ios-12-notifications/)
 
-本文翻译自 drduh 的一篇文章， macOS Security and Privacy Guide。如今用户电脑的安全及隐私问题越来越被重视起来，无论是公司还是个人。本文对于想要提高个人 Mac 的安全性以及隐私性的人比较有帮助。文章从 Web、 VPN、防火墙、系统服务等很多点详细讨论了 MacOS 的安全和隐私问题，读完这篇文章，相信对于这方面的很多疑问都可以迎刃而解。
+iOS 12 带来了一些新的与用户通知相关的功能，如新的授权选项、动态的快速操作与在通知内进行的用户交互。了解并适配这些新特性以助于改进应用通知在 iOS 12 中的体验。
 
-### 🐎 [Swift Knowledge Base updates for Swift 4.2](https://www.hackingwithswift.com/articles/124/swift-knowledge-base-updates-for-swift-4-2)
+> 推荐人：[RocZhang9673](https://github.com/RocZhang9673)
 
-Swift 4.2 正式版再过几天就要发布了，这一次更新虽然只跨了一个小版本，但还是带来了许多实用的新特性，还没来得及了解的同学推荐看一下这篇文章。
+### 🐢 [一次高效的依赖注入](https://juejin.im/post/5b960cbfe51d450e4f388296)
 
-### 🐎 [Hacking Hit Tests](http://khanlou.com/2018/09/hacking-hit-tests/)
+本文分析了 iOS 目前依赖注入的几个开源库。 并选择 EXTConcreteProtocol 进行了详细的分析，给出了实际项目中遇到的问题与解决方案。
 
-来自 Soroush Khanlou 的一篇文章。文章介绍了 HitTest 这个来自 UIKit 的快被大家遗忘了的方法。
+### 🐎 [DRIVING CARS WITH ARKIT](https://martinmitrevski.com/2018/09/13/driving-cars-with-arkit/)
 
-在一些特定情况下，开发者可能会需要 Override HitTest 方法来达到一些特定的目的。作者就遇到了类似的情况。而 Override HitTest 在很多时候能给开发带来更多的可能。相信大家若是对 HitTest 有更深入的了解，也能对 iOS 开发有更深的理解。
+这篇小短文会教你如何利用 ARKit 制作一款增强现实的奥迪 Q7 驾驶 app。利用平面检测模拟真实的驾驶效果，而不至于漂浮在半空中。
 
-### 🐢 [CLI: improved](https://remysharp.com/2018/08/23/cli-improved)
-作为开发人员，一般都离不开命令行工具，本文的作者分享了自己在命令行工具上的一些积累和经验，帮助大家更好地提升工作效率
-* `cat`的升级工具
-  1. 你可以使用 [ccat](https://github.com/jingweno/ccat) 来对`cat`的结果进行颜色分类
-  2. 你可以使用 [bat](https://github.com/sharkdp/bat) 来对`cat`的结果进行二次检索和分页
-* `ping`的升级工具
-  1. 你可以使用 [prettyping](https://github.com/denilsonsa/prettyping)，这个工具对ping的返回结果做了一层GUI的封装
-* `ctrl+r`（回溯过往输入的命令）的升级工具
-  1. 你可以使用 [fzf](https://github.com/junegunn/fzf) 来更好地进行回溯匹配
-* `top`的升级工具
-  1. 你可以使用 [htop](https://github.com/hishamhm/htop) 获得更多的交互命令来显示系统硬件信息
-* `find`的升级工具
-  1. 你可以使用 [Alfred](https://www.alfredapp.com/)，这个 app 能够帮助你更好地检索文件
-  2. 你可以使用 [fd](https://github.com/sharkdp/fd) 来获得更好的文件检索功能
-* `du`的升级工具
-  1. 你可以使用 [ncdu](https://dev.yorhel.nl/ncdu)，这个工具可以跟 iTerm2 更好地结合使用
-  2. 你可以使用 [nnn](https://github.com/jarun/nnn)，这是一个磁盘空间管理的高性能工具
-* `man`的升级工具
-  1. 你可以使用 [tldr](https://github.com/tldr-pages/tldr) 更好地阅读帮助文档
-* `grep`的升级工具
-  1. 有些时候，`grep`的对于复杂的过滤规则力不从心，这个时候可以考虑用`ack || ag`来代替
-* `grep et al`的升级工具
-  1. 你可以使用 [jq](https://github.com/stedolan/jq) 来更好地处理 json 转换的问题
-* 更多更好的工具等待挖掘中
-  1. [ponysay](https://github.com/erkin/ponysay)替代`cowsay`
-  2. [csvkit](https://csvkit.readthedocs.io/en/1.0.3/)替代`awk et al`
-  3. [noti](https://github.com/variadico/noti)替代`display notification`
-  4. [entr](http://www.entrproject.org/)替代`watch`
+### 🐎 [利用 ARkit，eBay 用头部运动控制 iPhone X 屏幕进行购物](https://mp.weixin.qq.com/s/me_uVJYpFsSCT0Yxp7uSMw)
 
+电商巨头 eBay 日前揭晓了一项新技术 HeadGaze，利用了苹果 ARKit 平台和 iPhone X 的原深感前置摄像头（支持 Face ID）来支持残障人士通过头部运动来与 iPhone X 屏幕进行交互，并已经将底层技术开源托管至 GitHub。简而言之，HeadGaze 会通过虚拟触针紧跟用户的头部运动，把游标移向滚轴或其他交互式按钮。系统可检测游标停留在一个位置的时间，并在达到一定阀值时予以触发，实现激活点击操作。
 
+### 🐕 [利用柯里化去除重复代码](https://iweiyun.github.io/2018/09/04/curry-cleancode/)
 
-## 设计
+柯里化是把接受多个参数的函数，变换成接受一个单一参数（最初函数的第一个参数）的函数，并且返回接受余下的参数且返回结果的新函数，的函数式编程方式，本文通过一个实际案例尝试了使用柯里化来完成对代码的精简，对于理解柯里化是很好的案例。
 
-### 🐕 [Lessons Learned From the RWDevCon 2018 Design Lab](https://www.raywenderlich.com/5548-lessons-learned-from-the-rwdevcon-2018-design-lab)
+### 🐢 [JSPatch VS Aspects](http://lingyuncxb.com/2018/01/24/iOS%E6%B6%88%E6%81%AF%E8%BD%AC%E5%8F%91%E7%9A%84%E6%AD%A3%E7%A1%AEHook%E5%A7%BF%E5%8A%BF/)
 
-在今年 RWDevCon 2018 大会的 Design Lab 中，两个资深 UI/UX 设计师解答了 Ray Wenderlich 读者有关 app 设计的问题，其中包含了很多常见解决方案，具体分为以下四个方面：格式塔理论、原生组件及行为、竞品研究和产品文案。阅读这篇文章可以让你在创建移动应用时避免犯同样的错误。
+JSPatch 应该已经无需过多介绍。Aspects 是 iOS 上的一个轻量级面向切面编程（AOP）的库。本文先后介绍了 JSPatch 和 Aspects 如何利用 forwardInvocation 将实现自己的功能，同时介绍了 iOS 上消息转发机制的 Hook 原理。而Hook 是有风险的，那么项目中同时接入这两个库会有什么样的问题呢？文章作者通过实践列出了可能遇到的一些问题。现实中，一个工程往往会接入更多的一些三方库，以及自己的一些功能也可能使用 Hook，所以，在对 Hook 的处理上要格外小心，关于如何正确使用这一点，作者也给出了自己的答案。
 
-## 书
+## 工具
 
-### [Mac 高效开发指南](https://xiaozhuanlan.com/Effective-Mac)
+### [pointfreeco/swift-html](https://github.com/pointfreeco/swift-html)
 
-bestswifter 同学一直非常的重视工作效率，本书从系统配置、Mac 工作流、编辑器之神：Vim、Git 从入门到进阶、终极武器 Zsh 等方面去打造一个高效的工作流，致力于提高 Mac 工作效率的实用手册。不管你是入门新人，还是撸码老手，都能从书中学习到很多你平时不会注意的，提升工作效率的点。效率上去了，你才能有更多的时间，去对自我进行提升。
+swift-html 是一款 server side swift 的工具，能够帮助swift使用者在开发服务器后端的时候方便快捷的生成html，从而进行后端渲染页面，并且类型安全，可扩展性强。
+
+## 代码
+
+### [VideoFlint/Cabbage](https://github.com/VideoFlint/Cabbage)
+
+Cabbage 是一个基于 AVFoundation 封装，易于使用和方便扩展的视频编辑框架，能够缩短开发者在短视频功能上的开发时间。
+
+> 推荐人：[vitoziv](https://github.com/vitoziv)
+
+## 专栏
+
+### 🌟 [WWDC18 内参](https://xiaozhuanlan.com/wwdc18)
+
+6 月的时候我们联合一些开发者翻译了一些 WWDC 18 的 session（[老司机x知识小集xSwiftGG WWDC 18 专题目录](https://juejin.im/post/5b1d284df265da6e572b3d87)），当时为了尽快呈现一些内容给大家，也只是挑选了一部分 session 讲解。于是剩下的几篇 session 的内容就留到了这个专栏上发布。
+
+如果没有时间看 session 的同学强烈推荐购买支持一下作者们了。
 
 ## 音视频
 
-### 泊学技术视频
+[提交镜像到 DockerHub](https://boxueio.com/series/docker-based-vapor-env/episode/424)
+Docker 提供了一种和 git 类似的机制来管理我们对容器的修改，因此我们也可以利用这种机制来提交和分享镜像。这段视频里，我们就来分享 DockerHub 的用法。
 
-[构建自己的Docker镜像](https://boxueio.com/series/docker-based-vapor-env/episode/421)
-Docker用类似git的方式管理了我们对容器的修改，这也就意味着，我们可以“提交”这些修改，查看修改的历史记录，以及制作新的镜像。
+[构建 Vapor 开发环境 1](https://boxueio.com/series/docker-based-vapor-env/episode/425)
+这段视频里，我们和大家分享如何让 Nginx 容器作为一个反向代理，把需要动态请求的部分，转发给 Vapor。
 
-[使用Dockerfile自动化镜像构建](https://boxueio.com/series/docker-based-vapor-env/episode/422)
-如何自动化镜像的定制过程呢？你可以把每一步修改的动作写在Dockerfile里，然后执行docker build就好了。
+[构建 Vapor 开发环境 2](https://boxueio.com/series/docker-based-vapor-env/episode/425)
+Docker 提供了一个 link 的功能，我们可以使用它把之前创建的 Nginx 和 Vapor 容器连接起来，这样，就有一个最原始的 Vapor 开发环境了。
 
-[通过Docker执行任意版本的Swift](https://boxueio.com/series/docker-based-vapor-env/episode/423)
-这段视频里，我们基于Swift官方提供的二进制程序，制作一个可以执行任意版本Swift的镜像，有了它，我们就能更方便、安全的实验各种Swift新特性了。
-[视频链接]
+[关于 iPhone Xs, iPhone Xs Max, iPhone Xr, 和 Apple Watch Series 4 的适配](https://developer.apple.com/videos/)
+苹果官方提供了新的视频，用于指导开发者如何适配新的手机和新的watch，Apple Watch Series 4 堪称超级传感器的集合，因此对于开发者来说需要适配的东西还是蛮多的，建议大家在9月份发布新版app之前都先用`Xcode10-GM`版过一下模拟器，看看有没有明显的问题。
+
+[Building Apps for iPhone XS, iPhone XS Max, and iPhone XR](https://developer.apple.com/videos/play/tech-talks/207/)
+[Designing for Apple Watch Series 4](https://developer.apple.com/videos/play/tech-talks/802/)
+[Developing Complications for Apple Watch Series 4](https://developer.apple.com/videos/play/tech-talks/208/)
+P.S. 我们团队发现如果用 `Xcode10-GM` 打包 IPA，里面的 Assets.car 文件，包含了重复的 png 图片信息，而之前 `Xcode9.4.1` 却没有此问题。`Xcode10-GM` 版的这个 bug，会导致 iOS9.0 ~ iOS9.2 的机子在使用 Assets.xcassets 里面的图片后，发生随机 Crash。 
+解决方法有二：要不不使用 Assets.xcassets 而改用 Bundle 取图片（对旧项目改动较大），要不就将 APP 支持的最低版本升级到 iOS9.2 以上。目前已将此 bug 报告给苹果，希望在 `Xcdoe 10 正式版`中得到改善。
 
 ## 内推
+
+- [北京-百度网盘 持续招 iOS 开发](https://talent.baidu.com/external/baidu/index.html#/jobDetail/2/102507)：社招、应届、实习均可。项目在技术上很有挑战性，团队技术氛围极好。诚心希望各路大神前来切磋，也欢迎计算机基础好的小白来共同学习。简历发邮箱 xuyafei01@baidu.com，暂不考虑的也欢迎微博私信 [@小非86](https://weibo.com/xuyafei86) 聊聊~
+
+- [杭州-丁香园招 iOS 开发](https://app.dxy.cn)：招中高级 iOS 开发，要求有 Swift 开发经验，简历请邮件至 gp@dxy.cn。
 
 - [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)：负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱） 或这微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
 
@@ -151,6 +147,7 @@ Docker用类似git的方式管理了我们对容器的修改，这也就意味�
 - [北京字节跳动 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@gmail.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
 
 - [北京百度教育事业部招 iOS 开发](https://www.baidu.com/s?wd=百度)：百度教育事业部，地点：北京西二旗。部门下面有百度阅读，百度文库，百度爱听等 App 产品。团队技术氛围浓厚，有兴趣的同学欢迎将简历发送到我的邮箱：lizelei@baidu.com。
+
 
 ## 关注我们
 
