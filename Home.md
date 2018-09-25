@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #36 | 2018-09-17
+# 老司机 iOS 周报 #37 | 2018-09-24
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,135 +6,142 @@
 
 ## 新闻
 
-### [DCloud 发布又一个跨端开发框架 uni-app](https://mp.weixin.qq.com/s/oujjGXFaK4qc44KWuj0zXw)
+### [一本走心的 JS-Native 交互电子书](https://juejin.im/post/5ba03ea25188255c3f6bcc8c)
 
-随着微信、支付宝、百度陆续发布小程序，手机厂商联盟发布快应用，移动互联网快速向以 js 为核心的动态 App 发展。手机硬件性能日益提升，动态App体验也越来越好。一方面前端工程师迎来历史性的机遇，另一方面又发现开发如此多版本让开发者苦不堪言。
+知识小集团队 @lefe_x @halohily 同学潜心著作的一本学习 JS-Native 交互的电子书，这个专题旨在能够帮助更多的同学掌握 Hybrid 在 iOS 中的应用。整个专题总共分为四章，强烈推荐给大家
 
-DCloud 大力投入资源为开发者打造动态 App 时代的最佳解决方案：**uni-app**。开发者使用vue技术，开发一次，可以同时生成 iOS、Android、微信小程序。接下来 uni-app 还将覆盖到 H5、其他厂商小程序及快应用。
+第一章 主要介绍 JS 语法，为后续的章节做好铺垫，不过建议读者系统地学习一下 JS，对整个专题的理解有很大的帮助；
 
-### [提交 app 适配 iOS 12，watchOS 5, and tvOS 12](https://developer.apple.com/news/?id=09122018c)
+第二章 介绍了 JavaScriptCore 这个框架与 OC 间的通信；
 
-现在，可以使用 Xcode10 GM 版本构建您的应用，并对 iOS 12, watchOS 5, and tvOS 12的最新版本进行测试。从2019年3月开始，苹果会要求所有 iPhone 的应用更新都要使用 iOS12 SDK，以支持 iPhone XS Max；而手表的应用更新需要使用 watchOS 5 SDK 以支持 Apple Watch Series 4.
+第三章 介绍了 WKWebView，以及一些调试技巧；
+
+第四章 主要对前面讲到的知识进行实践，其中 JSPatch 部分理解起来比较吃力，如果读者想深挖 JSPatch可以结合源码一起看本章内容，理解起来更透彻。
+
+### [微信开源基于 mmap 内存映射的 key-value 组件 MMKV](https://github.com/Tencent/MMKV)
+
+微信团队于最近宣布开源 MMKV，这是一个基于 mmap 内存映射的 key-value 组件。而这个组件在微信内部已经使用了 3 年，稳定性上得到了验证。而在性能上，也比传统的 NSUserDefaults 等方案更加出色。并且也移植到了 Android 平台，在这次一起开源。
 
 ## 文章
 
-### 🌟 🐎 [老司机推荐书单](https://xiaozhuanlan.com/topic/6134790258)
+### 🐎 [这次 swift 大会分享准备的幻灯片和 demo](https://www.jianshu.com/p/57331c22d788)
+这次 2018@Swift 大会，戴铭的幻灯片惊艳全场，把本身就比较晦涩的编译原理相关的知识，用美轮美奂的漫画体现出来，给人一种耳目一新的感觉。这篇文章讲了一些分享的背景还列出了全部幻灯片的截图，错过大会的同学不容再错过文章。
 
-周报编辑们根据各自喜好推荐给程序员的书单。每一本被推荐的书都有它的独到之处，按照自己的兴趣挑几本去买来看看吧。
+个人最喜欢的是 AST 那几 p，你们呢？
 
-### 🐎 [你的标签是什么？](https://github.com/SwiftOldDriver/iOS-Weekly/issues/722)
+### 🐎 [Facebook 工作体验之绩效考核](https://mp.weixin.qq.com/s/eJ1ue5l5f0W1jvZ4unJJkA)
 
-每个人都会被打上标签，可能是正向的善于解决问题、Web 安全专家或者是擅长创新。也可能是负向的粗心、眼高手低。程序员不能一直埋头苦干，要适当建立起自己的标签，尤其对职场新人而言，好的标签会让你脱颖而出，更多的机会会垂青于你。
+本文讨论了 Facebook 和国内公司的业绩考核之间的异同。讲来不同的考核制度本身并没有什么好坏之分，更多的还是在不同环境下取得对公司和员工最有利的情况。
 
-### 🐢 [Swift for TensorFlow 官方教程](https://github.com/tensorflow/swift-tutorials/blob/master/iris/swift_tensorflow_tutorial.ipynb)
+Peak 老师自加入 Facebook 后贡献了好多篇国内和湾区的工作生活比较的文章，对于好奇湾区这边（不代表美国其他地区）码农的工作生活状态的同学，值得一读。
 
-Swift for TensorFlow 是今年的 TensorFlow 峰会上，Chris 团队发布的一项新的技术，旨在为 Swift 提供内置的、first class 的机器学习的能力。Swift for TensorFlow 使用一系列很有趣的技术来实现了同时具备可用性和性能，有兴趣的同学可以进一步了解。同时，Swift for TensorFlow 也提供了 jupyter kernal 得支持，使得可以使用 notebook 来写 swift。
+### 🐎 [员工之间可不可以讨论工资收入？](http://mrpeak.cn/blog/salary-share/)
 
-机器学习入门教程最经典就是识别鸢尾花，iris detection。本篇教程就是 Swift for TensorFlow 版本的 iris detection，对 Swift 做机器学习感兴趣的筒子不要错过。
+Peak 大神抛出了一个比较有意思和值得讨论的问题，员工之间可不可以讨论工资收入？Peak 大神还贴出了阿里和Facebook在这个问题上的态度对比并附上了自己的见解。不知你们对这个问题又有什么看法呢？
 
-### 🐢 [镣铐之舞：美团安全工程师 Black Hat USA 演讲](https://juejin.im/post/5b9b178ce51d450e5d0aec26)
+### 🐢 [深入浅出 Swift Numerics](https://github.com/xwu/xwu-swift-numerics)
 
-这是一篇来自美团安全团队的分享。美团安全团队在今年的 Black Hat USA 上做了关于 App Store Malware Automatic Hunting System 的演讲分享。团队设计了一套可自动大规模获取应用样本的 Crawl 系统，通过使用基于树莓派的构建集群来实现沙盒自动分析系统，最终实现了自动化收集样本并对样本进行自动化安全分析的APT攻击捕获及分析系统。
+Swift 社区开发者 [Xiaodi Wu](https://github.com/xwu) 写了一系列文章，介绍了 Swift 中数字类型背后的设计思想(如 Int、Float 等)以及许多 `Numeric Protocols` 间的关系，建议有 Swift 开发经验的开发者们精读。
 
-这篇文章中很多概念对于不做安全或者对安全领域接触较少的同学来说比较难理解，但是不妨边搜索概念和知识点边读，可增加一些安全方面的基础概念知识。
+### 🐕 [FastImageCache 原理](https://mp.weixin.qq.com/s/5rgQjokaUduSuiPKbJIudw)
 
-### 🐕 [How Apps Adapt to the Series 4 Apple Watch Screen Sizes](https://medium.com/@hacknicity/how-apps-adapt-to-the-series-4-apple-watch-screen-sizes-2be49f8ae8f5)
+对于大多数 app 来说，图片存取/编解码都是绕不过去的话题，而这通常会占用相当一部分的计算/存储资源，值得大家反复研究。本文作者分析了 path 维护的 FastImageCache，从 mmap、decoding 和 byte alignment 几个角度来分析其对图片加载性能的优化。
 
-9 月 21 日新一代 Apple Watch Series 4 就要开始发货了，包含 40、44 毫米两个新屏幕尺寸，文章介绍了 watchOS App 如何适配新的设备：对于 watchOS 4 的 App， watchOS 5 默认兼容，只是还是以老的 38、44 毫米显示，以 Xcode 10 编译后，再辅以适当的调整，就能在不同屏幕尺寸上以实际大小显示。
+### 🐎 [iOS 12 JS 数组 Bug，可能带来互联网风波，附解决方案](https://juejin.im/post/5ba1c129e51d450e6237da01)
 
-### 🐕 [JSPatch 的 dealloc 忧伤](http://lingyuncxb.com/2018/01/21/JSPatch%E7%9A%84dealloc%E5%BF%A7%E4%BC%A4/)
+iOS 12 发布了，但很多前端同学却发现 iOS 12 中 WebView 的一个大 BUG ，对数组进行 reverse 操作会导致 webview 将该数组的最后形态进行缓存，关闭页面退出页面都不会清掉，在 StackOverFlow 上也有人探讨，好在博主给了一个解决方案，快来看看吧。
 
-有挖过 JSPatch 源码的同学应该都会留意到，它为了让 JS 能够更安全合理地 Hook `dealloc`，做了以下的处理：
+### 🐎 [Capturing Self with Swift 4.2](https://benscheirman.com/2018/09/capturing-self-with-swift-4-2)
 
-1. 调用 dealloc 时 self 不包装成 `weakObject`，而是包装成 `assignObject` 传给 JS，解决了 over-released crash 问题；
-2. 调用 `ORIGdealloc` 时因为 `selectorName` 改变，ARC 不认这是 `dealloc` 方法，所以需要欺骗 ARC，解决了对象正常释放的问题；
+Swift 4.2 中 `self` 在 optional binding 中不再作为保留关键字。现在可以忘记 strongSelf 了，直接这样写吧：
 
-这样的处理可谓巧妙，但这位细心的读者却发现了另一个遗留问题 - JS 的 `dealloc` 方法和 `OC` 里面的 `dealloc` 方法会同时被调用。于是他针对这个问题进行了深挖，从 OC 对象的 `dealloc` 原理开始，一步步尝试，最终仅使用几行代码便解决了这个遗留问题。目前该问题已经反馈给 Bang，相信很快便会发版解决。值得一提的是，这是小编看到的第一篇从解决实际问题角度出发，来解读 Runtime 中 `dealloc` 原理的好文，好奇作者解决方案的同学快点开文章链接阅读吧。
+```swift
+guard let self = self else { return }
+```
 
-### 🐕 [iOS 中的多进程，下拉关闭系统的词典界面（Tweak 开发）](http://iosre.com/t/ios-tweak/12806)
+### 🐕 [Adding Padding To A Stack View](https://useyourloaf.com/blog/adding-padding-to-a-stack-view/)
 
-本文作者就下拉关闭系统的词典界面需求的实现过程进行了记录，从发现 `_UIRemoteViewController` 到找目标进程，再到 hook delegate 实现功能。整个过程都比较常规，但是 iOS 多进程这块确实是个冷门，资料也很少，iOS 开发一般是接触不到这块知识的，就算知道，也很难在实际开发中得到运用。不过当作扩展知识了解一下还是很有意思的，特别是文中提到的 Ole Begemann 写的那几篇 [关于 Remote View Controllers 的博文](https://oleb.net/blog/2012/10/remote-view-controllers-in-ios-6/)。
+UIStackView 是苹果在 iOS9 中引入的一个新的视图类。Stack View  可以高效的排列一行或者一列视图。在使用中，我们的子 View 很可能是需要动态调整高度的，这时候，我们既可以通过 Interface Builder，也可以通过代码在需要调整高度时候重新布局。但是，实际上，我们可以更简单高效的解决这个问题，就是使用 Readable Content Guides。
 
-### 🐕 [关于 iOS 私有 API 扫描](https://www.jianshu.com/p/24026b30975f)
+### 🐎 [Async/await in Swift unit tests](https://www.swiftbysundell.com/posts/asyncawait-in-swift-unit-tests)
 
-作者就网易游戏开源的 iOS private api checker 项目，一一阐述了如何构建私有 API 库、该项目又是如何识别 APP 中的私有 API、该方案存在哪些问题。并提出了行之有效的改进建议。
-构建私有 API 库需要先构建 documented API 数据集，而新版 Xcode 的 API 文档不再使用 docSet 这种格式。[这篇文章](https://www.jianshu.com/p/999f4cc7e1fc)分享了 Xcode 9 在 Mac 上存储 documented API 的细节。
+Async/await 一直是 Swift 开发者期待的功能，但是由于在写单元测试的时候需要一些异步测试场景，所以 sundell 通过对 Futures & Promises 的进一步改造实现了一个 await 函数 的作为 Swift 还没支持 Async/await 的折中方案。整个实现思路还是很通俗易懂的。
 
-> 推荐人：[balloonsys](https://github.com/balloonsys)
+### 🐕 [What I Learned Making 5 ARKit Prototypes](https://medium.com/@nathangitter/what-i-learned-making-five-arkit-prototypes-7a30c0cd3956)
 
-### 🐕 [Preparing Your App For iOS 12 Notifications](https://www.smashingmagazine.com/2018/09/preparing-your-app-for-ios-12-notifications/)
+5 个基于 ARKit2 的原型，用来提升购物体验、给报纸添加视频、观看绘画时增强关键人物，使涂鸦墙能够观看历史，给穿戴设备做屏幕延展。 AR 有非常大的潜力，这 5 个原型也许能激发你的灵感。
 
-iOS 12 带来了一些新的与用户通知相关的功能，如新的授权选项、动态的快速操作与在通知内进行的用户交互。了解并适配这些新特性以助于改进应用通知在 iOS 12 中的体验。
+### 🐕 [2018 Google 开发者大会现场纪要](https://juejin.im/post/5ba5b94ae51d4527ed0023dc)
 
-> 推荐人：[RocZhang9673](https://github.com/RocZhang9673)
+Google 今年在上海的 GDD (Google Developer Days) 上周末圆满结束，算是一次做的非常成功的国际公司在国内搞的 Developer 相关的活动。如果你没有去现场参加的话，赶紧跟着去参加了的开发者们去看看 GDD 上的亮点吧。
 
-### 🐢 [一次高效的依赖注入](https://juejin.im/post/5b960cbfe51d450e4f388296)
+### 🐕 [What’s new in Swift 5.0](https://www.hackingwithswift.com/articles/126/whats-new-in-swift-5-0)
 
-本文分析了 iOS 目前依赖注入的几个开源库。 并选择 EXTConcreteProtocol 进行了详细的分析，给出了实际项目中遇到的问题与解决方案。
+Swift 的下一个版本是5.0，首要目标就是让 ABI 稳定（存疑，现在还有好几个[issue](https://swift.org/abi-stability/)没动静），另外还有一些比较重要的特性，通过[预设置好的playground](https://github.com/twostraws/whats-new-in-swift-5-0)可以体验这些特性
+* Raw strings：可以将字符串的转义操作变得更好用了
+* Handling future enum cases：switch 操作中，default 的处理通常意味着一些未能处理得很好的逻辑，现在可以在 default 前加上`@unknown`标记，让编译器在编译时产生一个 warning
+* Checking for integer multiples：增加了`isMultiple(of:)`函数，相当于之前的模除操作，譬如`if rowNumber % 2 == 0`跟`rowNumber.isMultiple(of: 2)`等价
+* Counting matching items in a sequence：数组的 count 函数也可以加上一些 filter 操作了
+* Transforming and unwrapping dictionary values with compactMapValues()：对于 Dictionary 对象增加了`compactMapValues()`函数，将`compactMap()`和`mapValues()`结合起来，变得更加方便
 
-### 🐎 [DRIVING CARS WITH ARKIT](https://martinmitrevski.com/2018/09/13/driving-cars-with-arkit/)
+### 🐢 [i​OS 12](https://nshipster.com/ios-12/)
 
-这篇小短文会教你如何利用 ARKit 制作一款增强现实的奥迪 Q7 驾驶 app。利用平面检测模拟真实的驾驶效果，而不至于漂浮在半空中。
+NSHipster 出品，从 API 角度解析 iOS 12 中值得关注的改进。主要包括了以下几部分内容：为重要数据请求提高网络优先级、后台读取 NFC 标签、使用电话号码和电子邮件地址来匹配通讯录、在航空中更新位置、识别平放的设备、输入框中的自动填充新密码和短信验证码。十分推荐阅读。
 
-### 🐎 [利用 ARkit，eBay 用头部运动控制 iPhone X 屏幕进行购物](https://mp.weixin.qq.com/s/me_uVJYpFsSCT0Yxp7uSMw)
-
-电商巨头 eBay 日前揭晓了一项新技术 HeadGaze，利用了苹果 ARKit 平台和 iPhone X 的原深感前置摄像头（支持 Face ID）来支持残障人士通过头部运动来与 iPhone X 屏幕进行交互，并已经将底层技术开源托管至 GitHub。简而言之，HeadGaze 会通过虚拟触针紧跟用户的头部运动，把游标移向滚轴或其他交互式按钮。系统可检测游标停留在一个位置的时间，并在达到一定阀值时予以触发，实现激活点击操作。
-
-### 🐕 [利用柯里化去除重复代码](https://iweiyun.github.io/2018/09/04/curry-cleancode/)
-
-柯里化是把接受多个参数的函数，变换成接受一个单一参数（最初函数的第一个参数）的函数，并且返回接受余下的参数且返回结果的新函数，的函数式编程方式，本文通过一个实际案例尝试了使用柯里化来完成对代码的精简，对于理解柯里化是很好的案例。
-
-### 🐢 [JSPatch VS Aspects](http://lingyuncxb.com/2018/01/24/iOS%E6%B6%88%E6%81%AF%E8%BD%AC%E5%8F%91%E7%9A%84%E6%AD%A3%E7%A1%AEHook%E5%A7%BF%E5%8A%BF/)
-
-JSPatch 应该已经无需过多介绍。Aspects 是 iOS 上的一个轻量级面向切面编程（AOP）的库。本文先后介绍了 JSPatch 和 Aspects 如何利用 forwardInvocation 将实现自己的功能，同时介绍了 iOS 上消息转发机制的 Hook 原理。而Hook 是有风险的，那么项目中同时接入这两个库会有什么样的问题呢？文章作者通过实践列出了可能遇到的一些问题。现实中，一个工程往往会接入更多的一些三方库，以及自己的一些功能也可能使用 Hook，所以，在对 Hook 的处理上要格外小心，关于如何正确使用这一点，作者也给出了自己的答案。
+### 🐕 [操作系统是如何管理内存的](http://limboy.me/tech/2018/09/14/os-memory.html)
+作者针对[Operating Systems: Three Easy Pieces](http://pages.cs.wisc.edu/~remzi/OSTEP/)这本书中关于内存管理这块的做了一个小结，介绍了操作系统在处理内存管理中遇到的问题和演化方案，帮助读者增加内存管理方面的知识
+* 如果是单进程模型，很简单，一块内存空间是内核的，一块内存空间是进程的
+* 如果是多进程模型，考虑一下上下文切换问题，就需要有 base 和 bounds 来表示如何切换
+* 考虑多进程间使用内存的空间利用效率问题，出现了分段的解决方案
+* 为了解决分段方案带来的内存碎片问题，出现了分页的解决方案
 
 ## 工具
 
-### [pointfreeco/swift-html](https://github.com/pointfreeco/swift-html)
+### [Xcode 10 小技巧： NSData 的 popover 里可以直接下载内容](https://twitter.com/weichsel/status/1042794107259764736)
 
-swift-html 是一款 server side swift 的工具，能够帮助swift使用者在开发服务器后端的时候方便快捷的生成html，从而进行后端渲染页面，并且类型安全，可扩展性强。
+Xcode 在 debug 的时候，能够直接查看 `UIImage`、`NSString` 等类型数据，但是一直不支持 `NSData` 的查看。现在 Xcode 10 已经提供了这么一个功能，可以允许你通过预览小窗导出当前正在 debug 的 `NSData` 对象到本地，再进行查看。
 
 ## 代码
 
-### [VideoFlint/Cabbage](https://github.com/VideoFlint/Cabbage)
+### [2018 中国 Swift 开发者大会源文件，包括 pdf 和源工程文件](https://github.com/atConf/atswift-2018-resources)
 
-Cabbage 是一个基于 AVFoundation 封装，易于使用和方便扩展的视频编辑框架，能够缩短开发者在短视频功能上的开发时间。
+@Swift CON 2018 - 一场面向 Swift 开发者的知识盛宴，已于 09 月 15 日在北京顺利举行。由于各种原因未能去参加的各位同行，现如今可以通过这个开发者大会源文件了解到此次大会的主要内容。
 
-> 推荐人：[vitoziv](https://github.com/vitoziv)
+### [Awesome README](https://github.com/matiassingers/awesome-readme)
+
+好的 README 包括但不限于配图、屏幕截图、GIF、文本排版等。这是一个优秀 README 列表，以及一些帮助你写好 README 的工具。
 
 ## 专栏
 
-### 🌟 [WWDC18 内参](https://xiaozhuanlan.com/wwdc18)
+### 🐢 [Swift for TensorFlow, First Class Machine Learning in Swift](https://xiaozhuanlan.com/topic/6123854970)
 
-6 月的时候我们联合一些开发者翻译了一些 WWDC 18 的 session（[老司机x知识小集xSwiftGG WWDC 18 专题目录](https://juejin.im/post/5b1d284df265da6e572b3d87)），当时为了尽快呈现一些内容给大家，也只是挑选了一部分 session 讲解。于是剩下的几篇 session 的内容就留到了这个专栏上发布。
+Swift for TensorFlow 是 Chris 到 Google 之后发布的新项目，目的在为 Swift 提供内建的机器学习能力。整个技术用了非常巧妙的方式，在编译器层面实现了对 TensorFlow 的支持，非常创新。并且从项目的设计思路也能够感受到 Chris 对 Swift 这门语言的一些想法，Swift 绝不简单是客户端或者服务端编程语言，而是一个全新的编程平台，开放优雅的架构使其能够无缝和其他语言进行交互，而且是在类型安全的前提下。
 
-如果没有时间看 session 的同学强烈推荐购买支持一下作者们了。
+我在 2018@Swift 大会上分享了一这项技术的一些原理和应用，这篇文章是分享的文字版。
 
-## 音视频
+Swift for TensorFlow 
 
-[提交镜像到 DockerHub](https://boxueio.com/series/docker-based-vapor-env/episode/424)
-Docker 提供了一种和 git 类似的机制来管理我们对容器的修改，因此我们也可以利用这种机制来提交和分享镜像。这段视频里，我们就来分享 DockerHub 的用法。
 
-[构建 Vapor 开发环境 1](https://boxueio.com/series/docker-based-vapor-env/episode/425)
-这段视频里，我们和大家分享如何让 Nginx 容器作为一个反向代理，把需要动态请求的部分，转发给 Vapor。
 
-[构建 Vapor 开发环境 2](https://boxueio.com/series/docker-based-vapor-env/episode/425)
-Docker 提供了一个 link 的功能，我们可以使用它把之前创建的 Nginx 和 Vapor 容器连接起来，这样，就有一个最原始的 Vapor 开发环境了。
+### 🐢 [[译]SE-0206 Hashable 加强](https://xiaozhuanlan.com/topic/1470362958)
 
-[关于 iPhone Xs, iPhone Xs Max, iPhone Xr, 和 Apple Watch Series 4 的适配](https://developer.apple.com/videos/)
-苹果官方提供了新的视频，用于指导开发者如何适配新的手机和新的watch，Apple Watch Series 4 堪称超级传感器的集合，因此对于开发者来说需要适配的东西还是蛮多的，建议大家在9月份发布新版app之前都先用`Xcode10-GM`版过一下模拟器，看看有没有明显的问题。
+Swift 4.2 其中一个比较大的改动就是 `Hashable` 协议，对这么一个基础的协议做改动，即使在一年出一门新语言的 Swift 大家族里也几乎是第一次🤷‍♂️，看到这篇提案的时候我就产生了这么几个疑问：
 
-[Building Apps for iPhone XS, iPhone XS Max, and iPhone XR](https://developer.apple.com/videos/play/tech-talks/207/)
-[Designing for Apple Watch Series 4](https://developer.apple.com/videos/play/tech-talks/802/)
-[Developing Complications for Apple Watch Series 4](https://developer.apple.com/videos/play/tech-talks/208/)
-P.S. 我们团队发现如果用 `Xcode10-GM` 打包 IPA，里面的 Assets.car 文件，包含了重复的 png 图片信息，而之前 `Xcode9.4.1` 却没有此问题。`Xcode10-GM` 版的这个 bug，会导致 iOS9.0 ~ iOS9.2 的机子在使用 Assets.xcassets 里面的图片后，发生随机 Crash。 
-解决方法有二：要不不使用 Assets.xcassets 而改用 Bundle 取图片（对旧项目改动较大），要不就将 APP 支持的最低版本升级到 iOS9.2 以上。目前已将此 bug 报告给苹果，希望在 `Xcdoe 10 正式版`中得到改善。
+1. 为什么要用 `inout` 这种大家很陌生的概念?
+2. Hasher 好像是哈希函数的抽象，那为什么它不是一个泛型，而是结构体？那应该怎么去自定义哈希函数？
+3. 而且为什么要去改动这么一个基础协议？之前的协议有哪些不足？
+
+在查阅了一些资料之后，我发现国外对于这件事情的讨论其实也不多，最好的资料还是 Swift-Evolution 的提案，所以特意翻译出来，希望能够帮助大家更好地了解这一次基础协议改动的来龙去脉。
+
+## 设计
+
+### [Designing and Developing for Siri Shortcuts](http://blog.maxrudberg.com/post/178153402778/designing-and-developing-for-siri-shortcuts)
+
+作者从代码和 UI/UX 设计角度展示了如何为现有的 app 加入 Siri Shortcuts 功能，包括增加 App Store 截屏、启动屏通知并且在设置界面里着重展示。
 
 ## 内推
 
 - [北京-百度网盘 持续招 iOS 开发](https://talent.baidu.com/external/baidu/index.html#/jobDetail/2/102507)：社招、应届、实习均可。项目在技术上很有挑战性，团队技术氛围极好。诚心希望各路大神前来切磋，也欢迎计算机基础好的小白来共同学习。简历发邮箱 xuyafei01@baidu.com，暂不考虑的也欢迎微博私信 [@小非86](https://weibo.com/xuyafei86) 聊聊~
-
-- [杭州-丁香园招 iOS 开发](https://app.dxy.cn)：招中高级 iOS 开发，要求有 Swift 开发经验，简历请邮件至 gp@dxy.cn。
 
 - [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)：负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱） 或这微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
 
