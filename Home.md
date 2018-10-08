@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #37 | 2018-09-24
+# 老司机 iOS 周报 #38 | 2018-10-08
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,144 +6,151 @@
 
 ## 新闻
 
-### [一本走心的 JS-Native 交互电子书](https://juejin.im/post/5ba03ea25188255c3f6bcc8c)
+### [TestFlight 开始支持邀请链接](https://developer.apple.com/news/?id=09262018a)
 
-知识小集团队 @lefe_x @halohily 同学潜心著作的一本学习 JS-Native 交互的电子书，这个专题旨在能够帮助更多的同学掌握 Hybrid 在 iOS 中的应用。整个专题总共分为四章，强烈推荐给大家
+在今年的 WWDC 中，苹果就已经透露将在下半年推出 TestFlight 的公开链接邀请功能，现在这个功能已经正式开放。
 
-第一章 主要介绍 JS 语法，为后续的章节做好铺垫，不过建议读者系统地学习一下 JS，对整个专题的理解有很大的帮助；
+> 另外 [dustturtle](https://github.com/dustturtle) 也第一时间分享了自己的实践成果 - [千呼万唤始出来 - TestFlight public link 功能正式发布了！](https://juejin.im/post/5bac3ba7e51d450e531c9d2c)。
 
-第二章 介绍了 JavaScriptCore 这个框架与 OC 间的通信；
+### [Apple’s use of Swift in iOS 12](https://blog.timac.org/2018/0924-state-of-swift-ios12/)
 
-第三章 介绍了 WKWebView，以及一些调试技巧；
+iOS 中使用 swift 的地方在持续增加，在 iOS 12 中包含 swift 的库相比 iOS 11 增加了一倍。
 
-第四章 主要对前面讲到的知识进行实践，其中 JSPatch 部分理解起来比较吃力，如果读者想深挖 JSPatch可以结合源码一起看本章内容，理解起来更透彻。
+### [Swift 5.0 Release Process](https://swift.org/blog/5-0-release-process/)
 
-### [微信开源基于 mmap 内存映射的 key-value 组件 MMKV](https://github.com/Tencent/MMKV)
-
-微信团队于最近宣布开源 MMKV，这是一个基于 mmap 内存映射的 key-value 组件。而这个组件在微信内部已经使用了 3 年，稳定性上得到了验证。而在性能上，也比传统的 NSUserDefaults 等方案更加出色。并且也移植到了 Android 平台，在这次一起开源。
-
-## 文章
-
-### 🐎 [这次 swift 大会分享准备的幻灯片和 demo](https://www.jianshu.com/p/57331c22d788)
-这次 2018@Swift 大会，戴铭的幻灯片惊艳全场，把本身就比较晦涩的编译原理相关的知识，用美轮美奂的漫画体现出来，给人一种耳目一新的感觉。这篇文章讲了一些分享的背景还列出了全部幻灯片的截图，错过大会的同学不容再错过文章。
-
-个人最喜欢的是 AST 那几 p，你们呢？
-
-### 🐎 [Facebook 工作体验之绩效考核](https://mp.weixin.qq.com/s/eJ1ue5l5f0W1jvZ4unJJkA)
-
-本文讨论了 Facebook 和国内公司的业绩考核之间的异同。讲来不同的考核制度本身并没有什么好坏之分，更多的还是在不同环境下取得对公司和员工最有利的情况。
-
-Peak 老师自加入 Facebook 后贡献了好多篇国内和湾区的工作生活比较的文章，对于好奇湾区这边（不代表美国其他地区）码农的工作生活状态的同学，值得一读。
-
-### 🐎 [员工之间可不可以讨论工资收入？](http://mrpeak.cn/blog/salary-share/)
-
-Peak 大神抛出了一个比较有意思和值得讨论的问题，员工之间可不可以讨论工资收入？Peak 大神还贴出了阿里和Facebook在这个问题上的态度对比并附上了自己的见解。不知你们对这个问题又有什么看法呢？
-
-### 🐢 [深入浅出 Swift Numerics](https://github.com/xwu/xwu-swift-numerics)
-
-Swift 社区开发者 [Xiaodi Wu](https://github.com/xwu) 写了一系列文章，介绍了 Swift 中数字类型背后的设计思想(如 Int、Float 等)以及许多 `Numeric Protocols` 间的关系，建议有 Swift 开发经验的开发者们精读。
-
-### 🐕 [FastImageCache 原理](https://mp.weixin.qq.com/s/5rgQjokaUduSuiPKbJIudw)
-
-对于大多数 app 来说，图片存取/编解码都是绕不过去的话题，而这通常会占用相当一部分的计算/存储资源，值得大家反复研究。本文作者分析了 path 维护的 FastImageCache，从 mmap、decoding 和 byte alignment 几个角度来分析其对图片加载性能的优化。
-
-### 🐎 [iOS 12 JS 数组 Bug，可能带来互联网风波，附解决方案](https://juejin.im/post/5ba1c129e51d450e6237da01)
-
-iOS 12 发布了，但很多前端同学却发现 iOS 12 中 WebView 的一个大 BUG ，对数组进行 reverse 操作会导致 webview 将该数组的最后形态进行缓存，关闭页面退出页面都不会清掉，在 StackOverFlow 上也有人探讨，好在博主给了一个解决方案，快来看看吧。
-
-### 🐎 [Capturing Self with Swift 4.2](https://benscheirman.com/2018/09/capturing-self-with-swift-4-2)
-
-Swift 4.2 中 `self` 在 optional binding 中不再作为保留关键字。现在可以忘记 strongSelf 了，直接这样写吧：
-
-```swift
-guard let self = self else { return }
-```
-
-### 🐕 [Adding Padding To A Stack View](https://useyourloaf.com/blog/adding-padding-to-a-stack-view/)
-
-UIStackView 是苹果在 iOS9 中引入的一个新的视图类。Stack View  可以高效的排列一行或者一列视图。在使用中，我们的子 View 很可能是需要动态调整高度的，这时候，我们既可以通过 Interface Builder，也可以通过代码在需要调整高度时候重新布局。但是，实际上，我们可以更简单高效的解决这个问题，就是使用 Readable Content Guides。
-
-### 🐎 [Async/await in Swift unit tests](https://www.swiftbysundell.com/posts/asyncawait-in-swift-unit-tests)
-
-Async/await 一直是 Swift 开发者期待的功能，但是由于在写单元测试的时候需要一些异步测试场景，所以 sundell 通过对 Futures & Promises 的进一步改造实现了一个 await 函数 的作为 Swift 还没支持 Async/await 的折中方案。整个实现思路还是很通俗易懂的。
-
-### 🐕 [What I Learned Making 5 ARKit Prototypes](https://medium.com/@nathangitter/what-i-learned-making-five-arkit-prototypes-7a30c0cd3956)
-
-5 个基于 ARKit2 的原型，用来提升购物体验、给报纸添加视频、观看绘画时增强关键人物，使涂鸦墙能够观看历史，给穿戴设备做屏幕延展。 AR 有非常大的潜力，这 5 个原型也许能激发你的灵感。
-
-### 🐕 [2018 Google 开发者大会现场纪要](https://juejin.im/post/5ba5b94ae51d4527ed0023dc)
-
-Google 今年在上海的 GDD (Google Developer Days) 上周末圆满结束，算是一次做的非常成功的国际公司在国内搞的 Developer 相关的活动。如果你没有去现场参加的话，赶紧跟着去参加了的开发者们去看看 GDD 上的亮点吧。
-
-### 🐕 [What’s new in Swift 5.0](https://www.hackingwithswift.com/articles/126/whats-new-in-swift-5-0)
-
-Swift 的下一个版本是5.0，首要目标就是让 ABI 稳定（存疑，现在还有好几个[issue](https://swift.org/abi-stability/)没动静），另外还有一些比较重要的特性，通过[预设置好的playground](https://github.com/twostraws/whats-new-in-swift-5-0)可以体验这些特性
-* Raw strings：可以将字符串的转义操作变得更好用了
-* Handling future enum cases：switch 操作中，default 的处理通常意味着一些未能处理得很好的逻辑，现在可以在 default 前加上`@unknown`标记，让编译器在编译时产生一个 warning
-* Checking for integer multiples：增加了`isMultiple(of:)`函数，相当于之前的模除操作，譬如`if rowNumber % 2 == 0`跟`rowNumber.isMultiple(of: 2)`等价
-* Counting matching items in a sequence：数组的 count 函数也可以加上一些 filter 操作了
-* Transforming and unwrapping dictionary values with compactMapValues()：对于 Dictionary 对象增加了`compactMapValues()`函数，将`compactMap()`和`mapValues()`结合起来，变得更加方便
-
-### 🐢 [i​OS 12](https://nshipster.com/ios-12/)
-
-NSHipster 出品，从 API 角度解析 iOS 12 中值得关注的改进。主要包括了以下几部分内容：为重要数据请求提高网络优先级、后台读取 NFC 标签、使用电话号码和电子邮件地址来匹配通讯录、在航空中更新位置、识别平放的设备、输入框中的自动填充新密码和短信验证码。十分推荐阅读。
-
-### 🐕 [操作系统是如何管理内存的](http://limboy.me/tech/2018/09/14/os-memory.html)
-作者针对[Operating Systems: Three Easy Pieces](http://pages.cs.wisc.edu/~remzi/OSTEP/)这本书中关于内存管理这块的做了一个小结，介绍了操作系统在处理内存管理中遇到的问题和演化方案，帮助读者增加内存管理方面的知识
-* 如果是单进程模型，很简单，一块内存空间是内核的，一块内存空间是进程的
-* 如果是多进程模型，考虑一下上下文切换问题，就需要有 base 和 bounds 来表示如何切换
-* 考虑多进程间使用内存的空间利用效率问题，出现了分段的解决方案
-* 为了解决分段方案带来的内存碎片问题，出现了分页的解决方案
-
-## 工具
-
-### [Xcode 10 小技巧： NSData 的 popover 里可以直接下载内容](https://twitter.com/weichsel/status/1042794107259764736)
-
-Xcode 在 debug 的时候，能够直接查看 `UIImage`、`NSString` 等类型数据，但是一直不支持 `NSData` 的查看。现在 Xcode 10 已经提供了这么一个功能，可以允许你通过预览小窗导出当前正在 debug 的 `NSData` 对象到本地，再进行查看。
-
-## 代码
-
-### [2018 中国 Swift 开发者大会源文件，包括 pdf 和源工程文件](https://github.com/atConf/atswift-2018-resources)
-
-@Swift CON 2018 - 一场面向 Swift 开发者的知识盛宴，已于 09 月 15 日在北京顺利举行。由于各种原因未能去参加的各位同行，现如今可以通过这个开发者大会源文件了解到此次大会的主要内容。
-
-### [Awesome README](https://github.com/matiassingers/awesome-readme)
-
-好的 README 包括但不限于配图、屏幕截图、GIF、文本排版等。这是一个优秀 README 列表，以及一些帮助你写好 README 的工具。
+Swift5.0 离我们越来越近了，了解一下最近的进展吧
+1. 二进制不向下兼容，容易理解，Swift 新版本就没有向下兼容过
+2. 必须强制迁移 Swift3.0 的代码，不然你只能使用 Swift4.2 来编译了
+3. 现在提供了 Swift5.0 的[尝鲜版](https://ci.swift.org/)
+4. 预计2018年11月16日对于 Swift5.0 是一个很关键的时间结点（真的吗？）
+5. 希望你们会喜欢 Swift5.0 的新编程思想（又变？）
 
 ## 专栏
 
-### 🐢 [Swift for TensorFlow, First Class Machine Learning in Swift](https://xiaozhuanlan.com/topic/6123854970)
+### [iOS 上修改私有方法的几种方式解析](https://xiaozhuanlan.com/topic/1278405369)
 
-Swift for TensorFlow 是 Chris 到 Google 之后发布的新项目，目的在为 Swift 提供内建的机器学习能力。整个技术用了非常巧妙的方式，在编译器层面实现了对 TensorFlow 的支持，非常创新。并且从项目的设计思路也能够感受到 Chris 对 Swift 这门语言的一些想法，Swift 绝不简单是客户端或者服务端编程语言，而是一个全新的编程平台，开放优雅的架构使其能够无缝和其他语言进行交互，而且是在类型安全的前提下。
+iOS 开发中，或多或少都会有遇到修改私有方法的需求，这篇文章总结了目前我们能够使用的方式，并从面试官的角度推荐应聘者应该怎么回答这类开放性问题。
 
-我在 2018@Swift 大会上分享了一这项技术的一些原理和应用，这篇文章是分享的文字版。
+## 文章
 
-Swift for TensorFlow 
+### 🐢 [Mirror 的工作原理](https://swift.org/blog/how-mirror-works/)
+
+这篇文章主要介绍了 Mirror 的工作原理，Mirror 简单来说就是用来做类型反射的 API，可以在运行时里获取实例的类型信息，例如 Playground 里的变量数据预览就是基于这一套 API 来完成的。
+
+文章主要分为两个部分，第一部分是元类型的抽象（类型的类型），运行时函数动态派发的实现原理，第二部分就是 enum / struct / class / tupe 四种元类型各自的实现。
+
+通篇看完感觉其实 Mirror 的实现非常直截了当，因为 Swift 的泛型功能要求它必须有足够丰富完整的 Metadata，才能在运行时更好的描述泛型实例的存在，完成函数派发，属性存取和类型转换的工作。
+
+在这么一个背景下，Mirror 的实现基本就是从已有 Metadata 里获取类型数据，然后展示出来，或者是通过 Metadata 定位成员变量的相对位置，然后进行存取操作。
+
+### 🐢 [AR Face Tracking Tutorial for iOS: Getting Started](https://www.raywenderlich.com/5491-ar-face-tracking-tutorial-for-ios-getting-started)
+
+Ray Wenderlich 的又发新教程了。这次是教你如何用 TrueDepth Camera 来做 AR 面部追踪。
+
+和往常一样，他家教程类文章会有非常详细的步骤和截图，带你一步一步的操作，非常适合对文章中涉及的知识领域不是很熟悉的同学们。
+
+另外这篇文章也是免费教程的一部分，所以并不需要进行任何付费。
+
+### 🐎 [Why #if DEBUG Conditional Should Be Avoided in Library Code](http://holko.pl/2018/09/24/compilation-directives-in-libraries/)
+
+文章作者分享了一次自己使用 Carthage 导入自己的库时遇到的坑，来说明了为什么在 SDK 的开发中尽量避免条件编译指令，因为你不知道使用你 SDK 的人的编译环境会有怎样的变数，文章很短，算是一次有趣的小分享。
 
 
+### 🐢 [[译] Metal 渲染管线教程](https://juejin.im/post/5b9dbd76e51d450e877f3780)
 
-### 🐢 [[译]SE-0206 Hashable 加强](https://xiaozhuanlan.com/topic/1470362958)
+Apple 在 2018 的 WWDC 上正式宣布 OpenGL ES 标记为 deprecated，推荐使用 Metal 来做 3D 渲染，很有勇气。在细致的了解 Metal 后，就能发现苹果的勇气不是没有原因的，Metal 几乎最大限度的利用了 iOS 的硬件特性来提升性能，是 iOS 的首要选择。
 
-Swift 4.2 其中一个比较大的改动就是 `Hashable` 协议，对这么一个基础的协议做改动，即使在一年出一门新语言的 Swift 大家族里也几乎是第一次🤷‍♂️，看到这篇提案的时候我就产生了这么几个疑问：
+本篇文章的文风很像很多经典的 OpenGL 教程，从渲染的概念，流程讲起，并一步步教你如何画出第一个三维的物体，强烈推荐有兴趣的同学仔细阅读。
 
-1. 为什么要用 `inout` 这种大家很陌生的概念?
-2. Hasher 好像是哈希函数的抽象，那为什么它不是一个泛型，而是结构体？那应该怎么去自定义哈希函数？
-3. 而且为什么要去改动这么一个基础协议？之前的协议有哪些不足？
+> 推荐人：[史前图腾](https://juejin.im/user/5a311af051882554bd510dd0)
 
-在查阅了一些资料之后，我发现国外对于这件事情的讨论其实也不多，最好的资料还是 Swift-Evolution 的提案，所以特意翻译出来，希望能够帮助大家更好地了解这一次基础协议改动的来龙去脉。
+### 🐢 [beeshell：开源的 React Native 组件库](https://mp.weixin.qq.com/s/c1WId0Rr4m7hUOa2HDGnXg)
+
+文章介绍了美团所开发的基于 React Native 的组件库，提供了一系列基础 UI 组件，包括按钮、弹窗、表单、输入框等等，覆盖了 iOS 和安卓两端，并分析了一些设计理念。
+
+
+### 🐕 [从 FE 视角看大前端](https://zhuanlan.zhihu.com/p/45421800)
+
+大前端是现在比较流行的话题与方向，相信也有很多移动端的同学对这个方向有很浓厚的兴趣，而这篇文章的目标阅读群体刚好适合对前端 FE 感兴趣的 Native 开发同学, 聚焦在 PC 和 H5 浏览器层面。可以让你对前端开发有全景方式的了解, 以及引发大家的兴趣。很多 native 开发可能苦于前端众多的名词，众多的框架不知从何下手，这篇文章刚好适合你。
+
+### 🐕 [UIField​Behavior](https://nshipster.com/uifieldbehavior/)
+
+文章以悬浮框为例，讲解了 iOS 物理引擎 UIKit Dynamics 中的 UIField​Behavior 的相关内容。首先描述了 Field Behaviors 是什么，接着讲解了 Spring Fields 怎么用，最后结合 Behaviors 的一些特性实现了一个适用于开发调试的悬浮框。
+
+> 推荐人：[WXGBridgeQ](https://github.com/WXGBridgeQ)
+
+### 🐕 [巧妙实现 debugOnly 函数](https://kemchenj.github.io/2018-09-24/)
+
+作者在学习 Vapor 的源码看到一段不需要宏定义的 debugOnly 函数实现。代码如下:
+
+```Swift
+func debugOnly(_ body: () -> Void) {
+    assert({ body(); return true }())
+}
+```
+
+对于大部分项目来说，这个功能看似没有什么用处，但是仔细考虑一下，对于一个可以被任何一个项目依赖的 SDK 来说，这个 debugOnly 实现可以说是很完美了。
+
+### 🐢 [Bloom Filters and Swift 4.2](http://khanlou.com/2018/09/bloom-filters/)
+
+文中实现了 Bloom Filter，并使用了 Swift 4.2 中 Hasher 新特性来优化代码。
+
+### 🐕 [驴妈妈客户端频道页模块化设计思路](https://juejin.im/post/5bad0632f265da0ab41e62fe)
+
+对于做偏运营类的应用开发，有一项很重要的技术需求就是能够做到对应用内容进行实时更新，而且是越灵活越好。本文就详细介绍了驴妈妈客户端团队在 SOLID 原则的指导下，重点围绕面向接口、数据驱动、模块隔离这三个点设计了适合自身业务场景的模块化框架。它既满足了缩短内容上线周期的需求，也为创建一个统一规范的业务组件库提供了思路和方向，同时框架的整体设计也是非常值得参考和学习的。
+
+### 🐕 [INSIDE AUDIOKIT SYNTH ONE: A BRIEF TOUR FOR DEVELOPERS](https://audiokitpro.com/inside-audiokit-synth-one/)
+
+本文的大部分内容是作者在对 Synth One 应用添加 AUv3 扩展时的开发笔记。后来他为了分享自己捣鼓开源项目 [AudioKit](https://github.com/AudioKit/AudioKit) 和 [Synth One](https://github.com/AudioKit/AudioKitSynthOne) 的经历，就写了这篇文章，也希望借此帮助那些想要做类似 iOS 音乐合成器开发的人能够快速了解框架内部的设计。
+
+### 🐎 [代码评审的不可能三角](https://juejin.im/post/5ba99fa35188255c8138f4d2)
+
+Code Review 是保证代码质量的重要手段之一，但许多研发团队中它常常由于各种原因并未得到真正的落地。为什么会这样呢？本文作者用一个非常简单的观点理解了这个现象，并据此给出一点优化的想法。希望本文的想法对同样被评审困扰的同学有帮助 :)
+
+### 🐕 [利用函数组合提升代码可维护性](https://iweiyun.github.io/2018/10/03/func-compose/)
+
+在平时的开发中，我们可能会遇到一些场景，开发起来，代码写的很繁琐，例如文中作者举的例子：
+
+```Swift
+process1(_ param: String) -> String
+process2(_ param: String) -> String
+process3(_ param: String) -> String
+process4(_ param: String) -> String
+```
+
+这种情况，如果直接采用函数式编程，可读性又不会太好。而为了重构让代码变得具有更好的可维护性，作者利用函数的组合来解决这个问题。除了上面函数签名致的例子，作者还提到了函数签名不一致，以及异步操作这两种情况的解决方案。
+
+> 推荐人：[matthew](https://github.com/matthewyan)
+
+### 🐎 [MMKV中的简单LRU缓存(LRUCache)](https://mp.weixin.qq.com/s/KbUHec1_sMiV1S5V-9QxlQ)
+
+本文简明地分析了开源库 [MMKV](https://github.com/Tencent/MMKV) 中 LRUCache 的实现。MMKV 中的 LRUCache 实现简单易懂，文章中的源代码也加上了注释，大家看一遍这篇文章就能明白具体的实现原理。
+
+### 🐕 [Migrating to Unified Logging, Swift Edition](https://www.bignerdranch.com/blog/migrating-to-unified-logging-swift-edition/)
+
+本文介绍了一种更优雅的打log方式，使得开发人员不要再混乱地管理log代码
+1. 正确对待 OSLog，他本来就帮你分了 log 的等级
+2. Console.app 能够帮你更好地查看客户端的 log （如果你用的是 os_log 的话）
+3. 尽量使用 os_log
+4. 更多应该注意的细节
+
+## 代码
+
+### [andreamazz/SubtleVolume](https://github.com/andreamazz/SubtleVolume)
+
+SubtleVolume 是一个音量条组件，也支持在 iPhone X(S/R) 的刘海上做文章，如果你的播放器需要一个自定义音量条，不妨看看它。
 
 ## 设计
 
-### [Designing and Developing for Siri Shortcuts](http://blog.maxrudberg.com/post/178153402778/designing-and-developing-for-siri-shortcuts)
+### [一定要会的Sketch设计方法和工作流](https://boxueio.com/series/sketch-basics)
 
-作者从代码和 UI/UX 设计角度展示了如何为现有的 app 加入 Siri Shortcuts 功能，包括增加 App Store 截屏、启动屏通知并且在设置界面里着重展示。
+泊学关于 Sketch 入门相关的视频课程。
 
 ## 内推
 
 - [北京-百度网盘 持续招 iOS 开发](https://talent.baidu.com/external/baidu/index.html#/jobDetail/2/102507)：社招、应届、实习均可。项目在技术上很有挑战性，团队技术氛围极好。诚心希望各路大神前来切磋，也欢迎计算机基础好的小白来共同学习。简历发邮箱 xuyafei01@baidu.com，暂不考虑的也欢迎微博私信 [@小非86](https://weibo.com/xuyafei86) 聊聊~
 
-- [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)：负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱） 或这微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
+- [北京-蚂蚁金服 招iOS/安卓/前端开发](https://job.alibaba.com/zhaopin/position_detail.htm?trace=qrcode_share&positionCode=GP031268&from=timeline&isappinstalled=0)：负责支付宝会员及帐号业务线，地点北京国贸，金台夕照地铁站出口 100 米。有兴趣的同学欢迎将简历发送到：weijing.wdf@alibaba-inc.com / weijing.wdf@antfin.com （同一个邮箱）或者微博私信 [@折腾范儿_味精](https://weibo.com/agvicking) 了解情况。
 
 - 上海即刻：如果你认识聪明勤奋、胆大心细、有追求的工程师，那就来加入我们吧！任何推荐或简历可直接发给 Jason（即刻 iOS leader）: jasy@okjike.com，或微博 [@JasonYuh](https://weibo.com/jasonyuh)。
 
@@ -166,7 +173,7 @@ Swift 4.2 其中一个比较大的改动就是 `Hashable` 协议，对这么一�
 
 ## 本期编辑
 
-[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[kyo](https://github.com/KyoLi)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445)
+[@没故事的卓同学](https://weibo.com/1926303682/profile)，[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[kyo](https://github.com/KyoLi)，[tom510230](https://xiaozhuanlan.com/u/6682065345)，[anotheren](https://anotheren.com)，[水水](https://www.xuyanlan.com)，[looping](https://github.com/looping)，[@JasonYuh](https://weibo.com/jasonyuh)，[@老老老老老老老驴](https://weibo.com/u/6090610445)，[@小非86](https://weibo.com/xuyafei86)
 
 ## 说明
 
