@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #38 | 2018-10-08
+# 老司机 iOS 周报 #39 | 2018-10-15
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,145 +6,98 @@
 
 ## 新闻
 
-### [TestFlight 开始支持邀请链接](https://developer.apple.com/news/?id=09262018a)
+### [Swift in 2018](https://www.jetbrains.com/research/devecosystem-2018/swift-objc)
 
-在今年的 WWDC 中，苹果就已经透露将在下半年推出 TestFlight 的公开链接邀请功能，现在这个功能已经正式开放。
+JetBrains 针对 Swift 编程生态做了一个调查。结果显示只使用 Swift 的开发者占比 54%，混编的占 16%。83% 的 Swift 开发者在使用 4.0 或者以上的 Swift 版本。
 
-> 另外 [dustturtle](https://github.com/dustturtle) 也第一时间分享了自己的实践成果 - [千呼万唤始出来 - TestFlight public link 功能正式发布了！](https://juejin.im/post/5bac3ba7e51d450e531c9d2c)。
+### [仅 23 天，iOS 12 安装率超过 50% ](https://9to5mac.com/2018/10/06/ios-12-now-installed-on-50-of-devices-outpacing-ios-11/)
 
-### [Apple’s use of Swift in iOS 12](https://blog.timac.org/2018/0924-state-of-swift-ios12/)
-
-iOS 中使用 swift 的地方在持续增加，在 iOS 12 中包含 swift 的库相比 iOS 11 增加了一倍。
-
-### [Swift 5.0 Release Process](https://swift.org/blog/5-0-release-process/)
-
-Swift5.0 离我们越来越近了，了解一下最近的进展吧
-1. 二进制不向下兼容，容易理解，Swift 新版本就没有向下兼容过
-2. 必须强制迁移 Swift3.0 的代码，不然你只能使用 Swift4.2 来编译了
-3. 现在提供了 Swift5.0 的[尝鲜版](https://ci.swift.org/)
-4. 预计2018年11月16日对于 Swift5.0 是一个很关键的时间结点（真的吗？）
-5. 希望你们会喜欢 Swift5.0 的新编程思想（又变？）
-
-## 专栏
-
-### [iOS 上修改私有方法的几种方式解析](https://xiaozhuanlan.com/topic/1278405369)
-
-iOS 开发中，或多或少都会有遇到修改私有方法的需求，这篇文章总结了目前我们能够使用的方式，并从面试官的角度推荐应聘者应该怎么回答这类开放性问题。
+iOS 12 推出仅 23 天装机量超过 50%，而 iOS 11 达到这个成绩用了超过一个月。相比 iOS 11 发布后的 bug 满天飞，iOS 12 的改进赢得了用户口碑。
 
 ## 文章
 
-### 🐢 [Mirror 的工作原理](https://swift.org/blog/how-mirror-works/)
+### 🐎 [质量监控 - 卡顿检测](https://juejin.im/post/5bb09795f265da0ac84946e0)
 
-这篇文章主要介绍了 Mirror 的工作原理，Mirror 简单来说就是用来做类型反射的 API，可以在运行时里获取实例的类型信息，例如 Playground 里的变量数据预览就是基于这一套 API 来完成的。
+卡顿检测是 APM 里体验是否流畅的重要标准，被大家熟知的卡顿检测方式通常是基于主线程是否执行任务过载来进行。这篇文章较为系统地分析了卡顿检测的各种手段及其实际效果和性能损耗，除了借助 Instruments 工具，在代码侧还有 FPS、Ping、Runloop、Stack Backtrace 和 msgSend observe 5 种手段。
 
-文章主要分为两个部分，第一部分是元类型的抽象（类型的类型），运行时函数动态派发的实现原理，第二部分就是 enum / struct / class / tupe 四种元类型各自的实现。
+### 🐎 [It’s wrappers all the way down](https://oleb.net/2018/lastindex-reversed/)
 
-通篇看完感觉其实 Mirror 的实现非常直截了当，因为 Swift 的泛型功能要求它必须有足够丰富完整的 Metadata，才能在运行时更好的描述泛型实例的存在，完成函数派发，属性存取和类型转换的工作。
+"Swift 标准库目前的求值策略是：如果一个操作的惰性求值是无需消耗性能的话，那就应该让它成为一个惰性操作。如果惰性求值的实现反而会消耗性能的话，那应该就让它及早求值，如果它有一种等价的 lazy 实现的话，那就应该通过 .lazy 去实现。"
 
-在这么一个背景下，Mirror 的实现基本就是从已有 Metadata 里获取类型数据，然后展示出来，或者是通过 Metadata 定位成员变量的相对位置，然后进行存取操作。
+基于这种求值策略，我们在对数组进行一些复杂的操作时，更 Swifty 的方式是考虑如何为这一种操作创建合适的 wrapper。这篇文章带着我们重新实现 `lastIndex(of:)` 函数，为这一种集合操作创建 `ReversedCollection2` 的抽象，并解释 `joined` / `reversed` 之类的集合操作的原理。
 
-### 🐢 [AR Face Tracking Tutorial for iOS: Getting Started](https://www.raywenderlich.com/5491-ar-face-tracking-tutorial-for-ios-getting-started)
+### 🐕 [如何实现可以获取最小值的栈？](https://mp.weixin.qq.com/s/tLaRUCEgtQwoFdELZlcsZA)
 
-Ray Wenderlich 的又发新教程了。这次是教你如何用 TrueDepth Camera 来做 AR 面部追踪。
+这是前几周微博上和微信大家争相转发的一篇公众号文章。文章用漫画的形式讲了一道算法题目的解题过程、文中一步一步逐渐深入，逐渐优化，最后得出最优解。
 
-和往常一样，他家教程类文章会有非常详细的步骤和截图，带你一步一步的操作，非常适合对文章中涉及的知识领域不是很熟悉的同学们。
+其实在真正的面试过程中，情况也是一样的。面试官很多时候并不希望你能一次就给出最优解，反而是期待你能从最简单的暴力解法开始，一步一步优化出最优解。面试中很多同学一旦遇到了自己曾经准备过的题目，往往会选择直接写出最优解，殊不知很多时候反而会得到一个负面评价，原因是你曾经做过了这道题，但是却没有主动让面试官换一题新的，不够诚实。这种时候，跟着面试官的思路，从暴力解法开始一步一步优化，最后得出最优解，反而更能体现你的解决问题的能力。
 
-另外这篇文章也是免费教程的一部分，所以并不需要进行任何付费。
+没读过这篇文章的同学不妨读读文章，来看看解题应该是个怎么样的思考过程。
 
-### 🐎 [Why #if DEBUG Conditional Should Be Avoided in Library Code](http://holko.pl/2018/09/24/compilation-directives-in-libraries/)
+### 🐕 [[译] 揭秘 iOS 布局](https://sq.163yun.com/blog/article/200743376636538880)
 
-文章作者分享了一次自己使用 Carthage 导入自己的库时遇到的坑，来说明了为什么在 SDK 的开发中尽量避免条件编译指令，因为你不知道使用你 SDK 的人的编译环境会有怎样的变数，文章很短，算是一次有趣的小分享。
-
-
-### 🐢 [[译] Metal 渲染管线教程](https://juejin.im/post/5b9dbd76e51d450e877f3780)
-
-Apple 在 2018 的 WWDC 上正式宣布 OpenGL ES 标记为 deprecated，推荐使用 Metal 来做 3D 渲染，很有勇气。在细致的了解 Metal 后，就能发现苹果的勇气不是没有原因的，Metal 几乎最大限度的利用了 iOS 的硬件特性来提升性能，是 iOS 的首要选择。
-
-本篇文章的文风很像很多经典的 OpenGL 教程，从渲染的概念，流程讲起，并一步步教你如何画出第一个三维的物体，强烈推荐有兴趣的同学仔细阅读。
-
-> 推荐人：[史前图腾](https://juejin.im/user/5a311af051882554bd510dd0)
-
-### 🐢 [beeshell：开源的 React Native 组件库](https://mp.weixin.qq.com/s/c1WId0Rr4m7hUOa2HDGnXg)
-
-文章介绍了美团所开发的基于 React Native 的组件库，提供了一系列基础 UI 组件，包括按钮、弹窗、表单、输入框等等，覆盖了 iOS 和安卓两端，并分析了一些设计理念。
+iOS 的布局系统是每个 iOS 工程师都需要具备的基础知识，我们可能每天都在跟诸如 setNeedsLayout()、updateConstraints() 之类的方法打交道，但是可能并没有形成一个非常系统的认识。本文作者详细讲解了每个方法的作用以及不同方法之间的联系，相信能带给大家一个相对全面的认识，加强对布局原理的理解。
 
 
-### 🐕 [从 FE 视角看大前端](https://zhuanlan.zhihu.com/p/45421800)
+### 🐢 [iOS Memory Deep Dive](https://www.jianshu.com/p/dad9f27e412e)
 
-大前端是现在比较流行的话题与方向，相信也有很多移动端的同学对这个方向有很浓厚的兴趣，而这篇文章的目标阅读群体刚好适合对前端 FE 感兴趣的 Native 开发同学, 聚焦在 PC 和 H5 浏览器层面。可以让你对前端开发有全景方式的了解, 以及引发大家的兴趣。很多 native 开发可能苦于前端众多的名词，众多的框架不知从何下手，这篇文章刚好适合你。
+这是一篇内容非常详实的文章，作者围绕着内存这个话题，从现代计算机操作系统的虚拟内存机制一步步讲到 iOS 的虚拟内存机制，最后给出了在实际开发中一些如何高性能运用内存的建议。
 
-### 🐕 [UIField​Behavior](https://nshipster.com/uifieldbehavior/)
+### 🐕 [Access Control Management with Swift](https://medium.com/ios-os-x-development/access-control-management-with-swift-cc3c3d68cbc3)
 
-文章以悬浮框为例，讲解了 iOS 物理引擎 UIKit Dynamics 中的 UIField​Behavior 的相关内容。首先描述了 Field Behaviors 是什么，接着讲解了 Spring Fields 怎么用，最后结合 Behaviors 的一些特性实现了一个适用于开发调试的悬浮框。
+本文介绍了用户权限管理的抽象方式，构建了一个基于用户属性的访问控制框架（Attribute Based Access Control），利用了 swift 中 protocol 的强大功能，以策略（Policy = Role ShouldBeAbleTo Action when Condition）的形式，对需求进行建模。该框架可以以非常小的变更成本，增加新的策略来维护权限要求，最后产生的判断用户权限的 API 也非常优雅。
 
-> 推荐人：[WXGBridgeQ](https://github.com/WXGBridgeQ)
+### 🐢 [How to Write Clean Code](https://medium.com/quick-code/how-to-write-clean-code-bbcf35ac1aef)
+本文是一篇介绍 Code Review 工作流程的文章，从以下四个维度介绍了作者的经验
+1. Code Review 的必要性和最佳时间点
+2. 如果已经准备提交 Review ，注意代码规模（太多别人看不来，太少看不出端倪）
+3. 执行 Code Review
+4. Code Review 的例子
+总体而言，Code Review 应该是审查代码内容、代码逻辑和安全边界，如果可以的话连测试用例也一起进行 Review，对于代码风格类的东西应该借助 Checkstyle、TSLint、Baseline、Prettier 等工具完成，而 Review 的记录应该保存在一个平台上以供参考，可以使用 Reviewable、Gerrit、GitHub 等工具
 
-### 🐕 [巧妙实现 debugOnly 函数](https://kemchenj.github.io/2018-09-24/)
+### 🐕 🚧 [On Learning to Code (for 2019)](https://medium.com/coderbyte/on-learning-to-code-for-2019-aa086284a218)
 
-作者在学习 Vapor 的源码看到一段不需要宏定义的 debugOnly 函数实现。代码如下:
+通过[谷歌 learn to code 趋势](https://trends.google.com/trends/explore?date=all&geo=US&q=learn%20to%20code,learn%20coding)可以看出从 2012 年开始人们学习编码并成为职业人员的趋势开始有所增长。作者就自己从业 7 年的经验，给大家分享作者认为很重要的三点。
+1. 学习的初始编程语言应与您的目标保持一致
+2. 计算机科学≠软件工程
+3. 技术面试并不是完美的
 
-```Swift
-func debugOnly(_ body: () -> Void) {
-    assert({ body(); return true }())
-}
-```
 
-对于大部分项目来说，这个功能看似没有什么用处，但是仔细考虑一下，对于一个可以被任何一个项目依赖的 SDK 来说，这个 debugOnly 实现可以说是很完美了。
+## 工具
 
-### 🐢 [Bloom Filters and Swift 4.2](http://khanlou.com/2018/09/bloom-filters/)
+### [JSDebugger 一款iOS的动态调试器 ](https://github.com/SatanWoo/JSDebugger)
 
-文中实现了 Bloom Filter，并使用了 Swift 4.2 中 Hasher 新特性来优化代码。
+一款可以动态在 iOS 中执行调试代码的工具，原理是利用 JavascriptCore 与强大的 iOS Runtime 还有很多其他的 dynamic call 方式来结合形成的一套可以动态调试 iOS app 的工具。工具内的代码堪称对 JSCore 还有 iOS Runtime 学习的样本，值得一看，值得一学
 
-### 🐕 [驴妈妈客户端频道页模块化设计思路](https://juejin.im/post/5bad0632f265da0ab41e62fe)
+### [Sizes](https://github.com/marcosgriselli/Sizes)
 
-对于做偏运营类的应用开发，有一项很重要的技术需求就是能够做到对应用内容进行实时更新，而且是越灵活越好。本文就详细介绍了驴妈妈客户端团队在 SOLID 原则的指导下，重点围绕面向接口、数据驱动、模块隔离这三个点设计了适合自身业务场景的模块化框架。它既满足了缩短内容上线周期的需求，也为创建一个统一规范的业务组件库提供了思路和方向，同时框架的整体设计也是非常值得参考和学习的。
-
-### 🐕 [INSIDE AUDIOKIT SYNTH ONE: A BRIEF TOUR FOR DEVELOPERS](https://audiokitpro.com/inside-audiokit-synth-one/)
-
-本文的大部分内容是作者在对 Synth One 应用添加 AUv3 扩展时的开发笔记。后来他为了分享自己捣鼓开源项目 [AudioKit](https://github.com/AudioKit/AudioKit) 和 [Synth One](https://github.com/AudioKit/AudioKitSynthOne) 的经历，就写了这篇文章，也希望借此帮助那些想要做类似 iOS 音乐合成器开发的人能够快速了解框架内部的设计。
-
-### 🐎 [代码评审的不可能三角](https://juejin.im/post/5ba99fa35188255c8138f4d2)
-
-Code Review 是保证代码质量的重要手段之一，但许多研发团队中它常常由于各种原因并未得到真正的落地。为什么会这样呢？本文作者用一个非常简单的观点理解了这个现象，并据此给出一点优化的想法。希望本文的想法对同样被评审困扰的同学有帮助 :)
-
-### 🐕 [利用函数组合提升代码可维护性](https://iweiyun.github.io/2018/10/03/func-compose/)
-
-在平时的开发中，我们可能会遇到一些场景，开发起来，代码写的很繁琐，例如文中作者举的例子：
-
-```Swift
-process1(_ param: String) -> String
-process2(_ param: String) -> String
-process3(_ param: String) -> String
-process4(_ param: String) -> String
-```
-
-这种情况，如果直接采用函数式编程，可读性又不会太好。而为了重构让代码变得具有更好的可维护性，作者利用函数的组合来解决这个问题。除了上面函数签名致的例子，作者还提到了函数签名不一致，以及异步操作这两种情况的解决方案。
-
-> 推荐人：[matthew](https://github.com/matthewyan)
-
-### 🐎 [MMKV中的简单LRU缓存(LRUCache)](https://mp.weixin.qq.com/s/KbUHec1_sMiV1S5V-9QxlQ)
-
-本文简明地分析了开源库 [MMKV](https://github.com/Tencent/MMKV) 中 LRUCache 的实现。MMKV 中的 LRUCache 实现简单易懂，文章中的源代码也加上了注释，大家看一遍这篇文章就能明白具体的实现原理。
-
-### 🐕 [Migrating to Unified Logging, Swift Edition](https://www.bignerdranch.com/blog/migrating-to-unified-logging-swift-edition/)
-
-本文介绍了一种更优雅的打log方式，使得开发人员不要再混乱地管理log代码
-1. 正确对待 OSLog，他本来就帮你分了 log 的等级
-2. Console.app 能够帮你更好地查看客户端的 log （如果你用的是 os_log 的话）
-3. 尽量使用 os_log
-4. 更多应该注意的细节
+Sizes 这款工具可以根据不同 iPhone/iPad 设备及尺寸规格、横竖屏、字体预览界面显示效果，省去同时打开很多模拟器并来回切换的麻烦，提高布局测试的效率。
 
 ## 代码
 
-### [andreamazz/SubtleVolume](https://github.com/andreamazz/SubtleVolume)
+### [smoke-framework](https://github.com/amzn/smoke-framework?utm_source=gold_browser_extension)
 
-SubtleVolume 是一个音量条组件，也支持在 iPhone X(S/R) 的刘海上做文章，如果你的播放器需要一个自定义音量条，不妨看看它。
+SwiftNIO 的推出被视作 APPLE 终于肯“认真对待” server-side swift 的标志。目前各大 swift 服务端框架都纷纷接入了 SwiftNIO 的支持。简单的总结 SwiftNIO 就是：很强。
 
-## 设计
+smoke-framwork 是 Amazon 推出的 server-side swift 的框架，默认使用 SwiftNIO 来做网络层，并且支持 OpenAPI 这样的代码自动生成工具。Amazon 作为行业主要是云服务提供商，这个发布是极具指导意义的，代表 swift 真正被服务端市场所接纳、认可。虽然目前针对 smoke-framework 的评测还不多，但基本可以确定的是该框架会和 Amazon 的 AWS 生态有较好的融合，这对于绝大多数公司而言绝对是利好。
 
-### [一定要会的Sketch设计方法和工作流](https://boxueio.com/series/sketch-basics)
+还等什么呢，学就 vans 了。
 
-泊学关于 Sketch 入门相关的视频课程。
+> 推荐人：[LeeCenY](https://github.com/LeeCenY)
+
+### [Logan](https://github.com/Meituan-Dianping/Logan)
+
+对于一个 App 来讲，日志的收集、上报、查询是非常重要的。而目前在各个公司中，对日志的处理大多并没有形成一套完整的体系，都是针对不同的日志类型，如crash、性能、打点等等进行单独的处理。近日，美团点评开源了移动端基础日志库 Logan ，Logan 是一个功能完善、无侵入的日志框架，解决了很多移动端日志方面的痛点，并且拥有较好的性能，可以很方便的接入。
+
+## 音视频
+
+### [NSSpain](https://vimeo.com/nsspain)
+
+一份来自西班牙 Cocoa 开发者的视频合集，最近一篇就来自 Mattt 大神，同时，作为英语听力材料也是很棒的说。
+
+### 🚧 [SwiftConf '18](https://www.youtube.com/playlist?list=PLgUjQUYKwG_hkD2ZcfAs7bTZwbEtAnNFs)
+
+Swift Conf 是欧洲技术爱好者组织的 Swift 大会，今年大会的主题演讲视频在大会完成之后立刻放了出来，里面包括一些今年比较火的主题，例如机器学习，ARKit，Swift ABI 稳定，Swift 服务端开发等，有兴趣的同学可以看一下。
 
 ## 内推
 
@@ -161,7 +114,6 @@ SubtleVolume 是一个音量条组件，也支持在 iPhone X(S/R) 的刘海上�
 - [北京字节跳动 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@gmail.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
 
 - [北京百度教育事业部招 iOS 开发](https://www.baidu.com/s?wd=百度)：百度教育事业部，地点：北京西二旗。部门下面有百度阅读，百度文库，百度爱听等 App 产品。团队技术氛围浓厚，有兴趣的同学欢迎将简历发送到我的邮箱：lizelei@baidu.com。
-
 
 ## 关注我们
 
