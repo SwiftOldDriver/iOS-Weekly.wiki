@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #39 | 2018-10-15
+# 老司机 iOS 周报 #40 | 2018-10-22
 
 老司机 iOS 周报，只为你呈现有价值的信息。
 
@@ -6,98 +6,54 @@
 
 ## 新闻
 
-### [Swift in 2018](https://www.jetbrains.com/research/devecosystem-2018/swift-objc)
+### [New LSP language service supporting Swift and C-family languages for any editor and platform](https://forums.swift.org/t/new-lsp-language-service-supporting-swift-and-c-family-languages-for-any-editor-and-platform/17024)
 
-JetBrains 针对 Swift 编程生态做了一个调查。结果显示只使用 Swift 的开发者占比 54%，混编的占 16%。83% 的 Swift 开发者在使用 4.0 或者以上的 Swift 版本。
+这应该是过去一周 Swift 社区最大的新闻，Apple 将主导一个新的开源项目，来为其在 Xcode 生态中的 Swift 和 C family 的语言添加 LSP 的支持，这意味着之后在 VS Code 上写 Swift 也能享受自动完成，定义跳转等功能。目前来看，Swift 已经成为全域通用型程序设计语言，但目前对于非 Apple 生态下的 Swift 开发的工具体验并不友好，Apple 此举无疑对于 Swift 社区是重大福音。
 
-### [仅 23 天，iOS 12 安装率超过 50% ](https://9to5mac.com/2018/10/06/ios-12-now-installed-on-50-of-devices-outpacing-ios-11/)
+### [Photoshop for iPad hands-on: an exclusive look](https://www.theverge.com/2018/10/15/17969754/adobe-photoshop-apple-ipad-creative-cloud)
 
-iOS 12 推出仅 23 天装机量超过 50%，而 iOS 11 达到这个成绩用了超过一个月。相比 iOS 11 发布后的 bug 满天飞，iOS 12 的改进赢得了用户口碑。
+Adobe 在近期的 Max 大会上发布了 Photoshop iPad 版本的预览版，正式版将在 2019 年发布。The verge 进行了评测，结合月底苹果的发布会，随着全面屏 iPad Pro 的更新，可能会有一系列生产力 app 随之发布。
+
 
 ## 文章
 
-### 🐎 [质量监控 - 卡顿检测](https://juejin.im/post/5bb09795f265da0ac84946e0)
+### 🐕 [SwiftOldDriver 精选： Diff 算法在 iOS 中的应用(一)](https://xiaozhuanlan.com/topic/6921308745)
 
-卡顿检测是 APM 里体验是否流畅的重要标准，被大家熟知的卡顿检测方式通常是基于主线程是否执行任务过载来进行。这篇文章较为系统地分析了卡顿检测的各种手段及其实际效果和性能损耗，除了借助 Instruments 工具，在代码侧还有 FPS、Ping、Runloop、Stack Backtrace 和 msgSend observe 5 种手段。
+文章来自 [SwiftOldDriver 精选](https://xiaozhuanlan.com/olddriver-selection)，将是一个系列，本文是开篇：讲 Diff 算法的一些基本概念。
+> 在计算机领域中，Diff 是一个很重要的概念，被广泛的运用于各式各样的场景。比如说，React 利用 Diff 优化 Dom 刷新导致的性能问题；Git 借助 Diff 算法实现了版本之间的差异化对比；腾讯 Tinker 热修复借助 Diff 算法生成 patch 包等。
 
-### 🐎 [It’s wrappers all the way down](https://oleb.net/2018/lastindex-reversed/)
+### 🐎 [Xcode 10 Library Tips](https://useyourloaf.com/blog/xcode-10-library-tips/)
 
-"Swift 标准库目前的求值策略是：如果一个操作的惰性求值是无需消耗性能的话，那就应该让它成为一个惰性操作。如果惰性求值的实现反而会消耗性能的话，那应该就让它及早求值，如果它有一种等价的 lazy 实现的话，那就应该通过 .lazy 去实现。"
+相信不少人已经更新到了 Xcode 10。Xcode 10 的 UI 控件窗口从右下角挪到了右上角。默认的使用逻辑是点开后，拖拽一个控件到界面上控件窗口会自动消失。如果一个页面需要连续拖几个控件就会很痛苦。所以分享一个重要的 tip：**按住 option 建点击弹出控件窗口的按钮，窗口就会常驻**。
 
-基于这种求值策略，我们在对数组进行一些复杂的操作时，更 Swifty 的方式是考虑如何为这一种操作创建合适的 wrapper。这篇文章带着我们重新实现 `lastIndex(of:)` 函数，为这一种集合操作创建 `ReversedCollection2` 的抽象，并解释 `joined` / `reversed` 之类的集合操作的原理。
+### 🐎 [拍照聚焦和曝光，AVFoundation 简明教程](https://juejin.im/post/5bc2123ee51d450e6c75157d)
 
-### 🐕 [如何实现可以获取最小值的栈？](https://mp.weixin.qq.com/s/tLaRUCEgtQwoFdELZlcsZA)
+这是利用 `AVFoundation` 实现拍照、聚焦和曝光等功能后的一篇总结文章，包含代码和示例，对有这方面应用需求的朋友可以花点时间看看。
 
-这是前几周微博上和微信大家争相转发的一篇公众号文章。文章用漫画的形式讲了一道算法题目的解题过程、文中一步一步逐渐深入，逐渐优化，最后得出最优解。
+### 🐕 [Unleashing the power of asset catalogs and bundles on iOS](https://rambo.codes/ios/2018/10/03/unleashing-the-power-of-asset-catalogs-and-bundles-on-ios.html)
 
-其实在真正的面试过程中，情况也是一样的。面试官很多时候并不希望你能一次就给出最优解，反而是期待你能从最简单的暴力解法开始，一步一步优化出最优解。面试中很多同学一旦遇到了自己曾经准备过的题目，往往会选择直接写出最优解，殊不知很多时候反而会得到一个负面评价，原因是你曾经做过了这道题，但是却没有主动让面试官换一题新的，不够诚实。这种时候，跟着面试官的思路，从暴力解法开始一步一步优化，最后得出最优解，反而更能体现你的解决问题的能力。
+对于 iOS 开发者来说，`Bundles` 和 `Asset catalogs` 应该是再熟悉不过了。文章介绍了一些高级用法，特别是利用 Asset Catalogs 存储一些配置文件，可以给不同的设备配置不同的值，打开了另一个世界。文末还结合 `Bundles` 和 `Asset catalogs` 介绍了一个实际 App 中的使用场景。
 
-没读过这篇文章的同学不妨读读文章，来看看解题应该是个怎么样的思考过程。
+### 🐕 [Tricky UIViewController transition animations](https://medium.com/rosberryapps/tricky-uiviewcontroller-transition-animations-59131b540b33)
 
-### 🐕 [[译] 揭秘 iOS 布局](https://sq.163yun.com/blog/article/200743376636538880)
+目前有很多为初学者准备的简单过渡动画教程，但鲜有为高级开发者准备的。在这篇文章里，作者图文并茂地分享了他最近实现的几个复杂过渡动画，以及几个他在实现过渡动画时的小技巧。
 
-iOS 的布局系统是每个 iOS 工程师都需要具备的基础知识，我们可能每天都在跟诸如 setNeedsLayout()、updateConstraints() 之类的方法打交道，但是可能并没有形成一个非常系统的认识。本文作者详细讲解了每个方法的作用以及不同方法之间的联系，相信能带给大家一个相对全面的认识，加强对布局原理的理解。
+### 🐕 [揭秘Flutter Hot Reload（原理篇）](https://juejin.im/post/5bc80ef7f265da0a857aa924)
 
+本文介绍了 Flutter 的`热重载（HotReload）`的实现原理，如果有兴趣自行实现`热重载（HotReload）`特性的同学可以关注一下。
+* Flutter 热重载的关键代码位于`/flutter/packages/flutter_tools/lib/src/run_hot.dart`
+* 在需要重新加载时，扫描有修改的文件，通知 UI 线程重绘 View 树
+* 在 Flutter 中，因为 Dart 代码是工作在自己的 VM 下，所以 UI 层的 reload 是通过服务注册的方式来跟外界进行打交道的
 
-### 🐢 [iOS Memory Deep Dive](https://www.jianshu.com/p/dad9f27e412e)
+### 🐕 [Time​Interval, Date, and Date​Interval](https://nshipster.com/timeinterval-date-dateinterval/)
 
-这是一篇内容非常详实的文章，作者围绕着内存这个话题，从现代计算机操作系统的虚拟内存机制一步步讲到 iOS 的虚拟内存机制，最后给出了在实际开发中一些如何高性能运用内存的建议。
-
-### 🐕 [Access Control Management with Swift](https://medium.com/ios-os-x-development/access-control-management-with-swift-cc3c3d68cbc3)
-
-本文介绍了用户权限管理的抽象方式，构建了一个基于用户属性的访问控制框架（Attribute Based Access Control），利用了 swift 中 protocol 的强大功能，以策略（Policy = Role ShouldBeAbleTo Action when Condition）的形式，对需求进行建模。该框架可以以非常小的变更成本，增加新的策略来维护权限要求，最后产生的判断用户权限的 API 也非常优雅。
-
-### 🐢 [How to Write Clean Code](https://medium.com/quick-code/how-to-write-clean-code-bbcf35ac1aef)
-本文是一篇介绍 Code Review 工作流程的文章，从以下四个维度介绍了作者的经验
-1. Code Review 的必要性和最佳时间点
-2. 如果已经准备提交 Review ，注意代码规模（太多别人看不来，太少看不出端倪）
-3. 执行 Code Review
-4. Code Review 的例子
-总体而言，Code Review 应该是审查代码内容、代码逻辑和安全边界，如果可以的话连测试用例也一起进行 Review，对于代码风格类的东西应该借助 Checkstyle、TSLint、Baseline、Prettier 等工具完成，而 Review 的记录应该保存在一个平台上以供参考，可以使用 Reviewable、Gerrit、GitHub 等工具
-
-### 🐕 🚧 [On Learning to Code (for 2019)](https://medium.com/coderbyte/on-learning-to-code-for-2019-aa086284a218)
-
-通过[谷歌 learn to code 趋势](https://trends.google.com/trends/explore?date=all&geo=US&q=learn%20to%20code,learn%20coding)可以看出从 2012 年开始人们学习编码并成为职业人员的趋势开始有所增长。作者就自己从业 7 年的经验，给大家分享作者认为很重要的三点。
-1. 学习的初始编程语言应与您的目标保持一致
-2. 计算机科学≠软件工程
-3. 技术面试并不是完美的
-
-
-## 工具
-
-### [JSDebugger 一款iOS的动态调试器 ](https://github.com/SatanWoo/JSDebugger)
-
-一款可以动态在 iOS 中执行调试代码的工具，原理是利用 JavascriptCore 与强大的 iOS Runtime 还有很多其他的 dynamic call 方式来结合形成的一套可以动态调试 iOS app 的工具。工具内的代码堪称对 JSCore 还有 iOS Runtime 学习的样本，值得一看，值得一学
-
-### [Sizes](https://github.com/marcosgriselli/Sizes)
-
-Sizes 这款工具可以根据不同 iPhone/iPad 设备及尺寸规格、横竖屏、字体预览界面显示效果，省去同时打开很多模拟器并来回切换的麻烦，提高布局测试的效率。
+作者讲述了 Time​Interval、 Date、 Date​Interval 的历史由来。使用这些 API 的同时了解这些有趣的历史，不失为一个愉快的过程。
 
 ## 代码
 
-### [smoke-framework](https://github.com/amzn/smoke-framework?utm_source=gold_browser_extension)
+### [Panda - 基于 Swift 的 Autolayout 实现](https://github.com/nangege/Panda)
 
-SwiftNIO 的推出被视作 APPLE 终于肯“认真对待” server-side swift 的标志。目前各大 swift 服务端框架都纷纷接入了 SwiftNIO 的支持。简单的总结 SwiftNIO 就是：很强。
-
-smoke-framwork 是 Amazon 推出的 server-side swift 的框架，默认使用 SwiftNIO 来做网络层，并且支持 OpenAPI 这样的代码自动生成工具。Amazon 作为行业主要是云服务提供商，这个发布是极具指导意义的，代表 swift 真正被服务端市场所接纳、认可。虽然目前针对 smoke-framework 的评测还不多，但基本可以确定的是该框架会和 Amazon 的 AWS 生态有较好的融合，这对于绝大多数公司而言绝对是利好。
-
-还等什么呢，学就 vans 了。
-
-> 推荐人：[LeeCenY](https://github.com/LeeCenY)
-
-### [Logan](https://github.com/Meituan-Dianping/Logan)
-
-对于一个 App 来讲，日志的收集、上报、查询是非常重要的。而目前在各个公司中，对日志的处理大多并没有形成一套完整的体系，都是针对不同的日志类型，如crash、性能、打点等等进行单独的处理。近日，美团点评开源了移动端基础日志库 Logan ，Logan 是一个功能完善、无侵入的日志框架，解决了很多移动端日志方面的痛点，并且拥有较好的性能，可以很方便的接入。
-
-## 音视频
-
-### [NSSpain](https://vimeo.com/nsspain)
-
-一份来自西班牙 Cocoa 开发者的视频合集，最近一篇就来自 Mattt 大神，同时，作为英语听力材料也是很棒的说。
-
-### 🚧 [SwiftConf '18](https://www.youtube.com/playlist?list=PLgUjQUYKwG_hkD2ZcfAs7bTZwbEtAnNFs)
-
-Swift Conf 是欧洲技术爱好者组织的 Swift 大会，今年大会的主题演讲视频在大会完成之后立刻放了出来，里面包括一些今年比较火的主题，例如机器学习，ARKit，Swift ABI 稳定，Swift 服务端开发等，有兴趣的同学可以看一下。
+使用 Swift 重新实现 Cassowary 算法、不依赖 UIView 的 Autolayout 机制，使得 Layout 和渲染都可以在后台进行。抛去多线程的影响，算法本身的效率也是略高于 Apple 的实现，即使不用的话，也可以通过源码了解 Autolayout 内部的运作原理。
 
 ## 内推
 
