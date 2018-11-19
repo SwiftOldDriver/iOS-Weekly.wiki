@@ -1,200 +1,121 @@
-# 老司机 iOS 周报 #43 | 2018-11-12
+# 老司机 iOS 周报 #44 | 2018-11-19
 
 ![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png?raw=true)
 老司机 iOS 周报，只为你呈现有价值的信息。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
-## 小专栏
-
-### [From Swift To C++](https://xiaozhuanlan.com/topic/7216403859)
-
-来自微信团队的周报编辑芒果最新出炉的一篇文章。这篇文章按照编程范式（programming paradigm）来组织脉络，从一个客户端工程师的角度来品味和对比这 Swift 和 C++ 两门语言。如果你也在或者即将同时把 Swift 和 C++ 当做主流编程语言，那么这篇文章你绝对值得一看。
-
-## 新闻
-
-### [适用于触控问题的 iPhone X 显示屏模块更换计划](https://www.apple.com/cn/support/iphone-x-display-module-replacement-program/)
-
-号外！号外！继“降频门”事件引起的 218 元换电池服务后，苹果又出免费更换 iPhone X 显示屏服务了。只要你的 iPhone X 经过测试满足以下两个问题，则苹果会替你免费更换显示屏。
-
-- 显示屏或显示屏的一部分不响应或间歇响应触控操作。
-- 即使没有进行触控操作，显示屏也会作出反应。
-
-另外友情提醒，218 元换电池只剩最后一个半月了，还没换的小伙伴抓紧上，绝对能让你的老设备焕然一新！
-
 ## 文章
 
-### 🌟 🐕 [Language Server Protocol](https://nshipster.com/language-server-protocol/)
+### 🐢 [Implementing features with ReactiveFeedback](https://ilya.puchka.me/implementing-features-with-reactivefeedback/)
 
-前段时间 Apple Swift 团队在 Swift Forum 上宣布他们会对 Swift 和 C 系列语言（C/C++/ObjC）增加 LSP （Language Server Protocol）支持。这对于饱受 Xcode 折磨的开发者来说是个极大的利好，意味着在这之后可以有更多的第三方 IDE 支持。
+本文作者通过一个实例演示来介绍他们团队写的单向数据流应用框架 [ReactiveFeedback](https://github.com/Babylonpartners/ReactiveFeedback)。由于作者所在团队用的是 `ReactiveCocoa`，所以他们就基于 `ReactiveSwift` 自己实现了一套类似 `RxFeedback` 的框架。
 
-Matt 的这篇文章，解释了什么是 LSP，LSP 是怎么工作的，以及潜在的可能带来的好处。
+虽然是教程类的文章，而且还是写自家框架的，但是阅读本文还是会有三层收获：
+- To 普通开发，了解应用开发还能这么玩。如果大家对 `Redux`, `ReSwift`, `RxFeedback` 这些比较熟悉的话，文中介绍的框架结构和用法还是很好理解的。即使不熟悉，认真看也是能懂的，因为文章写得真是超级详细；
+- To 框架维护，理解他们做类似架构演进的思路。单向数据流应用框架的可维护、可预测以及可测试性等这些特点可以较好地解决一个复杂应用工程会面临的臃肿混乱难以管理的问题。文中也提到 `ReactiveFeedback` 没有设计全局的应用状态，但是每个功能模块与外部交互时都有明确的主入口，内部只有自己独立的状态，使用起来非常简单灵活和方便；
+- To 技术管理，通过技术手段来提高工程质量和效率是非常有意义的，特别是大家一起维护一套开发框架。能对应用架构和编程模式不断地进行探索，也是工程师文化的很好体现。经常做这类技术输出的团队肯定也是大部分人所向往的有技术氛围的团队。
 
-虽然 Swift 支持 LSP 的具体时间表到现在还没有放出来，但是受苦于 Xcode 的大伙们也算是有点盼头了。
+### 🐢 [Docker ❤️ Swift & Vapor](https://theswiftdev.com/2018/11/15/docker-loves-swift-and-vapor/)
 
-### 🌟 🐎 Tricks & treats to make UI testing less terrifying
-[part1](https://blog.novoda.com/ui-testing-part-1/)、[part2](https://blog.novoda.com/ui-testing-part-2/)、[part3](https://blog.novoda.com/ui-testing-part-3/)
+Docker 作为近几年来服务端最重要的技术创新之一，解决了无数配置与运维的噩梦。而另一边，Server-side Swift 的蓬勃发展，似乎和 Docker 拥抱已经是一个必然。本文既是一篇非常棒的 docker 入门文章，用很简洁的篇幅讲了 docker 是什么，能做什么，并且给出了相应的学习路径，同时，也是一篇介绍如何使用 docker 技术来提升 Server-side Swift 的开发与配置效率的文章。作者生动的介绍了如何制作 Swift 的 docker image，如何实时修改 docker image 中的代码，最后还提出基于 docker compose 来实现基于 Vapor 的微服务架构，非常酷！ 推荐大家阅读。
 
-自动化测试，尤其是 UI 的自动化测试，对于国内大部分的开发者应该都是“只闻其声未见其人”的感觉，知道有这么个事儿，但基本都没怎么实践过。这一系列文章系统性的讨论了 UI 自动化测试的最佳实践。从如何标记 UI 元素到如何访问，最后在第三部分还探讨了一种编写 UI 测试的“设计模式”，名叫 PageObject 的编程模型，来提升 UI 测试代码的可维护性。
 
-### 🐎 [Stephen King's Advice To Software Developers](https://www.mokacoding.com/blog/stephen-king-advice-to-software-developers/)
+### 🚧 🐕 [Assertions in Production](https://medium.com/device-blogs/assertions-in-production-e587fef5bfbc)
 
-斯蒂芬·金，《肖申克的救赎》的作者。他曾在《On Writing》一书说，讲述了他的写作经验。学习技巧基本相通，因此本文作者将斯蒂芬·金的经验融合到软件开发实例中。
-1. 多输入，多输出
-    - 多输入：多看源码，`CodeReview`，博客，书籍，如无从做起，可多关注**老司机周报**。
-    - 多输出：对于想掌握的技巧，多进行刻意练习。
-2. 避免分心
-    - 规划时间，**固定**的时间做**固定**的事情，效率更高。
-    - 寻找**专门的空间**和可以集中精神的 **2 个小时**。
-3. 闭门，开门
-    - 专注开发完成后（闭门），接受 `CodeReview` 或者开源，吸纳更多的意见进行优化（开门）。
-4. 杀掉你的所爱
-    - 每次优化，果断删掉你自豪但无用的代码，炫技不如贴合业务。
-5. 花时间
-    - 没有捷径，务必**坚持**（但是要注意**学习技巧**）。
+作者围绕断言的使用展开了以下探讨：
 
-### 🚧 🐕 [How to remove duplication from Swift tests with helper functions](https://www.mokacoding.com/blog/how-to-remove-duplication-from-swift-tests-with-helper-functions/)
+- 如何上报断言（Assertion）？
 
-对于 XCTest 的单元测试来说，提取重复代码对于开发者而言并不友好，可能会出现如下几种问题：
+    首先作者分享了将断言上报的代码片段。作者认为相较于 Property Testing（性质测试），断言等于真正的用户产生的 Property Testing，更加随机、多样和不可预测，而且不需要写任何测试用例。
 
- 1. 执行过程中，Xcode 的断言函数停止在了提取函数内部。
- 2. 多个单元测试同时报错时，需要展开错误信息才能了解到具体信息。
+- 何时加断言？
 
-为了解决如上几个问题，作者巧妙的运用了 Swift 中 `XCAssert` 函数的另外两个入参 `file` 和 `line`，来传递辅助函数调用时的文件和行号，这样 Xcode 就能够帮助你将错误信息正确提示到辅助函数调用的地方。
+    作者一般的规则是，在没有 `else` 的情况下，应该加断言。以下情况下也会加断言：确保方法传参正确的时候；从字典里用已知的 key 取值的时候（如 `NSNotification``userInfo`）；确保必须在主线程进行的操作当前是否在主线程的时候；打开关键的数据库或者文件失败的时候。
 
-### 🐕 [Keeping your code clean](https://www.netguru.co/codestories/keeping-your-code-clean)
+- 对于线上的产品，是否应该让断言处 Crash?
 
-写得一手好字，对于普通人来讲是一个很好的加分项，而是否写得一手简洁漂亮的代码则对于我们开发者来说更为重要。招聘单位往往对应聘人的代码风格都会有一定要求。本文分享了如何写得一手好代码的几个小技巧，很值得大家关注，并在平常开发中重视起来。
+    作者认为没有必要。断言可以当做错误上报，但不应该造成闪退。
 
-- LOC（Lines Of Code）：代码应该足够精简，函数是最小的执行单元，避免冗长的代码集中在一个函数实现上。
-- 正确的缩进：不管你是 “Tab” 党还是 “空格” 党，合适的缩进能让你的代码排版更加整齐，让人读起来更加舒适。
-- 标准的命名：虽然命名一直是程序员的难题，但我们仍然需要能够很好的名字来提高我们代码可读性。
-- 变量和函数的声明：在合适的地方做声明，按照功能进行分组。
-- 代码风格：每个团队都应该有一套代码规范，来统一团队成员的代码风格。
+### 🐕 [Avoiding race conditions in Swift](https://www.swiftbysundell.com/posts/avoiding-race-conditions-in-swift)
 
-另外，该作者还在最后为我们推荐了几个 Lint 的工具，可以帮助我们自动化代码规范审核，如 **SonarQube**、**Tailor** 以及 **SwiftLint**。
+Race condition, 即竞争条件。我们都知道，当多个线程同时访问相同的资源，就可能会出现意想不到的问题。对此，线程安全一直是开发中需要额外关注的一个问题。本文讲了在 Swift 中，race condition 可能存在的场景，以及在平时的编码中，如何尽可能避免这种问题。
 
-### 🐕 [String’s ABI and UTF-8](https://forums.swift.org/t/string-s-abi-and-utf-8/17676)
+### 🐕 [What's .self, .Type and .Protocol? Understanding Swift Metatypes](https://swiftrocks.com/whats-type-and-self-swift-metatypes.html)
 
-近日，Michael Ilseman 在 Swift 社区论坛发文 `String’s ABI and UTF-8` 表示 String ABI 相关改动已提交到 master 分支。具体来说，这是底层实现的一次显著改动(这些改动在 API 层面无任何影响)，其中最主要的一点就是原生 Swift 字符串会统一使用 UTF-8 进行存储（在内存里），而之前是根据内容选择 ASCII 或者 UTF-16 进行存储。
+`Swift Metatypes`，可能每天都在用，却很难解释清楚到底是什么东西，Apple 文档对此描述也比较晦涩，只说 `type of a type`。
 
-文章还特地提到：传统意义上中文字符串是 UTF-8 性能最差的场景（需对多个 UTF-8 编码进行重排合并得到 Unicode 码位），得益于现代 CPU 的改进，这些已不再是问题。
+文章从最简单的 `String` 开始，讲 `String.Type`、`string.self` 之间的关系，串起 `.Type` `.self` `type(of:)` `Protocol`，最后还介绍了一些 `Metatypes` 使用场景。
 
-### 🐢 [Result\<T\> 还是 Result\<T, E: Error\>](https://onevcat.com/2018/10/swift-result-error/)
+### 🐕 [用 Swift 解读 React/React Native: Part 1 - React Element & React Component](https://tech.glowing.com/cn/react-native-explained-in-swift-part-1-element-and-component/)
 
-API 的错误处理一直是 Cocoa 做的不好的一部分。到了 Swift 时代，我们有了更好用的 enum，可以帮助我们统一 Data 与 Error 的封装。如果你常用 Alamofire，一定对它的 `Result<T>` 非常熟悉，对于错误，它仅要求满足 `Swift.Error`。但是很多时候处理这个空协议依旧不是最方便。于是又有人提出了 `Result<T, E: Error>` 来指定错误类型，大部分情况下你会在这里定义一个 enum 来穷举所有可能的错误（注意这里的错误是 `Error` 而非 `Swift.Error`）。喵神在文中详细对比了这两种方式的利弊。
+本文系列文章第一部分，作者希望将 `React/ReactNative` 中的主要编程思想，应用在 `Swift` 中，以此提高提升开发效率和代码质量。作者认为 `React` 的核心概念为，将数据转化成视图描述数据，也就是 `Data` 到 `React Element` 的过程。在这个过程中，无形中引入了单向数据流，提升了代码的规范性和开发效率。文中介绍了如何用 `Swift` 实现 `Componet, Element, Node` 这几个关键部分。
 
-当然，官方不可能对这一不足置之不理，相关的提案 [SE-0235: Add Result to the Standard Library](https://github.com/apple/swift-evolution/blob/master/proposals/0235-add-result.md) 本周已经在讨论中，相信结果很快就会出来，让我们拭目以待。
+### 🐢 [Mirror / Custom​Reflectable / Custom​Leaf​Reflectable](https://nshipster.com/mirror/)
 
-### 🐢  [KVC/KVO 总结](https://juejin.im/post/5be25b256fb9a04a0279d217)
+相对于 `Objective-C` 来说，Swift 没有 `Runtime` 不能实现类似 `swizzing` 功能。但得益于 `Mirror` 的`反射`功能，我们可以得到对象信息的只读访问，`Playground` 就是 `Mirror` 的一个主要场景。文章介绍了 `Mirror` 及相关的 `Custom​Reflectable` `Custom​Leaf​Reflectable` 两个 `protocol`  使用细节。
 
-对 KVC / KVO 做了到位的总结和代码示例。相信对想要详细了解或使用 KVC / KVO 的同学会有所帮助。
+### 🐕 [分析实现-倒计时设计](http://sindrilin.com/2018/01/06/count_down_design.html)
 
-KVC
-- Key-Value Coding基本原则
-- 访问对象属性
-- 访问集合属性
-- 访问者搜索模式
+倒计时器是一个日常开发中很常见的需求，通过 `NSTimer`、`GCD` 或者 `CADisplayLink` 都可以轻易实现。本文作者在看到一个基于 `NSOperation` 的全局计时器方案后，引发了如何完成一个更高效、接口设计更合理的倒计时器轮子的思考。从选择存储结构出发，到最后的逻辑封装，作者一步步完成了自己的倒计时器。
 
-KVO
-- 注册KVO
-- 兼容KVO
-- 注册从属keys
-- Key-Value Observing 的实现细节
+虽然是一个很小的需求，但却很考验开发人员的编码能力，希望各位读者都能够从作者这种软件设计思维中有所得。
 
-### 🐢 [Category 特性在 iOS 组件化中的应用与管控](https://mp.weixin.qq.com/s/5ucpVa6ku4b9_pfMP9CqlQ)
+### 🐕 [在 Flutter 中嵌入 Native 组件的正确姿势是...](https://www.jianshu.com/p/82bb88d1ffe5)
 
-关于组件化，在业界的文章和讨论已经很多了。但组件化其实是一个比较大的工程化问题，对于想要使用和已经采用组件化进行开发的团队来说，对于实施组件化的很多细节，其实很多文章并没有说的很清晰。本文主要围绕组件分层通信解耦的机制，先后列举了常见的几种方案对比，以及美团所采用的方案：Category+NSInvocation 和 CategoryCoverOrigin。对于这两个相对陌生一些的方案，文中也有一定的介绍，并且写了实际运用的代码，对此有兴趣的同学推荐可以认真看一下本文。最后，Category 的使用笔者一向认为需要比较慎重，否则往往会带来更坏的效果，至于采用哪种方案，就看大家自己的抉择了。这里并没有打太极的意思，而是对于组件分层通信，怎么做、是否要做到如此，以及各种方案所带来的代码量的增加和后期的维护成本是否值得，不同的团队也会有不同的见解。
-    
-### 🐕 [Void](https://nshipster.com/void/)
+闲鱼团队的新文章，他们算是最早用上 Flutter 重写自己 App 的大厂团队，趟过的坑一定不会少，也值得其他人学习经验。
 
-NSHipster 介绍了很多和 Nothingness 相关的内容。这篇文章主要介绍的是 Swift 中的 Void。文章内容依旧是 Mattt 大神的写作三部曲：
+Flutter 最近也在各个国内大厂掀起了应用浪潮，如果有打算应用 Flutter 或者是已经在尝试应用 Flutter 的同学们，不妨考虑先读一读闲鱼团队的系列文章，可以让你少踩很多坑。本文就介绍了闲鱼团队在项目中嵌入 Native 代码的做法和背后的源码中的原理，虽然 iOS 中还暂时没有出现和 AndroidView 对应的控件，但是相信之后一定会有对应的控件跟上。目前在 Android 端有需求的同学们不妨先学习参考。
 
-- Void 在标准库中的运用
-  
-    描述了 Swift 标准库在设计 ExpressibleByNilLiteral 的时候，如何巧妙的运用 Void 避免了和默认 init 冲突的情况。
+### 🐕 [Custom​Playground​Display​Convertible](https://nshipster.com/customplaygrounddisplayconvertible/)
 
-- Void 一些被忽略的细节
+本文介绍了我们熟悉的 `Playground`，它通过 `PlaygroundLogger` 框架来实现实时反馈。文章前半部分花了大篇幅介绍这个框架支持展现的类型和 `Custom​Playground​Display​Convertible` 协议的用法。文章后半部分则从 `Playground` 自身的特殊性展开，总结了 `Custom​Playground​Display​Convertible` 跟 `CustomStringConvertible`、`CustomDebugStringConvertible` 以及 `Debug Quick Look` 之间的关系。读完全文，不仅能让我们知道了 `Custom​Playground​Display​Convertible` 怎么用的，而且也清楚了它的具体使用场景。
 
-    比如 Void 是一个 non-nominal 类型，如何在无法拓展的情况下如何相互比较、一些自相矛盾的写法等
-    
-- Void 实际开发中的秒用
+### 🐕 [Debugging a subtle Swift bug that will make you facepalm](https://www.jessesquires.com/blog/debugging-subtle-swift-bug-facepalm/)
 
-    以网络请求为例，在使用 Void 的情况下，巧妙的把 `completion(.success(()))` 改成了 `completion(.success)`
+Jesse Squires 在修复一个 UI 测试的崩溃时，发现是因为 json 序列化时使用了 `[String: Any]` 作为容器，赋值时少写了一对括号导致的问题：
 
-### 🐎 [Swift Tip: Lightweight Observation](https://www.objc.io/blog/2018/11/06/lightweight-observation/)
+```swift
+func toDictionary() -> [String: Any] {
+    var dict: [String: Any] = [:]
 
-对于静态视图结构和动态数据，我们可以使用内建的 `didSet` 属性观察器来观察数据的变更，并对应更新视图。这项技术的优势就在于简单性：不需要引入响应式框架、KVO 或其他东西。这篇文章用一个实际的例子演示了具体的做法。
+    // code setting other keys and values...
 
-### 🐕 [Swift 5 and ABI stability](https://theswiftdev.com/2018/11/06/swift-5-and-abi-stability/)
+    dict[JSONKeys.dateClosed] = self.dateClosed?.toMongoDate
 
-Swift 5 的分支最近已经准备要合并到主干了，这一次合并意味着 ABI 在 Release 之前不会有大改动，并且在未来版本保持 ABI 的向后兼容性。
+    return dict
+}
 
-所以最近在 Swift 论坛上也能看到核心团队加快节奏在调整精简标准库的 API，包括加入 [Contiguous Collection Protocols](https://forums.swift.org/t/contiguous-collection-protocols/17875) 确立数组内存布局以便优化排序等操作，去除掉 [Sequence.SubSequence](https://forums.swift.org/t/se-0234-removing-sequence-subsequence/17750) 以便提升数组切片效率等等。
+extension Date {
+    func toMongoDate() -> [String: Any] {
+        // return date in expected mongo date format
+    }
+}
+```
 
-如果你还不了解 ABI 相关的内容，那么可以看看这篇文章，了解一下 ABI 稳定对我们日常开发的影响。
+这段代码是 Codable 之前就存在的，从这方面也印证了 Codable 的好处。
 
-### 🐢 [【译】给 iOS 开发者介绍 Flutter](http://ie8384.com/blog/index.php/archives/1603/)
 
-本文是 Flutter for iOS 官方指南的翻译。iOS 知识和技能对 Flutter 开发非常有价值，如果你已经有 iOS 开发经验，可以通过这篇文章，用自己已有的 iOS 知识去使用 Flutter 构建应用。
+### 🐕 [支付宝客户端架构解析：iOS 客户端启动性能优化初探](https://mp.weixin.qq.com/s/ewYBMdqrjVJUthRxkFW_3g)
 
-文章主要介绍 UIView、UIViewController 等 iOS 常见知识在 Flutter 中怎样使用。共包含 12 个章节：View、页面导航、线程和异步、工程结构/本地化/依赖和资源、ViewController、布局、手势检测和 Touch 事件处理、主题和文字、表单输入、与硬件交互/第三方服务和平台、数据库和本地存储、通知。
+支付宝 mPaaS 团队又向大家带来了一篇启动性能优化的实践，本片文章主要从另一个角度探索启动性能优化，利用苹果的 Background Fetch 让 App 在后台的时候就能处理一些预加载任务，来解决真正启动性能中比较耗时的图片加载问题。我们也可以借此了解一下 iOS 的这种 Background Fetch 伪后台的作用机制
 
-作为给 iOS 开发者的入门 Flutter 的文章，本文内容全面，也可以作为开发手册来查阅。另外，作者还翻译了 [给 Android 开发者介绍 Flutter](http://ie8384.com/blog/index.php/archives/1602/)，有兴趣可以阅读。
-
-## 设计
-
-### [Photopea: advanced image editor](https://www.photopea.com)
-
-Photopea 是一款免费的在线 Photoshop（替代品），拥有和 PS 几乎相同的界面和快捷键，并且支持多语言，已经有超过 150 万独立访客。
 
 ## 工具
 
-### [手机上的抓包神器 Stream](https://itunes.apple.com/cn/app/stream/id1312141691?mt=8&ct=appshare-cn)
+### [Commander](https://github.com/devedbox/Commander)
 
-配置简单，不需要改代理等繁琐操作，即可
+`Commander` 简单而言，就是你通过 `Decodable & Decoder` 协议的规则书写 `struct` 来描述 `cli` 参数的输入，该库会进行解析检查，并且提供对应的描述帮助信息，也提供自动补全的机制。
 
-1. 抓取手机上的 HTTP & HTTPS 请求和响应，方便开发和测试人员快速定位线上问题。
+### [Code Friend](https://qvcodefriend.github.io)
 
-2. 重放和构建请求，高效调试服务端接口。
-
-3. 支持在 iOS 上实现配置 Hosts 的效果，方便产品和测试切换线上和测试环境。
-
-4. 集成一些常用工具，如 URL Decode/Encode，md5，base64，时间戳转化等。
-
-### [另一款轻量级的 UI 实时调试工具 - Sherlock](https://sherlock.inspiredcode.io/)
-
-这是除 Reveal 外又一款支持实时调试 UI 的工具，相比于 Reveal，Sherlock 虽然没有 Reveal 那么强大的功能，但它更加轻量级，且无需任何配置，打开模拟器和 Sherlock 就可以直接使用。此外，它还支持调整屏幕大小以测试你的 UI 在各类屏幕上的展示效果，不需要你去启动各种模拟器。目前 Sherlock 正处于 Beta 测试中，暂时只支持 iPhone 模拟器。
-
-### [SmartBaby](https://itunes.apple.com/us/app/smartbaby/id1438971945?mt=12)
-
-SmartBaby 是一款提高 Swift 开发者效率的工具。它能从 JSON 推断出 Codable 模型，且具有好用的自定义功能。创建的模型可按照 Project 分组，并使用 CloudKit 存储在 iCloud 的私有数据库中。
-
-> 由 SmartBaby 开发者 [@nixzhu](https://github.com/nixzhu) 自荐
-
-## 代码
-
-### [AloeStackView](https://github.com/airbnb/AloeStackView)
-
-AloeStackView 是一个类似垂直 UITableView 的类。它着重于让 UI 的实现变得非常的快速、简单和直接。不过为了实现更简单、更安全的API，它放弃了 UITababieView 的一些特性，如视图循环。
-
-特性
-- 允许您保持对视图的强引用并动态更改其属性，而自动布局让 UI 实时更新。
-- 允许视图动态添加、删除、隐藏和显示，并提供可选动画。
-- 包括对视图间可定制分隔符的内置支持。
-- 提供可扩展的 API ，允许添加专用功能而无需修改 AloeStackView 本身。
-- 在高流量的 iOS 应用程序中广泛使用和审查。
-- 小的、易于理解的代码库（在500行代码之下）没有外部依赖性，调试轻松。
+自 Xcode 8 开始，苹果提供了 `XcodeKit` 用于开发 Xcode Extensions，但是开发者们似乎并不买账。Code Friend 通过 `JavaScriptCore` 封装了 `XcodeKit` 的原生方法，并提供了使用 JavaScript 接口来快捷地开发 Xcode 插件。你可以直接在 Mac App Store 中找到它，但是还是建议你先读一读[这篇文章](https://mp.weixin.qq.com/s/oQJXtZYcO4u6m4SCHZUT_w)。
 
 ## 音视频
 
-### [LEARN TALKS AWESOME CONFERENCE AND MEETUP TALK](https://learntalks.com/)
+### ["Promises everywhere", with special guest Max Howell](https://www.swiftbysundell.com/podcast/36)
 
-顾名思义，learntalks 是一个学习如何 talk 的网站，面向技术人员。网站收录了技术领域时下热门的技术大会的演讲视频，其语言涵盖了 Swift，Kotlin, Javascript 等，颇有一种足不出户就能阅遍天下大会的感觉，学技术和学 talk 同时进行。推荐关注。
-
-### [Flutter 免费视频教程第一季：开发环境搭建](https://juejin.im/post/5be3d54cf265da611d6624d3)
-
-手把手带你配置 Flutter 开发环境的视频教程，除视频外作者还编写了非常详尽的文字教程，对正在入坑 Flutter 的小伙伴可以看看。
+15 年的时候，有位牛人，曾经在 Twitter 上吐槽自己去 Google 面试被拒经历。Google 说 90% 的工程师使用他写的软件，但是因为他不能在白板上翻转二叉树，so fuck off...这个事情相信很多人都听过，而这个人，正是大名鼎鼎的包管理软件 HomeBrew 的作者  Max Howell 。就在近期，Sundell 邀请了他作为嘉宾，在这期播客里讨论了包管理器的设计、异步编程、面试流程以及 Swift Package Manager 是如何诞生的。
 
 ## 内推
 
@@ -208,7 +129,7 @@ AloeStackView 是一个类似垂直 UITableView 的类。它着重于让 UI 的�
 
 - [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
 
-- [北京字节跳动 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@gmail.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
+- [北京字节跳动 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@gmail.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解我所在项目组信息。
 
 - [北京百度教育事业部招 iOS 开发](https://www.baidu.com/s?wd=百度)：百度教育事业部，地点：北京西二旗。部门下面有百度阅读，百度文库，百度爱听等 App 产品。团队技术氛围浓厚，有兴趣的同学欢迎将简历发送到我的邮箱：lizelei@baidu.com。
 
