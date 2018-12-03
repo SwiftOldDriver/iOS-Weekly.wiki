@@ -1,126 +1,130 @@
-# 老司机 iOS 周报 #45 | 2018-11-26
+# 老司机 iOS 周报 #46 | 2018-12-03
 
 ![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png?raw=true)
 老司机 iOS 周报，只为你呈现有价值的信息。
 
 你也可以为这个项目出一份力，如果发现有价值的信息、文章、工具等可以到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 里提给我们，我们会尽快处理。记得写上推荐的理由哦。有建议和意见也欢迎到 [Issues](https://github.com/SwiftOldDriver/iOS-Weekly/issues) 提出。
 
-## 小专栏
+## 新闻
 
-[Swift 开源项目精选导图](https://xiaozhuanlan.com/topic/5271086934)
+### [Apple 举办编程一小时活动](https://www.apple.com/cn/today/collection/hourofcode/)
 
-这份文档主要基于微博 [@SwiftLanguage](https://weibo.com/swiftlanguage) 跟踪过活跃于 Swift 语言领域的那些 GitHub 开源项目，顺便也是对于过去几年关注的内容进行一次系统化梳理。尝试整理出一份相对结构化且精练的 Swift 开源项目参考知识库，它将主要以思维导图形式呈现。
+在 12 月 1 日至 14 日期间，Apple 将在全国的 Apple Store 零售店举办「编程一小时」活动，现在已开放报名。你将有机会从编程基础知识入手，用 Swift 语言写代码，为机器人编程。也许这一小时的课程，将开启你对编程一生的热爱。
+
+### [App Store Connect Holiday Schedule](https://developer.apple.com/news/?id=11272018)
+
+因圣诞假期，App Store 将在 12 月 23 日至 27 日停止应用审核。
 
 ## 文章
 
-### 🌟 🐢 [Hades：移动端静态分析框架](https://tech.meituan.com/hades.html)
+### 🐕 [Animations are assets: using Core Animation archives on iOS](https://rambo.codes/ios/2018/11/11/animations-are-assets.html)
 
-本文介绍了大众点评基于 Objective-C 的代码静态分析工具 Hades 的研发经验，重点解决了以下痛点：
-- 开发成本高，收益有限，研发参与积极性不够。
-- 针对局部代码分析，跨编译单元以及全局性分析较难。
-- 增量分析困难，CI 静态检查效率低下。
-- 工具性较强，大部分只作代码规范检查，应用范畴局限。
-- 接入和维护成本高，难以平台化。
+作者在逆向过程中发现了 `Animations` 也可以作为资源归档，并且在2016年的时候已经上线了一款使用该技术的 APP。
+简单而言，就是将 `Core Animation` 添加完动画效果的 `layer` 利用 `NSKeyedArchiver/NSKeyedUnarchiver` 进行归档，然后在 APP 需要动画的时候进行加载，文中附有 `Demo`。
 
-Hades 相对于市面上已有的工具，在研发端解决了代码检查规则维护困难的问题，在 CI 端解决了性能问题，因为针对每次检查都可以持久化 Model 对象，在扩展性上还有很大的想像空间，大众点评团队为我们提供了很好的代码静态分析工具研发思路。目前 Hades 还是闭源阶段，将来有可能转为开源。
+- 使用 [Kite软件](https://kiteapp.co/) 进行方便动画的制作，并且导出 `CAAR` 文件（也可以自行代码 `archiver` 后导出）。
+- 因为导出的文件是一个 `CoreAnimation layer tree`，你可以实现颜色改变，形变等 `CoreAnimation layer` 的动画效果。
+- `CAAR` 文件独立，意味着你可以放在 `Asset Catalog`， `Bundle`，甚至服务器下发。
+- 不需要依赖另外的第三方动画框架。
 
-P.S. 目前iOS平台上的代码静态分析工具一览表
-[SwiftLint](https://github.com/realm/SwiftLint)
-[Appscreener](https://appscreener.us/)
-[Checkmarx](https://www.checkmarx.com/technology/supported-coding-languages/)
-[Fortify](https://github.com/mre/awesome-static-analysis)
-[Infer](https://github.com/facebook/infer)
-[oclint](https://github.com/oclint/oclint)
-[Veracode](http://www.veracode.com/products/static-analysis-sast/static-code-analysis)
+延展阅读：
 
-### 🐕 [Swift Development with Visual Studio Code](https://nshipster.com/vscode/)
+- [Kite Compositor：原型设计新玩具](https://zhuanlan.zhihu.com/p/25673691)
 
-Swift 在早些时候宣布将支持 LSP（Language Server Protocol），整个社区都沸腾了。人们涌上街头，奔走相告，一遍遍的确认着：我们可以摆脱 Xcode 了吗？VSCode 作为 LSP 支持的先驱者与佼佼者，目前基本已经是行业排行第一的通用型代码编辑器。
+### 🐢 [iOS 12 Password Tools: Improving User Security and Experience](https://www.raywenderlich.com/7162-ios-12-password-tools-improving-user-security-and-experience)
 
-本篇文章由 mattt 大神出品，详细介绍了怎么在 VSCode 中配置 Swift 的开发环境。目前虽然 Swift 的 LSP 支持还处于 early stage，但已经可以支持最常用的自动完成、快速帮助以及跳转定义等功能。并且基于 VScode 强大的插件生态，还有 SwiftLint 这样的插件可以来提升代码的风格优化。不得不说，人们对于 Swift，尤其是非 Apple 生态下的 Swift 开发体验跨越式升级，已经发生。
-
-
-### 🚧 🐢 [Xcode and LLDB Advanced Debugging Tutorial](https://medium.com/@fadiderias/xcode-and-lldb-advanced-debugging-tutorial-part-1-31919aa149e0)
-
-作者准备了一个简易项目，演示了如何利用 Xcode 和 LLDB 进行高级调试。
-
-- [第一部分](https://medium.com/@fadiderias/xcode-and-lldb-advanced-debugging-tutorial-part-1-31919aa149e0) 在断点处添加调试命令，注入一行新代码进行调试。
-
-- [第二部分](https://medium.com/@fadiderias/xcode-and-lldb-advanced-debugging-tutorial-part-2-8bfeae4cdfdb) 通过给属性添加观察点，当其变化的时候，会中断程序，观察到属性变化的前后值，及可以进行堆栈追踪。
-
-- [第三部分](https://medium.com/@fadiderias/xcode-and-lldb-advanced-debugging-tutorial-part-3-8238aca63e7c) 在断点中，通过调试命令新增新的断点，使断点在某些场景下才开始执行，更高效的追踪问题。
-
-### 🚧 🐢 [A taste of MVVM and Reactive paradigm](https://medium.com/flawless-app-stories/a-taste-of-mvvm-and-reactive-paradigm-5288a819cca1)
-
-本文通过一些简单的类讲述了什么是 MVC 和 MVVM，以及如何进一步研究 Rx。您可以自由地创建自己的架构，但无论您做什么，一致性都是关键，不要让别人看的时候感到困惑或惊讶。
-
-所有设计模式的简单原则可总结为:
-
-- 确定应用程序的各个方面的变化，并将它们与保持不变的方面分开
-- 编程到接口，而不是实现
-- 组合好过继承
-
-希望本文对正在为架构选型而头疼的朋友有所帮助。
-
-### 🐕 [实用的可选项（Optional）扩展](https://swift.gg/2018/11/19/useful-optional-extensions/)
-
-`Option` 是 `Swift` 最基础的内容，它迫使开发者们处理好一些临界情况，使得程序更加健壮。标准库中 `Option` 的 API 非常少，编码过程中通常需要配合 `if let` `guard let` 一起使用，这容易造成多分支。作者参考了 `Rust` `Scala` 等语言的实现，给出了一些 `Option` 扩展，或许你可以用于自己的项目中。
-
-### 🚧 🐕 [Stubbing in pair with Swift compiler](https://medium.com/@londeix/stubbing-in-pair-with-swift-compiler-c951770a295b)
-
-Unit tests 中 stubbing 是一个很常见的做法，现在也有很多成熟的框架。而本文却从另外一个角度来做： 利用 Swift 的语言特性来做另类的轻量级的 Stubbing。
-这种做法的应用面虽然比较有限，但是不妨可以了解一下作为参考。
-
-### 🐕 [关于 performSelector:afterDelay: 的一个坑及思考](https://juejin.im/post/5bee9218e51d4520b7711fc8)
-
-本文通过对于 `performSelector:afterDelay:` 函数进行了研究，总结了以下三点内容：
-
-1. 在一个没有开启 `RunLoop` 的子线程中调用 `performSelector:afterDelay:` 函数，最终是不会被执行的
-2. 看似相近的 API，可能不是同一个模块提供的，其实现方式也不尽相同
-    - `performSelector:` 来自于 `NSObject.h`，其是有 id 类型的返回值，并不依赖于子线程的 `RunLoop` 开启状态
-    - `performSelector:withObject:afterDelay:` 来自于 `NSRunloop.h`，其并没有返回值，依赖子线程的 `RunLoop` 开启状态
-    - `performSelectorOnMainThread:withObject:waitUntilDone:` 来自于 `NSThread.h`，其并没有返回值，依赖主线程的 `RunLoop` 开启状态
-3. `performSelector:` 中函数定义在其他地方就会引起编译警告，如果函数没有返回值可以使用 `performSelectorOnMainThread:` 或者 `performSelector:withObject:afterDelay:` 来避免编译警告
-
-### 🐕 [函数式编程 - 有趣的 Monoid（单位半群）](https://www.jianshu.com/p/f935e54faad3)
-
-本文介绍了在函数式编程中比较核心的一个概念 Monoid（单位半群）。从半群到单位半群，从数学定义到 Swift 的展开实现，以引导教学的方式带领读者一步步深入了解 Monoid，极易消化理解。后半部分介绍了几个有趣实用的 Monoid 类的数据结构，且都有递进式的概念讲解及 Swift 实现。
-
-另外，本文是近两年来作者关于[函数式编程系列](https://www.jianshu.com/c/884e7fb9b8ec)文章中的最新一篇。本系列文章同样都是采取引导递进式的行文风格，作者从 Haskell 这种标准化的、通用纯函数式的编程语言中汲取灵感，将诸多函数式编程的核心概念改造为 Swift 实现，让我们从新的角度去认识 Swift 以及 与 Swift 相关的函数式编程思想，Swift 或 函数式编程爱好者不容错过。
-
-### 🐎 [Unit testing retain cycles](https://paul-samuels.com/blog/2018/11/20/unit-testing-retain-cycles/)
-
-循环引用问题会造成内存泄露，轻则影响应用性能，重则导致应用闪退，非常影响用户体验。同时它也是不太容易被发现的。所以在开发测试过程中，增加对循环引用的检测很有必要。
-
-本文就介绍了如何在单元测试中检查循环引用。思路很简洁，通过建立弱引用去检测。这样我们就能保证代码库本身没有问题，正如文末所说的 “get a level of comfort”。除了检测方式，作者所表现出的这种为代码负责任的态度也是值得我们学习的。
-
-### 🐕 [Self-sizing Table View Cells](https://www.raywenderlich.com/8549-self-sizing-table-view-cells)
-
-这是一个关于 tableview cell 的布局教程，该本教程中，您将学习如何启用自动调整大小的 cell ，以及如何使它们按需调整大小并支持动态类型。该教程通过 storyboard 加代码的教程形式，一步步完成一个大家常见的 tableview 需求，并附上了项目 demo 。
+在本教程中，您将使用这些 iOS 12 安全工具，使您的用户能够：
+- 在您的网站和您的应用之间共享和同步密码。
+- 保存并更新iOS密码。
+- 自动生成安全密码。
+- 访问通过短信发送的验证安全代码，无需离开应用。
 
 ### 🐕 [Extending optionals in Swift](https://www.swiftbysundell.com/posts/extending-optionals-in-swift)
 
-Swift 里的 Optional 虽然帮助我们保证了内存安全访问，但在很多情况下都需要我们解包后再进行操作，让代码显得比较啰嗦而且不连贯。
+Swift 中的可选值实际是定义了一个 `Optional<Wrapped>` 枚举，所以我们可以通过扩展枚举，让我们以一种更好的方式处理可选值。
 
-Sundell 这周就给我们带来了 Optional 的实用拓展，总结了一些 Optional 常见场景，并且构建对应的语法糖去优化 Optional 的使用。
+我们可以给枚举添加一个扩展方法，当值为 `nil` 的时候抛出 `error`，直接将方法接入到调用末尾，则能轻松将缺失值转换为一个错误。
 
-### 🐕 [Swift Async Operations at Your Command](https://tworingsoft.com/blog/2018/11/19/swift-async-operations-at-your-command.html)
+当然你也可以发挥更多想象力，添加扩展将值的逻辑判断代码、类型匹配代码等等操作封装起来，最终得到一个更好，更容易阅读的调用链。
 
-当一个操作相对比较复杂时，使用 Operation 封装上下文会是一种比较合理的做法，这篇文章里作者分别介绍了 Fabric 封装的 FABAsyncOperation 和 FABCompoundOperation 以及各自的使用场景，并且讲述了他在项目中使用 Swift 重写的过程。
+### 🐎 [When to use UserDefaults, Keychain, or Core Data](https://fluffy.es/persist-data/)
 
-### 🐕 [关于 Swift defer 的正确使用](https://onevcat.com/2018/11/defer/)
+本文总结了我们开发过程中常用的几种数据存储方式的使用场景，以及它们的使用方法和注意点。都是比较初级的知识，但作者写得很详细，总结的也很到位。
 
-在 Swfit 中，defer 关键字即为延迟的意思，用 defer 声明的 block 并不会立刻执行，而是在当前代码执行退出后被调用，这类似于 JAVA 里的 try/finally。最近，喵神在重构 `Kingfisher` 的时候，因为 defer 的使用不但而造成了 bug。为此，喵神完整梳理了下 defer 的特性以及使用方法。
+- UserDefaults
+
+    用来存储不敏感的少量数据，比如需要持久化的用户设置、游戏分数、播放的歌曲名等。
+	
+- Keychain
+
+    用来存储相对敏感的少量数据，比如用户密码、内购状态、令牌密钥等。
+    
+- Core Data
+
+    用来存储数据量大的列表、关系型数据，以及需要查询和筛选的数据，比如 Todo 列表、文章评论等。
+
+
+### 🐢 [A Comparison of Swift and Kotlin Languages](https://www.raywenderlich.com/6754-a-comparison-of-swift-and-kotlin-languages)
+
+尽管 Swift 和 Kotlin 在语法上有太多相似的地方，但也仍然有很多核心特性上的差异。本文重点介绍了 Swift 和 Kotlin 之间的异同。
+
+从代码风格和语法层面详细对比了属性，数据结构，方法，闭包，可选类型，流程控制，类，扩展，协议，功能性语法等重要语言特性的相似点和不同点。同时推荐了许多其他对比 Swift 和 Kotlin 的文章。
+
+### 🐢 [手把手教你给企业微信 Mac 客户端去除水印](https://zhaoxinyu.me/2018-11-24-crack-wew/)
+
+目前，许多公司使用了企业微信作为内部聊天工具，既然是企业级的，免不了界面会有水印，这可以使公司的内部信息被员工截图散播出去时候可以有效的溯源等等。
+
+水印有两种情况，一种是在客户端合成的，另一种是 server 下发的图片就带有水印。前者通过反编译客户端进行去除，而后者相对较难，只能通过图像技术去做。企业微信 Mac 的客户端水印就属于前者。
+
+所以，文中笔者就尝试反编译的手段成功去除了水印。不过，本文更适合作为反编译的实战教学文章来观看，一方面是截图公司的信息散布出去本事也并不好，另一方面是不能保证微信企业客户端没有暗水印。
+
+### 🐕 [Evaluating SwiftSyntax for use in SwiftLint](https://www.jpsim.com/evaluating-swiftsyntax-for-use-in-swiftlint/)
+
+之前 SwiftLint 是基于 SourceKit 封装了一套 API 去处理语法规则的。现在 SwiftSyntax 出来之后，本来打算使用它去简化之前的语法规则，结果发现运行效率竟然变低了。文中笔者给出了具体原因：SwiftSyntax 对于每个文件解析都新开一个 Swift 编译器实例拖慢了整体速度。
+
+### [解读 App Store 审核黑箱政策 —— 远没有你想象的那么邪恶](https://juejin.im/post/5bfd2ae7f265da61141c4bf7?utm_source=gold_browser_extension)
+
+作者在 App Store 上架了 15 款应用，与 App Store 审核的往来超过几百次，在这篇文章里，作者分享了他对 App Store 的理解和看法，具体包括 App Store 采用黑箱审核的原因、为何难以得到清楚的答复、双标情况以及对于 App Store 审核的几点建议。
+
+
+## 工具
+
+### [ReadyForBAT - iOS 面试准备之思维导图](https://github.com/MisterBooo/ReadyForBAT)
+
+作者在学习完慕课网 iOS 面试实战项目后利用思维导图做了总结。这套导图覆盖面较广，可以给正在跳槽或者准备年后跳槽的各位同行用作参考，好好梳理一遍自己的知识体系。
+
+### [Komondor - Git Hooks for Swift projects](https://github.com/orta/Komondor)
+
+Komondor 是一款帮助简化 Git Hook 设置的工具，它依赖于 Swift Package Manager 的运行，只要在 Package.swift 里加上依赖，然后像这样去指定 hook 就可以完成设置：
+
+```swift
+import PackageConfig
+
+let config = PackageConfig([
+    "komondor": [
+        "pre-push": "swift test",
+        "pre-commit": [
+            "swift test",
+            "swift run swiftFormat .",
+            "swift run swiftlint autocorrect --path Sources/",
+            "git add .",
+        ],
+    ],
+])
+```
 
 ## 代码
 
-### [30-seconds-of-swift-code](https://github.com/elizabethsiegle/30-seconds-of-swift-code)
+### [appstoreconnect-swift-sdk](https://github.com/AvdLee/appstoreconnect-swift-sdk)
 
-一个立志于让你 30 秒看懂一段 Swift 代码的项目，较为新手向，方便新人快速了解 Swift 的内建函数。当然老鸟也不妨一读，总有你漏掉的知识点。
+上个月苹果终于将 WWDC 2018 里提到的 App Store Connect API 开放给广大开发者。这是一个基于 Swift 编写的 SDK，可以让开发者方便地使用苹果开放的这些接口。
 
-### [LINE SDK for iOS Swift](https://github.com/line/line-sdk-ios-swift)
 
-用 Swift 开发的 iOS LINE SDK 可以让我们用现代化的方式来实现 LINE API，包括用户认证及通过 OpenID 获取用户信息等功能，为 iOS app 开发有吸引力的、个性化的用户体验。
+## 音视频
+
+### [ggtalk | 聊聊 Swift 这四年（上）](http://talk.swift.gg/5)
+
+Swift 自第一次推出到现在，已经有了四年的时间。这四年语言本身经过了很多发展，很多改变，而国内的 iOS 开发行业，Swift 开发者的生活和工作，也发生了很多变化。从 14，15年的黄金时代到16年的 ‘iOS 没人要了’，再到18年的 ‘iOS 又有人要了’，今年，Swift 5.0 终于提出要把 ABI 稳定放在首位，这应该算一个 Swift 重要的一个里程碑。在这样一个时间点，ggtalk 请了几个使用 Swift 的程序员，一起聊了聊 Swift 的这四年（ggtalk 是国内 Swift 社区 SwiftGG 推出的程序员闲聊节目）。有空的时候可以听听，相信同样写 Swift 的你，会有共鸣。
 
 ## 内推
 
@@ -132,7 +136,7 @@ Sundell 这周就给我们带来了 Optional 的实用拓展，总结了一些 O
 
 - [杭州奇志科技招聘 iOS、前端](https://www.lagou.com/gongsi/34872.html)：奇志科技自 2016 年起通过行业无人机协同工作流 Mesh 进入物联网与人工智能领域， 并成功为房地产、建筑、测绘、电力巡检等行业提供无人机解决方案。感兴趣可以微博上私信 [@没故事的卓同学](https://weibo.com/u/1926303682) 了解。
 
-- [深圳字节跳动研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
+- [深圳头条研发中心诚招各路 iOS 好手一起做取悦自己的项目](https://job.toutiao.com/2018/spring_referral/?token=alPR8WCv8nnnc5QqtsyKjw%3D%3D&key=MTY1MDMsMTg0MTQsMjA1MjAsMTk1NjEsMTU2ODksMTc0ODk%3D)：如想了解更多深圳头条的信息，可以加小T微信：tomtan，切磋技术和聊情怀都可以喔~~~~
 
 - [北京字节跳动 iOS 团队持续招人中](https://job.toutiao.com/society)：简历可以发送到邮箱 raozhizhen@gmail.com，或者添加我（[@AidenRao](https://weibo.com/AidenRao)）的微信 jingmu1994 了解更多公司及岗位信息。
 
@@ -148,7 +152,7 @@ Sundell 这周就给我们带来了 Optional 的实用拓展，总结了一些 O
 
 ## 本期编辑
 
-[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[@kyo](https://github.com/KyoLi)，[@tom510230](https://xiaozhuanlan.com/u/6682065345)，[@anotheren](https://anotheren.com)，[@水水](https://www.xuyanlan.com)，[@looping](https://github.com/looping)，[@老老老老老老老驴](https://weibo.com/u/6090610445)，[@邦Ben](http://weibo.com/linwenbang)，[@红纸](https://github.com/nianran)，[@含笑饮砒霜](http://chinafish.news)，[@JimQ](https://github.com/waz0820)
+[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[@kyo](https://github.com/KyoLi)，[@tom510230](https://xiaozhuanlan.com/u/6682065345)，[@anotheren](https://anotheren.com)，[@水水](https://www.xuyanlan.com)，[@looping](https://github.com/looping)，[@老老老老老老老驴](https://weibo.com/u/6090610445)，[@小非86](https://weibo.com/xuyafei86)，[@邦ben](http://weibo.com/linwenbang)，[@红纸](https://github.com/nianran)，[@含笑饮砒霜](http://chinafish.news)，[@JimQ](https://github.com/waz0820)
 
 ## 说明
 
