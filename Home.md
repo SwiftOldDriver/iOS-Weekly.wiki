@@ -1,4 +1,4 @@
-# 老司机 iOS 周报 #47 | 2018-12-10
+# 老司机 iOS 周报 #48 | 2018-12-17
 
 ![ios-weekly](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/ios-weekly.png?raw=true)
 老司机 iOS 周报，只为你呈现有价值的信息。
@@ -13,136 +13,154 @@
 
 ## 新闻
 
-### 🌟 [Result 类型将加入标准库](https://forums.swift.org/t/accepted-with-modifications-se-0235-add-result-to-the-standard-library/18603)
+[2018 App Store 年度颁奖典礼](https://mp.weixin.qq.com/s/rd3flwSuuXpHeKgtnwXnfg)
 
-Result 类型经历了一整个月的讨论终于决定加入标准库，预计 Swift 5 就能完成实现，这次的提案关注的人非常多，经历了两次修改三次讨论才最终通过。
+Apple 的年度 app 精选又出炉了，为了介绍和表彰获选 app，这是 App Store 和 Apple 官方微信联合呈献的 2018 App Store 年度颁奖典礼，欢迎围观下载。
 
-讨论的焦点主要集中在 Result.Error 的定义上，喵神也写了一篇文章[讨论这个问题](https://onevcat.com/2018/10/swift-result-error/)，一句话总结就是，Swift 出于兼容性和实现的考虑，一直没有实现 Typed Throw，所以 Result.Error 很难实现为一个泛型参数，甚至在草案阶段决定让 Result.Error 不遵循 Swift.Error。
+[Perfect 4 将会使用 SwiftNIO](https://github.com/PerfectlySoft/Perfect-NIO)
 
-后来 Swift 团队专门给这个提案开了后门，调整了[泛型参数的实现](https://github.com/apple/swift/pull/20629)，让 Swift.Error 成为了目前唯一一个可以作为泛型参数存在的泛型类型，以便与 Cocoa 的 API 进行更好的交互，才结束了这场讨论。
+[SwiftNIO](https://github.com/apple/swift-nio) 是一个跨平台、异步、事件驱动的网络应用框架，可用于快速开发和维护高性能的网络协议服务器和客户端。对比同样是 Swift 服务端的框架的 Vapor，已在今天 5 月发布的 Vapor 3 中全面使用了该框架。当然作为一个底层框架，你一般不会直接和它打交道。
 
-从这一次也可以看出，Swift 核心团队还是希望让抛出的错误能够有具体的类型（而不是一个泛型的 Swift.Error），所以才会开后门使用这种过渡性的方案，这次的提案让我感觉 Typed Throw 还是有希望的。
-
-另外如果大家有兼容性方面的担忧的话，由于提案的作者是 Alamofire 负责人之一，所以最终通过的版本与 Alamofire 采用的 Result 差异很小，如果你采用的是这个版本的 Result 的话，就不必过多担心。
-
-### [Flutter 1.0 正式版: Google 的便携 UI 工具包](https://mp.weixin.qq.com/s/hCIN42OMmmc6HkOveegwWQ)
-
-万众瞩目的 Flutter 1.0 终于正式发布，从我们首次看到 Flutter 的 Beta 测试版，到如今的 1.0 正式版，总共经过了 9 个多月。Flutter 的高性能跨平台渲染与热重载等优秀的特性相信会让移动开发者们眼前一亮，在早先 beta 期就已经有很多公司与团队进行了这方面实践，现在 1.0 来了，作为移动开发者当然要感受一下
- Flutter 的魅力。
- 
 ## 文章
 
-### 🌟 🚧 🐢 [Dependency Injection on iOS — part 1-4](https://medium.com/@fernandodelrio/dependency-injection-on-ios-part-1-4-8847f302b3d9)
+### 🌟 🐕 [解密 Runloop](https://mp.weixin.qq.com/s?__biz=MzI5MjEzNzA1MA==&mid=2650264704&idx=1&sn=c32d676f7c8a7803ac795442cd5fc377&chksm=f40685b5c3710ca3c2dc022e6703d3fd5e66545977c9e9fdc63ee71714123f8698639fe6f0a2)
 
-本长文的主题是关于架构的，切入点是依赖注入在 iOS 上的应用，共分成了四篇文章。作者从描述模块耦合的概念，到介绍使用依赖注入能带给我们的好处（可复用性、可维护性、可扩展性和可测试性），以及推荐了一款依赖注入的框架（Swinject）后开始进入正题 —— 通过编写和优化一个简单应用来实践依赖注入的概念和感受它带来的好处。全文结构非常清晰，举例也很详尽，是一篇学习和感悟架构，特别是依赖注入的好文章。
+很显然，`Runloop` 是一个很熟悉的名词，熟悉到每次面试都会碰到有人问你，请说说你对 `Runloop` 的理解。`Runloop` 是开源的，因此本文作者通过精简后的源码示例来解释 `Runloop` 的基本执行顺序。
 
-### 🌟 🐢 [iOS App冷启动治理：来自美团外卖的实践](https://mp.weixin.qq.com/s/jN3jaNrvXczZoYIRCWZs7w)
+- 基本流程：循环执行（执行任务->通知外部->休眠）。
+- `Runloop` 依赖 `mach_msg` 进行进程间通信，也就是消息接收发送。
+- `Runloop` 里面会执行 `source0`（可调用 `CFRunLoopAddSource` 创建），`source1`（仅系统调用）。
+- `Runloop` 会执行5类任务 `timer, mainQueue, source0, source1, block`。
+- `Runloop` 通过注册 `observer` 的方式来通知外部当前的任务执行状态，而5类任务中 `mainQueue，source1，block` 不支持注册 `observer`，也就是你无法通过 `obsever` 来得到准确的执行时间。
+- `Runloop` 的 `Activity` 也是通过 `observer` 来通知外部当前处于哪个 `Activity`，当 `source0` 被执行的情况下，`kCFRunLoopBeforeWaiting`  和 `kCFRunLoopAfterWaiting` 会被跳过，意味着单纯通过对 `Activity` 的回调进行分析业务代码的执行状态是不可靠的。
+- `Runloop mode` 分为 `common mode` 和 `private mode`，作者通过捕获 `mode` 得到了很多陌生的 `private mode`，分别用来处理不同的场景，例如 `_kCFStreamBlockingOpenMode` 用来调度网络任务。因此，`NSTimer` 在设置 `kCFRunLoopCommonModes` 的时候，也有可能因为 `private mode` 的调用从而导致延时。
+- `Runloop mode` 可以中途切换，有以下几种切换位置：
+    - sleep 之前
+    - 执行 mainqueue 任务前
+    - exit 之后
+- `Runloop` 的运用场景：
+    - 执行自己的任务，如 timer
+    - 用于观测主线程的运行状态
 
-文章整理了 APP 冷启动的三个阶段，对三个阶段分别提出了存量解决方案、管理增量方案和监控体系。下面几点是文章观点的总结：
-- 冷启动阶段T1： 点击 APP 图标进入至 main 函数，这两者之间的耗时
-    - 代码瘦身，废弃无用代码和资源文件
-    - 延时 +load 函数，将函数延迟到合适的触发时机，比如说冷启动结束之后
-- 冷启动阶段T2： main 函数后至 didFinishLaunchingWithOptions 函数执行完毕，这两者之间的耗时
-    - 整理 APP 启动阶段，顺序化子项目的启动顺序
-    - 分阶段启动，利用自验的 `Kylin` 项目，将子项目的注册信息（启动阶段、启动需要执行的代码等）写入 `__DATA` 数据段中，运行期读取 `__DATA` 段代码，并赋予执行。
-    - 利用工具（Time Profile/自研的 Caesium）整理执行过程中的一些隐晦耗时，比如归档操作、IO操作、资源任务等
-- 冷启动阶段T3： didFinishLaunchingWithOptions 函数至首页渲染完成，这两者之间的耗时
-    - 将 APP 的 RootViewController 设置为闪屏，同时进行首页UI的构建，加快 RootViewController 的加载
-    - 整理首页加载的串行操作，优化体验成并行操作
-- 数据监控：除了上述的优化外，建立监控体系，保证持续优化成果
-    - 冷启动的开始与结束时间对比，值得注意的是这里的开始时间采用了 APP 进程创建时间
-    - 冷启动过程中的关键节点都有手动添加的测速点，并自动上报
+延展阅读
 
-### 🐕 [如何提高工作效率 - 自动化篇](https://juejin.im/post/5bfac61ee51d454af013a900)
+- [深入理解RunLoop](https://blog.ibireme.com/2015/05/18/runloop/)
 
-在本文中，作者向我们介绍了 `macOS` 环境下几种自动化的实现方案，并以自己的亲身实践案例为我们讲述了大体的实现流程，以下为文中的案例：
-- 利用 `Shell Script` 和启动加载任务，在开机过程中自动配置双网卡
-- 利用 `Apple Script` 访问 `Microsoft Outlook` 自动生成和填充邮件，完成每日邮件汇报工作
-- 利用 `Apple Script` 和热键，快速定位当前 Finder 路径到 iTerm 的窗口当中
-- 利用 `Apple Script` 和 `Alfred WorkFlows` 进行快速保存/搜索记录瞬间想法
-- 利用 `Shell Script` 和 `Apple Script` 定时拉取并编译代码
+### 🌟 🐢 [一个 Demo 入门 Flutter](https://limboy.me/tech/2018/12/07/flutter-demo.html)
 
-### 🐢 [iOS 内存管理的那些事儿](https://juejin.im/post/5c0744f6e51d45598b76f481?utm_source=gold_browser_extension)
+最近，已经有许多的公司开场尝试使用 Flutter 进行开发。就在前两天，Google 刚刚在北京举办了 Flutter Live  大会，可以说，Flutter 的生态已经越来越庞大。今年，如果对 Flutter 还是一无所知的话，是不是有点 out 了呢？没关系，这不，就有一篇教大家入门的文章。文章不仅讲了 Flutter 的基本结构，还用实际的代码编写了一个 Demo，想学 Flutter 的同学不妨跟着做一遍，相信比单单看文章更有效果哦。
 
-`iOS` 中的内存管理一直是令开发同学们比较头痛的事情，自 `ARC` 问世以后，虽然不再需要我们手动管理内存，但是掌握内存管理的相关知识依然是十分有必要的。
 
-作者通过研读源代码的方式向我们详细讲解了内存管理的实现原理，并列举了一些日常开发中容易导致内存泄漏的常见场景，掌握这些有助于我们在复杂业务场景中更好的避免内存相关的问题。并且作者后续会介绍一些开源检测内存泄漏的工具及实现，大家可以持续关注。
+### 🐕 [A modular analytics layer in Swift](https://www.lordcodes.com/posts/a-modular-analytics-layer-in-swift)
 
-### 🐕 [Rethinking Design Patterns in Swift: State Pattern](https://khawerkhaliq.com/blog/swift-design-patterns-state-pattern/)
+在公司里撸业务的开发同学对数据打点应该都不陌生，很多需求甚至一半的时间会花在实现打点逻辑上面，本文提出了一种抽象打点层的设计，用很 Swifty 的方式实现了可扩展（无痛添加新的 event），和后端解耦（切换打点 backend 不需要重构客户端打点代码）以及易配置（不同的打点携带不同的参数）。本文所体现的设计方面的思考对打点之外的一些公共组件的设计也能起到一定的指导作用，值得学习。
 
-这篇文章展示了如何在 Swift 中实现状态模式（State pattern），借助 Swift 强大的能力，让模式实现变得简单而又灵活。此文通过一个实例来探索状态模式的各个方面，并且评估其处理需求变更的能力。然后还会讨论实现该模式的关键考量、收益以及实际应用。
+### 🐢 [Seemingly Impossible Swift Programs](https://www.fewbutripe.com/2018/12/05/seemingly-impossible.html)
 
-### 🐎 [技术人的成长](https://xiaozhuanlan.com/topic/8719460352)
+本文借助 “Swift 中判断函数相等性” 的命题极力使用简单的描述和循序渐进的过程来讲解复杂的拓扑数学。
 
-作者从自身的经验和感悟出发，从三个维度描述了技术人的成长道路
-- 抵御所谓“全栈”的诱惑，聚焦领域。
-- 扩大视野，提高技术敏锐程度。
-- 多看多尝试，不要空想
+在建设性数学中，任何命题都可以转化为类型，任何证据都可以转化为这种类型的值。这使得我们能够将函数抽象成计算过程和返回值。在拓扑数学中，无限多数据的行为也会表现得像有限集合。 这使得我们可以证明这些计算过程的相等性。
 
-总体来说，就是到了一定的技能熟练度以后，从广度上拓展自己的知识面，从深度上钻研某一个垂直领域，将能够极大的帮助大家从普通工程师进阶到高级工程师。
+虽然论证的过程和结果对于日常的 Swift 开发并没有用，但希望它们可以让你对数学燃起兴趣并感到敬畏。要知道数学已经能够产生这样一个违反直觉的结果，并对其原因进行极其简洁的解释。你甚至可以相信数学是指导你如何更好完成编程的灯塔。这些简单的数学结构（Functions, Monoids）构成了抽象的强大基础，而不像项目中的那些设计模式，过于复杂且只解决特定问题。
 
-### 🐕 [Category：从底层原理研究到面试题分析](https://juejin.im/post/5c0332ba6fb9a049d4418cac?utm_source=gold_browser_extension)
+### 🐕 [使用 Metal 和 Core ML 评价照片质量](http://yulingtianxia.com/blog/2018/11/30/Photo-Assessment/)
 
-随着移动端的发展，从 `weak` 面试题的一步步升级就能明白，我们应该多进行深入了解底层实现细节。
+文章展示了常规算法+机器学习来评价照片质量的方法，常规算法使用 Metal 处理图片，根据饱和度、亮度、模糊度和颜色分布得出客观评分，机器学习则使用 Core ML 加载 NIMA 模型预测主观评分。得到照片评分后，再检测相似照片，最终挑选最优的照片推荐给用户。
+ 
+demo 中给出了 Metal 版边缘检测滤镜与图片特征向量提取的代码，可供学习参考。文章还总结了开源模型转化为 mlmodel 过程踩的坑。
 
-作者从源码进行一步步分跟踪和分析，整理 `Category` 整个的执行顺序，非常适合想了解其工作原理的同学们看。并且还提供了一个简单动画示意图。通过阅读，可以清晰地回答面试中常见的几个 `Category` 相关的问题。
+### 🐢 [Why should we use Swift over Objective-C?](https://medium.com/@chungbkhn87/why-should-we-use-swift-over-objective-c-78b71725e63f)
 
-另外 `load` 和 `initialize` 也给出了源码分析和对比表格。在准备面试的同学，尤其适合阅读一番。
+Swift vs Objective-C，到底该怎么选？如果你正在纠结这个问题，请细读此文。
 
-### 🐢 [iOS: ARM64不定函数传参问题调试剖析](https://github.com/SwiftOldDriver/iOS-Weekly/issues/950)
+Objective-C 有着几十年的历史，更稳定；Swift，更现代化的语言，有许多先进特性，文章从多个角度对比了两种语言的优势和劣势。
 
-从实际开发中遇到的一个平台相关的 crash 问题出发，通过代码对比，研究了在 x86-64 架构和 ARM64 架构对于不定函数参数传递的方式——特别是 iOS 系统的不同之处，同时也解答了为什么在调用带不定参数类型的 C 函数指针时，应该显示将其强转为对应参数类型的函数指针问题。
+### 🐕 [Strategy pattern in Swift](https://medium.com/flawless-app-stories/strategy-pattern-in-swift-1462dbddd9fe)
 
-### 🐢 [【译】Swift 中的面向协议编程：是否优于面向对象编程？](https://swift.gg/2018/12/03/pop-vs-oop/)
+文章作者提出了一种用 Strategy pattern 思路来统一代码接口的做法。如果你对 Strategy pattern 不是很熟悉的话，可以看一下 Wiki 中[这里](https://zh.wikipedia.org/wiki/%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F)的介绍。
 
-本篇是 SwiftGG 最新出炉的译文，原文在上月 [周报第42期](https://juejin.im/entry/5bdf9f8ae51d453bab19e546) 推荐过，可以再回顾一下。
+这种模式在现实场景中有时候还是能起到一定的作用的，有兴趣的同学不妨读一读文章，说不定以后就用上了呢？
 
-### 🐢 [Swift Protocols: Tips and Tricks](https://www.hackingwithswift.com/articles/138/swift-protocols-tips-and-tricks)
+### 🐕 [Using errors as control flow in Swift](https://www.swiftbysundell.com/posts/using-errors-as-control-flow-in-swift)
 
-`Protocol` 是 `Swift` 的基础，我们可以定义方法，甚至提供默认实现。本文介绍了 `Protocol` 的一些小 tips，比如 `协议组合`、`Protocol extensions`、利用  Protocol 实现`模板方法设计模式`等。
+本文重点集中在使用 errors 上，主要介绍了一些用 errors 来进行处理能有明显优势的场景，而这些场景主要包括了函数输出结果的错误的处理，输入参数验证和测试中错误的抛出等。
 
-### 🐎 [8 Useful Swift Extensions](https://www.hackingwithswift.com/articles/141/8-useful-swift-extensions)
+由于 Objective-C 或多或少的影响，很多同学在写 Swift 的时候依然没有习惯用 errors 来进行错误处理。如果存在这样的情况的话，不妨可以从下一次小 refactor 中出发去寻找有没有可以使用的场景，多尝试，逐渐就能习惯使用。
 
-文中列举了 8 个Swift中比较实用的 Extensions，比如字符串中字符个数、计算两个日期之间的天数，给字符串添加前缀等。当然，我觉得这 8 个远远不能满足于日常的开发，所以我更推荐大家看一下 [SwifterSwift](https://github.com/SwifterSwift/SwifterSwift) 这个库，里面都是很实用的 Extension。如果你有什么不错的 Extension 推荐，也可以给这库贡献自己的代码哦。
+### 🐕 [Xcode UI Testing Cheat Sheet](https://www.hackingwithswift.com/articles/148/xcode-ui-testing-cheat-sheet)
 
-### 🐕 [simctl](https://nshipster.com/simctl/)
+文章列出了 UI Testing 常用的代码片段，除了对 API 的梳理，还有对各种常见问题的解决方案，可以作为 UI Testing 的快速入门，也可以作为知识库以备日后查阅。
 
-`simctl` 是苹果提供给开发者驱动 Xcode Simulator 的命令行工具。我们能够通过它做到：启动模拟器，在桌面和模拟器之间复制和粘贴，进行视频录制等。
+### 🐢 [质量监控-图片减包](http://www.sindrilin.com/2018/12/11/image_subtraction.html)
 
-### 🐢 [Swift Program Distribution with Homebrew](https://nshipster.com/homebrew/)
+本文作者提供了三种方法，通过对图片资源的处理以达到减小包大小的目的。这三种方法分别是：
 
-本文介绍了当你创建了 mac 上的命令行工具的时候，如何进行分发，文中介绍的工具是 Homebrew 。
-1. 创建一个 Makefile 文件
-2. 编写一个 Homebrew formula （相当于编译打包）
-3. 自测需要，可以先试试本地安装，确保安装过程顺利
-4. Homebrew 安装 formula 是基于 Tap 的，所以需要发布一个 Tap 
-5. 用户可以根据远端的 Tap 来安装 formula 了
+- 使用工具压缩图片
+- 查找删除重复图片
+- 查找复用相似图片
 
-### 🐢 [与 JOSE 战斗的日子 - 写给 iOS 开发者的密码学入门手册](https://onevcat.com/2018/12/jose-3/)
+作者不仅详细讲解了具体的实现原理，还提供了相关实现代码。有兴趣的同学可以参考作者提供的方法，对自己的项目进行改造优化。
 
-JOSE (Javascript Object Signing and Encryption) 定义了一系列标准，用来规范在网络传输中使用 JSON 的方式，本文介绍了 如何使用 Security.framework 处理 JOSE 中的验证。对比已有的 JOSE 实现框架，譬如 [JOSESwift](https://github.com/airsidemobile/JOSESwift) ，[JSONWebToken.swift](https://github.com/kylef/JSONWebToken.swift) ， [Swift-JWT](https://github.com/IBM-Swift/Swift-JWT) ， [vaper/jwt](https://github.com/vapor/jwt) 等等，作者的方案优势在于同时支持 RSA 和 ECDSA ，并且不需要引入复杂的依赖关系
+### 🐢 [Metal 专辑](https://www.jianshu.com/c/ac17a2f93445)
 
-## 工具
+Metal 官方文档的中文翻译和 Metal 相关技术博客，适合英文不太好的同学。
 
-### [Publish Your Flutter App on macOS](https://feather-apps.com/)
+### 🐎 [【AR 开发】ARKit 和 ARCore 功能对照表与定位场景总结](https://zhuanlan.zhihu.com/p/47839718)
 
-最近 Flutter 扩张势头似乎没有停下来的意思，反而看起来越来越凶猛了。
+ARKit 和 ARCore 功能对照表与定位场景总结，如果您同时开发 ARKit 和 ARCore，可能会用得上。
 
-Flutter 除了可以写 iOS，Android App 之外，其实，也是“支持” macOS， Windows 和 Linux 的。只是这并不是那种官方支持，而只是把移动版 App 直接跑在 Desktop 上， 类似明年 macOS 要支持 iOS App 运行一样。
+## 设计
 
-Google 的 Github Repo 下有一个叫 [flutter-desktop-embedding](https://github.com/google/flutter-desktop-embedding/) 的项目，就是做这样的桥接工作的，只是这库确实不是很好用，使用比较麻烦。
+### 🐎 [Animations in iOS: 30 beautiful examples](https://medium.com/flawless-app-stories/animations-in-ios-30-beautiful-examples-80cb2663c559)
 
-于是有第三方开发者做了基于 flutter-desktop-embedding 的工具，可以方便的将你已有的 Flutter 工程打成 macOS 包。同时他们还做了一个小型商店，开发者可以一键上传，其他人也可以很方便的下载安装。
+有一些 iOS 动画真的很神奇，顺滑和友好的过渡动画能够指引流程，让用户理解下一步操作，即使盯着进度条也能感觉愉悦。下面请欣赏文中列出的 30 个动画杰作。
 
-有兴趣的童鞋可以尝试一下把自己的 Flutter App 跑在 macOS 上，来看看那是什么样的感觉。
+## 代码
+
+### [Kingfisher 5.0 发布](https://github.com/onevcat/Kingfisher/releases/tag/5.0.0)
+
+喵大的 `Kingfisher` 迎来了5.0的大版本更新，更新日志中的 `Reborn` 一词意味着重大更新。
+
+`Kingfisher` 是一个轻量级的、纯 `swift` 网络图片加载库。虽然是大版本更新，但是 `API` 的变化不大，如果你从4.0升级到5.0或许只需要几分钟处理一下警告和错误。其中最大的变化就是提供了更好的缓存策略。因此，同学们可以考虑升级一番。
+
+- 加入 `Result` 类型取代原来的 `tuples` 回调
+- 为了方便调试追查错误，返回错误信息增加了错误原因和必要的关联信息
+- `ImageCache` 重写，提供内存和硬盘缓存策略，`API` 兼容旧版本，同时提供了控制缓存最大值，是否预缓存等等配置
+- 缓存策略：先搜索内存，没命中则搜索硬盘
+- 支持 `ImageDataProvider` 协议加载本地图片
+
+更新详情请参考：
+
+- [Kingfisher 5.0 更新要点](https://github.com/onevcat/Kingfisher/wiki/New-In-Kingfisher-5)
+- [Kingfisher 5.0 迁移指南](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-5.0-Migration-Guide)
+
+### [Swift 官方 Docker 镜像](https://github.com/apple/swift-docker)
+
+苹果维护的 Swift 镜像，现在已经被[ Docker 官方](https://hub.docker.com/_/swift/)收纳。因此只需要执行 `docker pull swift` 即可方便搭建 Swift 的各个版本环境。目前来看苹果对于此镜像的维护程度还是蛮高的，最新支持到 Swift4.2.1 版本，与开发版本同步。
 
 ## 音视频
 
-### [ggtalk | 聊聊 Swift 这四年（下）](http://talk.swift.gg/6)
+### 🌟 [Functional Swift Conference 2018](http://2018.funswiftconf.com/)
 
-上周推荐了上部，收到了不错的反响。在这期（下）中，几个程序员聊了最近几年 Swift 领域发生的事情，比如 jspatch 导致的大规模下架事件，第二第三届 Swift 开发者大会的一些故事。最终探讨了 Swift 的未来，内容同样精彩，不容错过。
+Swift 从诞生之日起，就具备了海量的函数式编程特性，无论是 enum 和 optional 的实现，或者是函数被当做一类公民，整个语言能看到不少 Haskell 的影子。自然，Swift 在实现一些函数式的思想和特性也非常的得心应手。Swift 的函数式编程，目前最经典的应用场景主要还是构建响应式的 viewmodel。如今，越来越多的人开始探索其他场景。Functional Swift Conf 是一个在纽约举行的，专门探讨函数式 Swift 的技术大会，如今已经放出所有的 presentation，其中除了一些 reactive view model 这样耳熟能详的话题之外，还有关于 state 管理、可组合 UI 等很有趣的内容。对函数式编程感兴趣的同学不容错过。
+
+### [ggtalk | 要不要买 HHKB？我问了七位用户，听听他们怎么说](https://talk.swift.gg/7)
+
+键盘，尤其是机械键盘，一直是程序员们居家旅行最重要的单品。甚至对于大多数程序员来说，键盘可能是极少数不多的可以让自己愿意一直花钱的东西，这就牵涉出一个话题：对于大多数程序员而言，什么键盘才是自己的最后一把键盘呢？本期 ggtalk，几个程序员针对这个话题，聊了聊自己使用 hhkb 的感受，有兴趣的同学可以听听。
+
+PS：节目里没有严谨客观的评测。主观感受居多，比较轻松。
+
+### 🚧 [MVC is Not Your Problem - Joachim Kurz - UIKonf18](https://www.youtube.com/watch?v=A1vzcxR-Ss0)
+
+近年来，MVC 开发模式饱受争议，还经常被人抱怨说在这种模式下写出来的代码太多，耦合太重。于是就有很多人力图通过不断分解和改良 MVC 模式来解决它带来的问题。
+
+UIKonf 上的这场分享就是从 MVC 切入来讲架构设计的。一开始先是介绍 MVC 模式，随后指出了很多人都误解以及用错了 MVC（分享中引用了很多参考资料，调研很充分），继而引出了大家容易忽视的点：有问题的不是架构模式，而是使用方式。即使是其他的架构也会带来其他的问题，如何通过 MVC 以及其他架构来达到开发目的才是重点。
+
+本场分享者 Joachim Kurz，他的观点很明确，做架构设计，不需要刻板的遵循和套用规范，可以通过寻找合适的分解维度（分享的最后有介绍，27 分钟之后），让架构变得合理易懂即可。架构设计适可而止这个度是比较难把握的，需要深入具体需求场景（分享中举了几个例子，其中有介绍一个页面用到 10 个 ViewController 的），在平时的开发过程中不断实践和总结。
 
 ## 内推
+
+- 小红书北京/上海招聘 iOS/Android 开发者：负责开发小红书 APP，APP 改变了大多数人的生活方式，我们改变了大多数女生看待生活的方式，加入我们，与一群年轻有趣的小伙伴一起打造下一个亿级用户产品。邮箱：cli2@xiaohongshu.com
 
 - [北京-百度网盘 持续招 iOS 开发](https://talent.baidu.com/external/baidu/index.html#/jobDetail/2/102507)：社招、应届、实习均可。项目在技术上很有挑战性，团队技术氛围极好。诚心希望各路大神前来切磋，也欢迎计算机基础好的小白来共同学习。简历发邮箱 xuyafei01@baidu.com，暂不考虑的也欢迎微博私信 [@小非86](https://weibo.com/xuyafei86) 聊聊~
 
@@ -160,7 +178,7 @@ Google 的 Github Repo 下有一个叫 [flutter-desktop-embedding](https://githu
 
 ## 关注我们
 
-我们开通了公众号，每期发布时公众号会推送消息，欢迎关注。
+我们开通了公众号，每期发布时公众号（OldDriverWeekly）会推送消息，欢迎关注。
 
 ![](https://github.com/SwiftOldDriver/iOS-Weekly/blob/master/assets/qrcode_for_wechat.jpg?raw=true)
 
@@ -168,7 +186,7 @@ Google 的 Github Repo 下有一个叫 [flutter-desktop-embedding](https://githu
 
 ## 本期编辑
 
-[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@折腾范儿_味精](http://weibo.com/agvicking)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@方秋枋](https://weibo.com/100mango)，[@kyo](https://github.com/KyoLi)，[@tom510230](https://xiaozhuanlan.com/u/6682065345)，[@anotheren](https://anotheren.com)，[@水水](https://www.xuyanlan.com)，[@looping](https://github.com/looping)，[@老老老老老老老驴](https://weibo.com/u/6090610445)，[@小非86](https://weibo.com/xuyafei86)，[@邦Ben](http://weibo.com/linwenbang)，[@红纸](https://github.com/nianran)，[@含笑饮砒霜](http://chinafish.news)，[@JimQ](https://github.com/waz0820)
+[@四娘](https://kemchenj.github.io)，[@享耳先森](https://github.com/iblacksun)，[@Damonwong](https://weibo.com/damonone)，[@张嘉夫](https://weibo.com/2949394297)，[@AidenRao](https://weibo.com/AidenRao)，[@Parsifal](https://weibo.com/parsifalchang)，[@aaaron7](https://weibo.com/aaaron7)，[@tom510230](https://xiaozhuanlan.com/u/6682065345)，[@anotheren](https://anotheren.com)，[@水水](https://www.xuyanlan.com)，[@looping](https://github.com/looping)，[@老老老老老老老驴](https://weibo.com/u/6090610445)，[@邦ben](http://weibo.com/linwenbang)，[@红纸](https://github.com/nianran)，[@含笑饮砒霜](http://chinafish.news)，[@JimQ](https://github.com/waz0820)，[XanderXu](https://github.com/XanderXu)
 
 ## 说明
 
